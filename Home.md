@@ -1,1 +1,61 @@
-Welcome to the EliteEssentials wiki!
+# EliteEssentials Wiki
+
+Welcome to the official wiki for **EliteEssentials**, a server-side essentials mod for Hytale that provides essential teleportation and utility commands for survival multiplayer servers.
+
+**Author:** EliteScouter  
+**Mod URL:** [https://github.com/EliteScouter/EliteEssentials](https://github.com/EliteScouter/EliteEssentials)  
+**Wiki URL:** [https://github.com/EliteScouter/EliteEssentials/wiki](https://github.com/EliteScouter/EliteEssentials/wiki)
+
+## Table of Contents
+
+- [Getting Started](Getting-Started)
+- [Commands](Commands)
+- [Configuration](Configuration)
+- [Permissions](Permissions)
+- [Placeholders](Placeholders)
+- [Data Storage](Data-Storage)
+- [FAQ](FAQ)
+
+## Features Overview
+
+EliteEssentials provides a comprehensive set of features for Hytale servers:
+
+### Teleportation System
+- **Home System** - Players can set, teleport to, and manage multiple named home locations
+- **Warps** - Server-wide warp points with permission-based access control
+- **Random Teleport (RTP)** - Teleport to random safe locations in the world
+- **Teleport Requests (TPA)** - Request to teleport to other players
+- **Back Command** - Return to your previous location (including death location)
+- **Spawn** - Teleport to the world spawn point
+
+### Server Utilities
+- **Sleep Percentage** - Configure what percentage of players must sleep to skip the night
+- **Death Messages** - Customizable death messages with killer and cause information
+- **Full Localization** - All 60+ player-facing messages are configurable
+
+### Permission System
+- **Simple Mode** - Commands are either available to Everyone or Admin only
+- **Advanced Mode** - Full granular permission nodes for fine-tuned access control
+- **Bypass Permissions** - Allow specific players to bypass cooldowns and warmups
+
+## Quick Start
+
+1. Download the latest release from the [releases page](https://github.com/EliteScouter/EliteEssentials/releases)
+2. Place the JAR file in your server's `mods` folder
+3. Start your server to generate the default configuration
+4. Edit `mods/EliteEssentials/config.json` to customize settings
+5. Use `/eliteessentials reload` to apply changes without restarting
+
+## Requirements
+
+- Hytale Server version 2026.1.0 or higher
+
+## Support
+
+If you encounter issues or have questions:
+- Check the [FAQ](FAQ) page
+- Open an issue on [GitHub](https://github.com/EliteScouter/EliteEssentials/issues)
+
+## License
+
+EliteEssentials is open source software. See the repository for license details.
