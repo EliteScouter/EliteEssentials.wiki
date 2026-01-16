@@ -40,7 +40,7 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/kit` | Everyone |
 | `/msg <player> <message>` | Everyone |
 | `/reply <message>` | Everyone |
-| `/top` | Everyone |
+| `/top` | Admin |
 | `/god` | Admin |
 | `/heal` | Admin |
 | `/fly` | Admin |

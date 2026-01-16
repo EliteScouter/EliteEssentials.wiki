@@ -25,7 +25,7 @@ This page documents all commands available in EliteEssentials.
 | `/kit` | Open kit selection GUI | Everyone |
 | `/msg <player> <message>` | Send private message | Everyone |
 | `/reply <message>` | Reply to last message | Everyone |
-| `/top` | Teleport to highest block | Everyone |
+| `/top` | Teleport to highest block | Admin |
 | `/god` | Toggle invincibility | Admin |
 | `/heal` | Restore full health | Admin |
 | `/fly` | Toggle flight mode | Admin |
