@@ -12,6 +12,7 @@ This page documents all commands available in EliteEssentials.
 | `/homes` | List your homes | Everyone |
 | `/back` | Return to previous location | Everyone |
 | `/spawn` | Teleport to spawn | Everyone |
+| `/setspawn` | Set server spawn location | Admin |
 | `/rtp` | Random teleport | Everyone |
 | `/tpa <player>` | Request teleport to player | Everyone |
 | `/tpaccept` | Accept teleport request | Everyone |
@@ -21,6 +22,13 @@ This page documents all commands available in EliteEssentials.
 | `/setwarp <name> [perm]` | Create a warp | Admin |
 | `/delwarp <name>` | Delete a warp | Admin |
 | `/warpadmin` | Warp administration panel | Admin |
+| `/kit` | Open kit selection GUI | Everyone |
+| `/msg <player> <message>` | Send private message | Everyone |
+| `/reply <message>` | Reply to last message | Everyone |
+| `/top` | Teleport to highest block | Everyone |
+| `/god` | Toggle invincibility | Admin |
+| `/heal` | Restore full health | Admin |
+| `/fly` | Toggle flight mode | Admin |
 | `/sleeppercent [%]` | Set sleep percentage | Admin |
 | `/eliteessentials reload` | Reload configuration | Admin |
 
@@ -84,18 +92,34 @@ Return to your previous location.
 - Can return to death location if `workOnDeath` is enabled
 - Each teleport command saves your location for `/back`
 
-## Spawn Command
+## Spawn Commands
 
 ### /spawn
 
-Teleport to the world spawn point.
+Teleport to the server spawn point.
 
 **Usage:**
 - `/spawn` - Teleport to spawn
 
 **Behavior:**
-- Uses the world's configured spawn point
+- Teleports to the location set by `/setspawn`
+- If no spawn is set, displays an error message
 - Supports warmup and cooldown
+
+### /setspawn
+
+Set the server spawn location at your current position.
+
+**Usage:**
+- `/setspawn` - Set spawn at your current location
+
+**Behavior:**
+- Saves your current position as the server spawn
+- This location is used for `/spawn` teleports
+- Also used as the center for spawn protection (if enabled)
+- Persisted to `spawn.json`
+
+**Permission:** Admin only
 
 ## Random Teleport
 
@@ -223,6 +247,105 @@ Open the warp administration panel.
 - View all warps with creator and permission info
 - See exact coordinates and creation time
 - Quick reference for management commands
+
+## Kit Commands
+
+### /kit
+
+Open the kit selection GUI to browse and claim available kits.
+
+**Usage:**
+- `/kit` - Opens the kit selection interface
+
+**Behavior:**
+- Displays all kits you have permission to use
+- Shows cooldown status and one-time claim status
+- Click a kit to claim it
+
+**Kit Types:**
+- **Cooldown kits** - Can be claimed again after cooldown expires
+- **One-time kits** - Can only be claimed once per player ever
+- **Starter kit** - Named "Starter", auto-given to new players on first join
+
+**Configuration:**
+Kits are configured in `kits.json`. See the Configuration page for details.
+
+## Private Messaging
+
+### /msg <player> <message>
+
+Send a private message to another player.
+
+**Usage:**
+- `/msg Steve Hello!` - Send "Hello!" to Steve
+
+**Aliases:** `/m`, `/message`, `/whisper`, `/pm`, `/tell`
+
+**Behavior:**
+- Message is only visible to sender and recipient
+- Saves the recipient as your "last conversation" for `/reply`
+
+### /reply <message>
+
+Reply to your last private message conversation.
+
+**Usage:**
+- `/reply Thanks!` - Send "Thanks!" to your last conversation partner
+
+**Aliases:** `/r`
+
+**Behavior:**
+- Sends to whoever you last messaged or received a message from
+- Shows error if you haven't messaged anyone yet
+
+## Utility Commands
+
+### /top
+
+Teleport to the highest block at your current X/Z position.
+
+**Usage:**
+- `/top` - Teleport straight up to the surface
+
+**Behavior:**
+- Finds the highest solid block at your X/Z coordinates
+- Teleports you on top of that block
+- Useful for getting out of caves or underground areas
+
+### /god
+
+Toggle invincibility mode.
+
+**Usage:**
+- `/god` - Toggle god mode on/off
+
+**Behavior:**
+- When enabled, you take no damage from any source
+- Persists until toggled off or server restart
+- Admin only
+
+### /heal
+
+Fully restore your health.
+
+**Usage:**
+- `/heal` - Restore to full health
+
+**Behavior:**
+- Instantly sets health to maximum
+- Admin only
+
+### /fly
+
+Toggle creative flight mode.
+
+**Usage:**
+- `/fly` - Toggle flight on/off
+
+**Behavior:**
+- Enables creative-style flight without being in creative mode
+- Double-tap jump to start flying
+- Admin only
 
 ## Admin Commands
 

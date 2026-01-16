@@ -158,6 +158,28 @@ This setting controls how command access is determined:
 | `cooldownSeconds` | int | `0` | Cooldown between uses |
 | `warmupSeconds` | int | `3` | Warmup time before teleport |
 
+### Spawn Protection
+
+```json
+"spawnProtection": {
+  "enabled": false,
+  "radius": 50,
+  "minY": -1,
+  "maxY": -1,
+  "disablePvp": true
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `false` | Enable/disable spawn protection |
+| `radius` | int | `50` | Protection radius in blocks (square area) |
+| `minY` | int | `-1` | Minimum Y level to protect (-1 = no limit) |
+| `maxY` | int | `-1` | Maximum Y level to protect (-1 = no limit) |
+| `disablePvp` | boolean | `true` | Disable PvP in spawn area |
+
+**Important:** Spawn protection requires `/setspawn` to be used first. The protection area is centered on the spawn location set by an admin.
+
 ### Warps
 
 ```json

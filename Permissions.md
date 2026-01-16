@@ -27,6 +27,7 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/homes` | Everyone |
 | `/back` | Everyone |
 | `/spawn` | Everyone |
+| `/setspawn` | Admin |
 | `/rtp` | Everyone |
 | `/tpa <player>` | Everyone |
 | `/tpaccept` | Everyone |
@@ -36,6 +37,13 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/setwarp <name> [perm]` | Admin |
 | `/delwarp <name>` | Admin |
 | `/warpadmin` | Admin |
+| `/kit` | Everyone |
+| `/msg <player> <message>` | Everyone |
+| `/reply <message>` | Everyone |
+| `/top` | Everyone |
+| `/god` | Admin |
+| `/heal` | Admin |
+| `/fly` | Admin |
 | `/sleeppercent [%]` | Admin |
 | `/eliteessentials reload` | Admin |
 
@@ -144,8 +152,28 @@ eliteessentials
 |------------|-------------|
 | `eliteessentials.command.spawn.use` | Use /spawn to teleport to spawn |
 | `eliteessentials.command.spawn.set` | Use /setspawn to set spawn location |
+| `eliteessentials.command.spawn.protection.bypass` | Bypass spawn protection (build in protected area) |
 | `eliteessentials.command.spawn.bypass.cooldown` | Bypass spawn cooldown |
 | `eliteessentials.command.spawn.bypass.warmup` | Bypass spawn warmup |
+
+### Kit Commands
+
+| Permission | Description |
+|------------|-------------|
+| `eliteessentials.command.kit.use` | Use /kit to open kit GUI |
+| `eliteessentials.command.kit.<kitname>` | Access a specific kit (e.g., `.kit.starter`) |
+| `eliteessentials.command.kit.bypass.cooldown` | Bypass kit cooldowns |
+
+### Utility Commands
+
+| Permission | Description |
+|------------|-------------|
+| `eliteessentials.command.misc.msg` | Use /msg for private messaging |
+| `eliteessentials.command.misc.reply` | Use /reply to reply to messages |
+| `eliteessentials.command.misc.top` | Use /top to teleport to highest block |
+| `eliteessentials.command.misc.god` | Use /god to toggle invincibility |
+| `eliteessentials.command.misc.heal` | Use /heal to restore health |
+| `eliteessentials.command.misc.fly` | Use /fly to toggle flight |
 
 ### Admin Permissions
 
@@ -167,6 +195,8 @@ Wildcards allow granting multiple permissions at once:
 | `eliteessentials.command.tp.*` | All teleport commands + bypass |
 | `eliteessentials.command.warp.*` | All warp commands + bypass |
 | `eliteessentials.command.spawn.*` | All spawn commands + bypass |
+| `eliteessentials.command.kit.*` | All kit commands + bypass |
+| `eliteessentials.command.misc.*` | All utility commands (msg, reply, top, god, heal, fly) |
 
 ## Home Limits
 
@@ -195,6 +225,10 @@ eliteessentials.command.tp.tpdeny
 eliteessentials.command.spawn.use
 eliteessentials.command.warp.use
 eliteessentials.command.warp.list
+eliteessentials.command.kit.use
+eliteessentials.command.misc.msg
+eliteessentials.command.misc.reply
+eliteessentials.command.misc.top
 ```
 
 ### VIP Group
