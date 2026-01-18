@@ -35,6 +35,12 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 - **Flight** - Toggle creative flight with adjustable speed (`/fly` and `/flyspeed`)
 - **Top** - Teleport to the highest block at your position
 - **Private Messaging** - Send private messages with `/msg` and `/reply`
+- **Communication** - MOTD system with color codes, placeholders, and clickable URLs
+- **Rules** - Display server rules with color formatting
+- **Broadcast** - Send server-wide announcements
+- **Clear Inventory** - Clear all items from inventory (admin)
+- **Group-Based Chat Formatting** - Customize chat appearance by player group with priority system
+- **Join Messages** - Customizable join messages with first-join tracking
 - **Sleep Percentage** - Configure what percentage of players must sleep to skip the night
 - **Death Messages** - Customizable death messages with killer and cause information
 - **Spawn Protection** - Protect spawn area from building/breaking and PvP

@@ -7,10 +7,16 @@ EliteEssentials stores all persistent data in JSON files within the mod's data f
 ```
 mods/
   EliteEssentials/
-    config.json      - Configuration settings
-    homes.json       - Player home locations
-    warps.json       - Server warp locations
-    back.json        - Player back locations (previous positions)
+    config.json       - Configuration settings
+    homes.json        - Player home locations
+    warps.json        - Server warp locations
+    back.json         - Player back locations (previous positions)
+    spawn.json        - Server spawn location
+    kits.json         - Kit definitions
+    kit_claims.json   - Player kit claim tracking
+    motd.json         - Message of the Day content
+    rules.json        - Server rules content
+    first_join.json   - First join tracking
 ```
 
 ## File Formats
@@ -139,6 +145,81 @@ All location objects share the same structure:
 | `y` | double | Y coordinate (height) |
 | `z` | double | Z coordinate |
 
+### motd.json
+
+Stores the Message of the Day content with color code support.
+
+```json
+{
+  "lines": [
+    "",
+    "&e&lWelcome to {server}, {player}!",
+    "&7There are &a{playercount}&7 players online.",
+    "&7You are in world &b{world}&7.",
+    "",
+    "&6> Server Resources:",
+    "&7* Type &a/help&7 for commands",
+    "&7* Type &a/rules&7 for rules",
+    "",
+    "&7EliteEssentials is brought to you by: &bEliteScouter",
+    "&9https://github.com/EliteScouter/EliteEssentials",
+    ""
+  ]
+}
+```
+
+**Structure:**
+- Array of strings, each representing a line
+- Supports color codes (`&a`, `&c`, `&l`, `&o`, `&r`)
+- Supports placeholders: `{player}`, `{server}`, `{world}`, `{playercount}`
+- URLs are automatically detected and made clickable
+
+### rules.json
+
+Stores the server rules content with color code support.
+
+```json
+{
+  "lines": [
+    "",
+    "&c&l========================================",
+    "&e&l              SERVER RULES",
+    "&c&l========================================",
+    "",
+    "&a1. &7Be Respectful to others",
+    "&a2. &7No Cheating / Hacking",
+    "&a3. &7No Griefing",
+    "&a4. &7Have fun!",
+    "",
+    "&6Breaking these rules may result in a ban.",
+    ""
+  ]
+}
+```
+
+**Structure:**
+- Array of strings, each representing a line
+- Supports color codes for formatting
+- Fully customizable content
+
+### first_join.json
+
+Tracks which players have joined the server before.
+
+```json
+{
+  "players": [
+    "550e8400-e29b-41d4-a716-446655440000",
+    "6ba7b810-9dad-11d1-80b4-00c04fd430c8"
+  ]
+}
+```
+
+**Structure:**
+- Array of player UUIDs who have joined before
+- Used to determine if a player is joining for the first time
+- Enables special first-join messages
+
 ## Data Persistence
 
 ### When Data is Saved
@@ -146,6 +227,9 @@ All location objects share the same structure:
 - **Homes** - Saved immediately after each `/sethome` or `/delhome`
 - **Warps** - Saved immediately after each `/setwarp` or `/delwarp`
 - **Back** - Saved periodically and on server shutdown
+- **MOTD** - Loaded on startup and when `/ee reload` is used
+- **Rules** - Loaded on startup and when `/ee reload` is used
+- **First Join** - Saved immediately when a new player joins
 - **All Data** - Saved on server shutdown
 
 ### Automatic Saving

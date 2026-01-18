@@ -11,6 +11,7 @@
 - [Permissions](Permissions)
 - [Placeholders](Placeholders)
 - [Data Storage](Data-Storage)
+- [Chat Formatting](Chat-Formatting)
 
 ### Help
 - [FAQ](FAQ)

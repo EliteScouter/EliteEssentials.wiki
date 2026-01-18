@@ -26,6 +26,10 @@ This page documents all commands available in EliteEssentials.
 | `/kit` | Open kit selection GUI | Everyone |
 | `/msg <player> <message>` | Send private message | Everyone |
 | `/reply <message>` | Reply to last message | Everyone |
+| `/motd` | Display Message of the Day | Everyone |
+| `/rules` | Display server rules | Everyone |
+| `/broadcast <message>` | Broadcast to all players | Admin |
+| `/clearinv` | Clear all inventory items | Admin |
 | `/top` | Teleport to highest block | Admin |
 | `/god` | Toggle invincibility | Admin |
 | `/heal` | Restore full health | Admin |
@@ -315,6 +319,118 @@ Reply to your last private message conversation.
 **Behavior:**
 - Sends to whoever you last messaged or received a message from
 - Shows error if you haven't messaged anyone yet
+
+## Communication Commands
+
+### /motd
+
+Display the Message of the Day.
+
+**Usage:**
+- `/motd` - Display the server's MOTD
+
+**Behavior:**
+- Shows the MOTD configured in `motd.json`
+- Supports color codes (`&a`, `&c`, `&l`, `&o`, `&r`)
+- Automatically detects and makes URLs clickable
+- Supports placeholders: `{player}`, `{server}`, `{world}`, `{playercount}`
+- Can be configured to auto-display on player join
+
+**Configuration:**
+Edit `mods/EliteEssentials/motd.json` to customize the MOTD content. The file contains an array of lines with color code support.
+
+**Example motd.json:**
+```json
+{
+  "lines": [
+    "",
+    "&e&lWelcome to {server}, {player}!",
+    "&7There are &a{playercount}&7 players online.",
+    "&7You are in world &b{world}&7.",
+    "",
+    "&6> Server Resources:",
+    "&7* Type &a/help&7 for commands",
+    "&7* Type &a/rules&7 for rules",
+    "",
+    "&7EliteEssentials is brought to you by: &bEliteScouter",
+    "&9https://github.com/EliteScouter/EliteEssentials",
+    ""
+  ]
+}
+```
+
+### /rules
+
+Display the server rules.
+
+**Usage:**
+- `/rules` - Display the server rules
+
+**Behavior:**
+- Shows the rules configured in `rules.json`
+- Supports color codes for attractive formatting
+- Fully customizable content
+
+**Configuration:**
+Edit `mods/EliteEssentials/rules.json` to customize the rules. The file contains an array of lines with color code support.
+
+**Example rules.json:**
+```json
+{
+  "lines": [
+    "",
+    "&c&l========================================",
+    "&e&l              SERVER RULES",
+    "&c&l========================================",
+    "",
+    "&a1. &7Be Respectful to others",
+    "&a2. &7No Cheating / Hacking",
+    "&a3. &7No Griefing",
+    "&a4. &7Have fun!",
+    "",
+    "&6Breaking these rules may result in a ban.",
+    ""
+  ]
+}
+```
+
+### /broadcast <message>
+
+Broadcast a message to all online players.
+
+**Usage:**
+- `/broadcast Server restart in 5 minutes!` - Send announcement to everyone
+- `/bc Welcome to the server!` - Using the alias
+
+**Aliases:** `/bc`
+
+**Behavior:**
+- Message is sent to all online players
+- Displayed with `[BROADCAST]` prefix (customizable in config)
+- Admin only
+
+**Configuration:**
+The broadcast format can be customized in `config.json`:
+```json
+"messages": {
+  "broadcast": "[BROADCAST] {message}"
+}
+```
+
+### /clearinv
+
+Clear all items from your inventory.
+
+**Usage:**
+- `/clearinv` - Clear all inventory items
+
+**Aliases:** `/clearinventory`, `/ci`
+
+**Behavior:**
+- Clears all items from hotbar, storage, armor, utility, and tool slots
+- Shows count of items cleared
+- Cannot be undone - use with caution!
+- Admin only
 
 ## Utility Commands
 
