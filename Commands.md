@@ -15,6 +15,7 @@ This page documents all commands available in EliteEssentials.
 | `/setspawn` | Set server spawn location | Admin |
 | `/rtp` | Random teleport | Everyone |
 | `/tpa <player>` | Request teleport to player | Everyone |
+| `/tpahere <player>` | Request player to teleport to you | Everyone |
 | `/tpaccept` | Accept teleport request | Everyone |
 | `/tpdeny` | Deny teleport request | Everyone |
 | `/warp [name]` | Teleport to a warp | Everyone |
@@ -29,6 +30,7 @@ This page documents all commands available in EliteEssentials.
 | `/god` | Toggle invincibility | Admin |
 | `/heal` | Restore full health | Admin |
 | `/fly` | Toggle flight mode | Admin |
+| `/flyspeed <speed>` | Set fly speed (1-100 or reset) | Admin |
 | `/sleeppercent [%]` | Set sleep percentage | Admin |
 | `/eliteessentials reload` | Reload configuration | Admin |
 
@@ -158,6 +160,20 @@ Request to teleport to another player.
 - Cannot send multiple requests to the same player
 - Cannot request to teleport to yourself
 
+### /tpahere <player>
+
+Request a player to teleport to you (opposite of `/tpa`).
+
+**Usage:**
+- `/tpahere Steve` - Request Steve to teleport to you
+
+**Behavior:**
+- Target player receives a notification
+- Request expires after timeout (default: 30 seconds)
+- If accepted, the target player teleports to you
+- Cannot send multiple requests to the same player
+- Cannot request yourself
+
 ### /tpaccept
 
 Accept a pending teleport request.
@@ -166,8 +182,10 @@ Accept a pending teleport request.
 - `/tpaccept` - Accept the most recent request
 
 **Behavior:**
-- Accepts the most recent non-expired request
-- Requester must stand still during warmup
+- Accepts the most recent non-expired request (TPA or TPAHERE)
+- For TPA: Requester teleports to you
+- For TPAHERE: You teleport to requester
+- Warmup applies to the person being teleported
 - Both players are notified of the result
 
 ### /tpdeny
@@ -345,6 +363,26 @@ Toggle creative flight mode.
 **Behavior:**
 - Enables creative-style flight without being in creative mode
 - Double-tap jump to start flying
+- Admin only
+
+### /flyspeed <speed>
+
+Set your fly speed multiplier.
+
+**Usage:**
+- `/flyspeed reset` - Reset to default speed (15)
+- `/flyspeed 1` - Set to very slow speed
+- `/flyspeed 15` - Set to default speed
+- `/flyspeed 50` - Set to 50x speed (very fast!)
+- `/flyspeed 100` - Set to maximum speed (insane!)
+
+**Valid Range:** 1-100, or "reset" to restore default (15)
+
+**Behavior:**
+- Modifies how fast you fly when flight is enabled
+- Higher values = faster flight
+- Default speed is 15
+- **WARNING**: Setting speed to 0 will crash the server (validation prevents this)
 - Admin only
 
 ## Admin Commands
