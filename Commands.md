@@ -18,6 +18,8 @@ This page documents all commands available in EliteEssentials.
 | `/tpahere <player>` | Request player to teleport to you | Everyone |
 | `/tpaccept` | Accept teleport request | Everyone |
 | `/tpdeny` | Deny teleport request | Everyone |
+| `/tphere <player>` | Teleport player to you (instant) | Admin |
+| `/list` | Show all online players | Everyone |
 | `/warp [name]` | Teleport to a warp | Everyone |
 | `/warps` | List all warps | Everyone |
 | `/setwarp <name> [perm]` | Create a warp | Admin |
@@ -202,6 +204,21 @@ Deny a pending teleport request.
 **Behavior:**
 - Denies the most recent non-expired request
 - Requester is notified their request was denied
+
+### /tphere <player>
+
+Instantly teleport a player to your location (admin command).
+
+**Usage:**
+- `/tphere Steve` - Teleport Steve to your location
+
+**Behavior:**
+- Instant teleport with no warmup or cooldown
+- Target player's location is saved for `/back`
+- Admin only
+- Useful for bringing players to you for assistance or moderation
+
+**Permission:** Admin only
 
 ## Warp Commands
 
@@ -400,12 +417,14 @@ Broadcast a message to all online players.
 
 **Usage:**
 - `/broadcast Server restart in 5 minutes!` - Send announcement to everyone
+- `/broadcast &l&6Important: &fMaintenance tonight` - With color codes
 - `/bc Welcome to the server!` - Using the alias
 
 **Aliases:** `/bc`
 
 **Behavior:**
 - Message is sent to all online players
+- Supports color codes (`&a`, `&c`, `&l`, `&o`, `&r`)
 - Displayed with `[BROADCAST]` prefix (customizable in config)
 - Admin only
 
@@ -416,6 +435,29 @@ The broadcast format can be customized in `config.json`:
   "broadcast": "[BROADCAST] {message}"
 }
 ```
+
+### /list
+
+Show all online players.
+
+**Usage:**
+- `/list` - Display all online players
+
+**Aliases:** `/online`, `/who`
+
+**Behavior:**
+- Shows player count and maximum players
+- Lists all player names in alphabetical order
+- Helpful for finding exact player names for commands
+- Everyone can use
+
+**Example Output:**
+```
+Online Players (5/100):
+Alice, Bob, Charlie, Dave, EliteScouter
+```
+
+**Note:** This command is especially useful since Hytale doesn't currently support tab completion for player names in commands.
 
 ### /clearinv
 
