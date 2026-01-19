@@ -9,6 +9,7 @@
 
 ### Reference
 - [Permissions](Permissions)
+- [LuckPerms Setup](LuckPerms-Setup)
 - [Placeholders](Placeholders)
 - [Data Storage](Data-Storage)
 - [Chat Formatting](Chat-Formatting)

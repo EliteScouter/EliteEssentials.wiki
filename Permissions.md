@@ -2,6 +2,8 @@
 
 EliteEssentials supports two permission modes to accommodate different server setups.
 
+**Looking to set up LuckPerms?** See the [LuckPerms Setup Guide](LuckPerms-Setup.md) for ready-to-use commands.
+
 ## Permission Modes
 
 ### Simple Mode (Default)
