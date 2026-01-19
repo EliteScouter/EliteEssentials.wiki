@@ -2,6 +2,28 @@
 
 EliteEssentials provides a powerful group-based chat formatting system that allows you to customize how chat messages appear based on player groups. This works seamlessly with both LuckPerms and the simple permission system.
 
+## Quick Reference: Color Codes
+
+EliteEssentials uses `&` followed by a code for colors and formatting. These work in:
+- Chat formatting (group prefixes and messages)
+- MOTD (Message of the Day)
+- Rules
+- Broadcast messages
+- Join messages
+
+**Colors:**
+`&0` Black, `&1` Dark Blue, `&2` Dark Green, `&3` Dark Aqua, `&4` Dark Red, `&5` Dark Purple, `&6` Gold, `&7` Gray, `&8` Dark Gray, `&9` Blue, `&a` Green, `&b` Aqua, `&c` Red, `&d` Light Purple, `&e` Yellow, `&f` White
+
+**Formatting:**
+`&l` Bold, `&o` Italic, `&r` Reset (back to normal)
+
+**Examples:**
+- `&cRed text` - Red text
+- `&l&6Bold gold text` - Bold gold text
+- `&a[&lVIP&r&a] {player}` - Green VIP tag with bold VIP text
+
+**Note:** Unicode symbols (★, ✦, →, etc.) are NOT supported in Hytale chat. Use only alphanumeric characters and basic punctuation.
+
 ## Overview
 
 The chat formatting system allows you to:
@@ -298,3 +320,56 @@ Result: Bold dark red/red OWNER tag, dark red name, white message
 - [Configuration](Configuration) - General configuration guide
 - [Permissions](Permissions) - Permission system documentation
 - [Placeholders](Placeholders) - All available placeholders
+
+## Where Else Can I Use Colors?
+
+Color codes work in many places throughout EliteEssentials:
+
+### MOTD (Message of the Day)
+Edit `mods/EliteEssentials/motd.json`:
+```json
+[
+  "&7&l=====================================",
+  "&a&lWelcome to &c&lMyServer",
+  "&7&l=====================================",
+  "&fWe're glad you're here, &e{player}&f!",
+  "&aHave fun!"
+]
+```
+
+### Rules
+Edit `mods/EliteEssentials/rules.json`:
+```json
+[
+  "&6&l===== Server Rules =====",
+  "&e1. &fBe respectful to all players",
+  "&e2. &fNo cheating or hacking",
+  "&e3. &fNo griefing or stealing",
+  "&e4. &fHave fun!"
+]
+```
+
+### Broadcast Messages
+Use color codes directly in the command:
+```
+/broadcast &l&6Server restart in 5 minutes!
+/bc &cImportant: &fMaintenance tonight at 10 PM
+```
+
+### Join Messages
+Edit in `config.json`:
+```json
+"joinMsg": {
+  "joinMessage": "&e{player} &7joined the server.",
+  "firstJoinMessage": "&a&l[+] &e{player} &7joined for the first time!"
+}
+```
+
+### Config Messages
+Most messages in `config.json` support color codes:
+```json
+"messages": {
+  "homeTeleported": "&aYou have been teleported to &e{name}&a!",
+  "noPermission": "&cYou don't have permission to use this command."
+}
+```
