@@ -30,6 +30,7 @@ This page documents all commands available in EliteEssentials.
 | `/reply <message>` | Reply to last message | Everyone |
 | `/motd` | Display Message of the Day | Everyone |
 | `/rules` | Display server rules | Everyone |
+| `/discord` | Display server discord info | Everyone |
 | `/broadcast <message>` | Broadcast to all players | Admin |
 | `/clearinv` | Clear all inventory items | Admin |
 | `/top` | Teleport to highest block | Admin |
@@ -410,6 +411,46 @@ Edit `mods/EliteEssentials/rules.json` to customize the rules. The file contains
   ]
 }
 ```
+
+### /discord
+
+Display the server's discord information with clickable invite link.
+
+**Usage:**
+- `/discord` - Display the server's discord info
+
+**Behavior:**
+- Shows the discord info configured in `discord.json`
+- Supports color codes for attractive formatting
+- URLs are automatically made clickable
+- Fully customizable content
+
+**Configuration:**
+Edit `mods/EliteEssentials/discord.json` to customize the discord info. The file contains an array of lines with color code support.
+
+**Example discord.json:**
+```json
+{
+  "lines": [
+    "",
+    "&b&l========================================",
+    "&e&l         JOIN OUR DISCORD!",
+    "&b&l========================================",
+    "",
+    "&7THIS IS AN EXAMPLE - Edit discord.json to customize!",
+    "",
+    "&aWELCOME TO EliteEssentials!",
+    "",
+    "&7Please join our discord at:",
+    "&bhttps://discord.gg/CEP7XuH2D2",
+    "",
+    "&7Click the link above to join!",
+    ""
+  ]
+}
+```
+
+**Note:** The discord link is automatically made clickable in chat. Players can click it to open the invite in their browser.
 
 ### /broadcast <message>
 

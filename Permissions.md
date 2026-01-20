@@ -42,6 +42,12 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/kit` | Everyone |
 | `/msg <player> <message>` | Everyone |
 | `/reply <message>` | Everyone |
+| `/motd` | Everyone |
+| `/rules` | Everyone |
+| `/discord` | Everyone |
+| `/list` | Everyone |
+| `/broadcast <message>` | Admin |
+| `/clearinv` | Admin |
 | `/top` | Admin |
 | `/god` | Admin |
 | `/heal` | Admin |
@@ -145,6 +151,8 @@ eliteessentials
 | `eliteessentials.command.warp.delete` | Use /delwarp to delete warps |
 | `eliteessentials.command.warp.admin` | Use /warpadmin for administration |
 | `eliteessentials.command.warp.<name>` | Access a specific warp (e.g., `.warp.shop`) |
+| `eliteessentials.command.warp.limit.<n>` | Set max warps (e.g., `.limit.10` for 10 warps) |
+| `eliteessentials.command.warp.limit.unlimited` | Unlimited warps |
 | `eliteessentials.command.warp.bypass.cooldown` | Bypass warp cooldown |
 | `eliteessentials.command.warp.bypass.warmup` | Bypass warp warmup |
 
@@ -176,6 +184,12 @@ eliteessentials
 | `eliteessentials.command.misc.god` | Use /god to toggle invincibility |
 | `eliteessentials.command.misc.heal` | Use /heal to restore health |
 | `eliteessentials.command.misc.fly` | Use /fly to toggle flight |
+| `eliteessentials.command.misc.motd` | Use /motd to view message of the day |
+| `eliteessentials.command.misc.rules` | Use /rules to view server rules |
+| `eliteessentials.command.misc.discord` | Use /discord to view discord info |
+| `eliteessentials.command.misc.broadcast` | Use /broadcast to send announcements |
+| `eliteessentials.command.misc.clearinv` | Use /clearinv to clear inventory |
+| `eliteessentials.command.misc.list` | Use /list to see online players |
 
 ### Admin Permissions
 

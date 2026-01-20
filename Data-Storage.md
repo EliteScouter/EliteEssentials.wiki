@@ -7,16 +7,18 @@ EliteEssentials stores all persistent data in JSON files within the mod's data f
 ```
 mods/
   EliteEssentials/
-    config.json       - Configuration settings
-    homes.json        - Player home locations
-    warps.json        - Server warp locations
-    back.json         - Player back locations (previous positions)
-    spawn.json        - Server spawn location
-    kits.json         - Kit definitions
-    kit_claims.json   - Player kit claim tracking
-    motd.json         - Message of the Day content
-    rules.json        - Server rules content
-    first_join.json   - First join tracking
+    config.json         - Configuration settings
+    homes.json          - Player home locations
+    warps.json          - Server warp locations
+    back.json           - Player back locations (previous positions)
+    spawn.json          - Server spawn location
+    kits.json           - Kit definitions
+    kit_claims.json     - Player kit claim tracking
+    motd.json           - Message of the Day content
+    rules.json          - Server rules content
+    discord.json        - Discord info content
+    autobroadcast.json  - Auto broadcast configuration
+    first_join.json     - First join tracking
 ```
 
 ## File Formats
@@ -220,6 +222,69 @@ Tracks which players have joined the server before.
 - Used to determine if a player is joining for the first time
 - Enables special first-join messages
 
+### discord.json
+
+Stores the server discord information with color code support.
+
+```json
+{
+  "lines": [
+    "",
+    "&b&l========================================",
+    "&e&l         JOIN OUR DISCORD!",
+    "&b&l========================================",
+    "",
+    "&aWELCOME TO Our Server!",
+    "",
+    "&7Please join our discord at:",
+    "&bhttps://discord.gg/YourInvite",
+    "",
+    "&7Click the link above to join!",
+    ""
+  ]
+}
+```
+
+**Structure:**
+- Array of strings, each representing a line
+- Supports color codes for formatting
+- URLs are automatically detected and made clickable
+- Fully customizable content
+
+### autobroadcast.json
+
+Stores automatic broadcast configurations.
+
+```json
+{
+  "broadcasts": [
+    {
+      "id": "example",
+      "enabled": true,
+      "intervalSeconds": 600,
+      "prefix": "",
+      "random": false,
+      "requirePlayers": true,
+      "messages": [
+        "&5&l[Discord]&7 - &fJoin our community!\n&7Chat, updates & support.\n&bhttps://discord.gg/YourInvite",
+        "&6&l[Tip]&7 - &fNeed help?\n&7Check out &e/help &7for commands."
+      ]
+    }
+  ]
+}
+```
+
+**Structure:**
+- `broadcasts` - Array of broadcast group objects
+- Each broadcast group has:
+  - `id` - Unique identifier
+  - `enabled` - Whether this broadcast is active
+  - `intervalSeconds` - Time between broadcasts
+  - `prefix` - Optional prefix (supports color codes)
+  - `random` - If true, picks random message; if false, cycles sequentially
+  - `requirePlayers` - Only broadcast when players are online
+  - `messages` - Array of messages (use `\n` for multi-line)
+
 ## Data Persistence
 
 ### When Data is Saved
@@ -229,6 +294,8 @@ Tracks which players have joined the server before.
 - **Back** - Saved periodically and on server shutdown
 - **MOTD** - Loaded on startup and when `/ee reload` is used
 - **Rules** - Loaded on startup and when `/ee reload` is used
+- **Discord** - Loaded on startup and when `/ee reload` is used
+- **Auto Broadcast** - Loaded on startup and when `/ee reload` is used
 - **First Join** - Saved immediately when a new player joins
 - **All Data** - Saved on server shutdown
 

@@ -166,7 +166,8 @@ This setting controls how command access is determined:
   "radius": 50,
   "minY": -1,
   "maxY": -1,
-  "disablePvp": true
+  "disablePvp": true,
+  "disableAllDamage": false
 }
 ```
 
@@ -177,8 +178,11 @@ This setting controls how command access is determined:
 | `minY` | int | `-1` | Minimum Y level to protect (-1 = no limit) |
 | `maxY` | int | `-1` | Maximum Y level to protect (-1 = no limit) |
 | `disablePvp` | boolean | `true` | Disable PvP in spawn area |
+| `disableAllDamage` | boolean | `false` | Disable ALL damage in spawn area (fall, fire, drowning, etc.) |
 
 **Important:** Spawn protection requires `/setspawn` to be used first. The protection area is centered on the spawn location set by an admin.
+
+**disableAllDamage:** When enabled, players in the spawn area are completely invulnerable to all damage sources including fall damage, fire, drowning, mob attacks, and environmental damage. This is useful for spawn areas where you want players to be completely safe.
 
 ### Warps
 
@@ -186,7 +190,15 @@ This setting controls how command access is determined:
 "warps": {
   "enabled": true,
   "cooldownSeconds": 0,
-  "warmupSeconds": 3
+  "warmupSeconds": 3,
+  "maxWarps": -1,
+  "groupLimits": {
+    "Admin": -1,
+    "Owner": -1,
+    "Moderator": 20,
+    "VIP": 10,
+    "Default": 5
+  }
 }
 ```
 
@@ -195,6 +207,16 @@ This setting controls how command access is determined:
 | `enabled` | boolean | `true` | Enable/disable warp commands |
 | `cooldownSeconds` | int | `0` | Cooldown between /warp uses |
 | `warmupSeconds` | int | `3` | Warmup time before teleport |
+| `maxWarps` | int | `-1` | Maximum warps that can be created (-1 = unlimited) |
+| `groupLimits` | object | see below | Per-group warp limits (advanced permissions mode) |
+
+**Warp Limits:**
+- `maxWarps`: Global limit for total warps. Set to `-1` for unlimited.
+- `groupLimits`: Per-group limits when using advanced permissions mode. Players get the highest limit from their groups. Use `-1` for unlimited.
+
+**Permission-based limits (Advanced Mode):**
+- `eliteessentials.command.warp.limit.<number>` - Set specific limit
+- `eliteessentials.command.warp.limit.unlimited` - Unlimited warps
 
 ### Sleep (Night Skip)
 
@@ -225,6 +247,82 @@ This setting controls how command access is determined:
 | `enabled` | boolean | `true` | Enable/disable death messages |
 | `showKiller` | boolean | `true` | Show killer name (player or mob) |
 | `showCause` | boolean | `true` | Show death cause (fall, fire, etc.) |
+
+### Discord
+
+```json
+"discord": {
+  "enabled": true
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the /discord command |
+
+**Configuration:**
+The discord content is configured in `mods/EliteEssentials/discord.json`. Edit this file to customize your server's discord information. URLs are automatically made clickable.
+
+### Auto Broadcast
+
+```json
+"autoBroadcast": {
+  "enabled": true
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the auto broadcast system |
+
+**Configuration:**
+Auto broadcasts are configured in `mods/EliteEssentials/autobroadcast.json`. This file contains an array of broadcast groups, each with their own settings.
+
+**Example autobroadcast.json:**
+```json
+{
+  "broadcasts": [
+    {
+      "id": "discord",
+      "enabled": true,
+      "intervalSeconds": 600,
+      "prefix": "",
+      "random": false,
+      "requirePlayers": true,
+      "messages": [
+        "&5&l[Discord]&7 - &fJoin our community!\n&7Chat, updates, events & support.\n&bhttps://discord.gg/YourInvite",
+        "&6&l[Tip]&7 - &fNeed help getting started?\n&7Check out our commands with &e/help\n&7Set your home with &e/sethome"
+      ]
+    }
+  ]
+}
+```
+
+**Broadcast Options:**
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `id` | string | required | Unique identifier for this broadcast group |
+| `enabled` | boolean | `true` | Enable/disable this specific broadcast |
+| `intervalSeconds` | int | `600` | Seconds between broadcasts |
+| `prefix` | string | `""` | Prefix added before each message (supports color codes) |
+| `random` | boolean | `false` | If true, picks random message; if false, cycles sequentially |
+| `requirePlayers` | boolean | `true` | Only broadcast when players are online |
+| `messages` | array | required | Array of messages to broadcast |
+
+**Multi-line Messages:**
+Use `\n` within a message string to create multiple lines:
+```json
+"messages": [
+  "&5&l[Discord]&7 - &fJoin our community!\n&7Chat, updates & support.\n&bhttps://discord.gg/YourInvite"
+]
+```
+
+**Color Codes:**
+All standard color codes are supported: `&0-9`, `&a-f`, `&l` (bold), `&o` (italic), `&r` (reset)
+
+**Clickable URLs:**
+URLs starting with `http://` or `https://` are automatically made clickable.
 
 ### Messages (Localization)
 
