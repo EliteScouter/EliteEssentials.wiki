@@ -39,6 +39,7 @@ This page documents all commands available in EliteEssentials.
 | `/fly` | Toggle flight mode | Admin |
 | `/flyspeed <speed>` | Set fly speed (1-100 or reset) | Admin |
 | `/sleeppercent [%]` | Set sleep percentage | Admin |
+| `/alias` | Manage command aliases | Admin |
 | `/eliteessentials reload` | Reload configuration | Admin |
 
 ## Home Commands
@@ -612,6 +613,39 @@ Reload the plugin configuration from disk.
 - Reloads all configuration values
 - Does not reload homes, warps, or back data (already in memory)
 - Useful for applying config changes without restart
+
+## Command Aliases
+
+### /alias
+
+Create custom shortcut commands that execute existing commands.
+
+**Usage:**
+- `/alias create <name> <command> [permission]` - Create an alias
+- `/alias delete <name>` - Delete an alias
+- `/alias list` - List all aliases
+- `/alias info <name>` - Show alias details
+
+**Examples:**
+- `/alias create explore warp explore` - Makes `/explore` execute `/warp explore`
+- `/alias create hub warp spawn everyone` - Creates `/hub` accessible to everyone
+- `/alias create staffwarp warp staff op` - Creates `/staffwarp` for admins only
+
+**Command Chains:**
+Use `;` to execute multiple commands in sequence:
+- `/alias create prep warp spawn; heal; fly` - Teleports to spawn, heals, and enables fly
+
+**Compatible Commands:** `warp`, `spawn`
+
+**Permission Levels:**
+- `everyone` (default) - All players can use
+- `op` - Only admins can use
+- Custom permission node - Requires specific permission
+
+**Behavior:**
+- Aliases are registered as real commands immediately (no restart needed)
+- Stored in `aliases.json`
+- Admin only to create/delete
 
 ## Disabled Commands
 

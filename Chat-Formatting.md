@@ -14,6 +14,11 @@ EliteEssentials uses `&` followed by a code for colors and formatting. These wor
 **Colors:**
 `&0` Black, `&1` Dark Blue, `&2` Dark Green, `&3` Dark Aqua, `&4` Dark Red, `&5` Dark Purple, `&6` Gold, `&7` Gray, `&8` Dark Gray, `&9` Blue, `&a` Green, `&b` Aqua, `&c` Red, `&d` Light Purple, `&e` Yellow, `&f` White
 
+**Hex Colors (NEW!):**
+Use `&#RRGGBB` for precise colors. Example: `&#FF5500` for orange.
+- Per-character gradients: `&#FF0000H&#FF5500e&#FFAA00l&#FFFF00l&#AAFF00o`
+- Mix with standard codes: `&#FF0000Red &aGreen &#0000FFBlue`
+
 **Formatting:**
 `&l` Bold, `&o` Italic, `&r` Reset (back to normal)
 
@@ -101,8 +106,21 @@ Use `&` followed by a code for colors and formatting:
 | `&l` | Bold | - | `&lBold text` |
 | `&o` | Italic | - | `&oItalic text` |
 | `&r` | Reset | - | `&cRed&r Normal` |
+| `&#RRGGBB` | Hex Color | Any | `&#FF5500Orange text` |
 
-**Note:** The hex values above are the actual RGB colors used by EliteEssentials. These match the standard Minecraft color codes.
+**Hex Color Support (NEW!):**
+Use `&#RRGGBB` format for any RGB color:
+- `&#FF0000` = Pure Red
+- `&#00FF00` = Pure Green
+- `&#0000FF` = Pure Blue
+- `&#FF5500` = Orange
+- `&#AA00FF` = Purple
+
+**Gradient Example:**
+```
+&#FF0000A&#FF3300d&#FF6600m&#FF9900i&#FFCC00n
+```
+Creates a red-to-yellow gradient effect on "Admin".
 
 ### Format Examples
 

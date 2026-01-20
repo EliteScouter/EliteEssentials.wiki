@@ -148,7 +148,9 @@ This setting controls how command access is determined:
 "spawn": {
   "enabled": true,
   "cooldownSeconds": 0,
-  "warmupSeconds": 3
+  "warmupSeconds": 3,
+  "perWorld": false,
+  "mainWorld": "default"
 }
 ```
 
@@ -157,6 +159,8 @@ This setting controls how command access is determined:
 | `enabled` | boolean | `true` | Enable/disable the /spawn command |
 | `cooldownSeconds` | int | `0` | Cooldown between uses |
 | `warmupSeconds` | int | `3` | Warmup time before teleport |
+| `perWorld` | boolean | `false` | If false, always teleport to main world spawn; if true, teleport to current world's spawn |
+| `mainWorld` | string | `"default"` | Which world is the main world (used when perWorld=false) |
 
 ### Spawn Protection
 
