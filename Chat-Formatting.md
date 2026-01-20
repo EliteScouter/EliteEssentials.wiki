@@ -80,27 +80,29 @@ The `groupFormats` section defines the chat format for each group. The format st
 
 Use `&` followed by a code for colors and formatting:
 
-| Code | Color/Format | Example |
-|------|--------------|---------|
-| `&0` | Black | `&0Black text` |
-| `&1` | Dark Blue | `&1Dark blue text` |
-| `&2` | Dark Green | `&2Dark green text` |
-| `&3` | Dark Aqua | `&3Dark aqua text` |
-| `&4` | Dark Red | `&4Dark red text` |
-| `&5` | Dark Purple | `&5Dark purple text` |
-| `&6` | Gold | `&6Gold text` |
-| `&7` | Gray | `&7Gray text` |
-| `&8` | Dark Gray | `&8Dark gray text` |
-| `&9` | Blue | `&9Blue text` |
-| `&a` | Green | `&aGreen text` |
-| `&b` | Aqua | `&bAqua text` |
-| `&c` | Red | `&cRed text` |
-| `&d` | Light Purple | `&dLight purple text` |
-| `&e` | Yellow | `&eYellow text` |
-| `&f` | White | `&fWhite text` |
-| `&l` | Bold | `&lBold text` |
-| `&o` | Italic | `&oItalic text` |
-| `&r` | Reset | `&cRed&r Normal` |
+| Code | Color/Format | Hex Value | Example |
+|------|--------------|-----------|---------|
+| `&0` | Black | `#000000` | `&0Black text` |
+| `&1` | Dark Blue | `#0000AA` | `&1Dark blue text` |
+| `&2` | Dark Green | `#00AA00` | `&2Dark green text` |
+| `&3` | Dark Aqua | `#00AAAA` | `&3Dark aqua text` |
+| `&4` | Dark Red | `#AA0000` | `&4Dark red text` |
+| `&5` | Dark Purple | `#AA00AA` | `&5Dark purple text` |
+| `&6` | Gold | `#FFAA00` | `&6Gold text` |
+| `&7` | Gray | `#AAAAAA` | `&7Gray text` |
+| `&8` | Dark Gray | `#555555` | `&8Dark gray text` |
+| `&9` | Blue | `#5555FF` | `&9Blue text` |
+| `&a` | Green | `#55FF55` | `&aGreen text` |
+| `&b` | Aqua | `#55FFFF` | `&bAqua text` |
+| `&c` | Red | `#FF5555` | `&cRed text` |
+| `&d` | Light Purple | `#FF55FF` | `&dLight purple text` |
+| `&e` | Yellow | `#FFFF55` | `&eYellow text` |
+| `&f` | White | `#FFFFFF` | `&fWhite text` |
+| `&l` | Bold | - | `&lBold text` |
+| `&o` | Italic | - | `&oItalic text` |
+| `&r` | Reset | - | `&cRed&r Normal` |
+
+**Note:** The hex values above are the actual RGB colors used by EliteEssentials. These match the standard Minecraft color codes.
 
 ### Format Examples
 
