@@ -72,6 +72,120 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 
 In Simple Mode, "Admin" means players with OP status or the `eliteessentials.admin.*` permission.
 
+## Permission Hierarchy (Advanced Mode)
+
+```
+eliteessentials
+├── command
+│   ├── home                        # Home category
+│   │   ├── home                    # /home command
+│   │   ├── sethome                 # /sethome command
+│   │   ├── delhome                 # /delhome command
+│   │   ├── homes                   # /homes command (GUI)
+│   │   ├── limit
+│   │   │   ├── <number>            # Max homes (e.g., limit.5)
+│   │   │   └── unlimited           # Unlimited homes
+│   │   └── bypass
+│   │       ├── cooldown            # Bypass home cooldown
+│   │       └── warmup              # Bypass home warmup
+│   │
+│   ├── tp                          # Teleport category
+│   │   ├── tpa                     # /tpa command
+│   │   ├── tpahere                 # /tpahere command
+│   │   ├── tpaccept                # /tpaccept command
+│   │   ├── tpdeny                  # /tpdeny command
+│   │   ├── rtp                     # /rtp command
+│   │   ├── back                    # /back command
+│   │   │   └── ondeath             # Use /back after death
+│   │   ├── top                     # /top command (Admin)
+│   │   ├── tphere                  # /tphere command (Admin)
+│   │   └── bypass
+│   │       ├── cooldown            # Bypass all tp cooldowns
+│   │       │   ├── rtp             # Bypass RTP cooldown
+│   │       │   ├── back            # Bypass back cooldown
+│   │       │   └── tpa             # Bypass TPA cooldown
+│   │       └── warmup              # Bypass all tp warmups
+│   │           └── rtp             # Bypass RTP warmup
+│   │
+│   ├── warp                        # Warp category
+│   │   ├── use                     # Teleport to ALL public warps
+│   │   ├── list                    # /warp (GUI) and /warp list
+│   │   ├── set                     # /warpadmin create (Admin)
+│   │   ├── delete                  # /warpadmin delete (Admin)
+│   │   ├── admin                   # /warpadmin command (Admin)
+│   │   ├── setperm                 # /warpsetperm (Admin)
+│   │   ├── setdesc                 # /warpsetdesc (Admin)
+│   │   ├── <warpname>              # Access specific warp
+│   │   ├── limit
+│   │   │   ├── <number>            # Max warps player can create
+│   │   │   └── unlimited           # Unlimited warp creation
+│   │   └── bypass
+│   │       ├── cooldown            # Bypass warp cooldown
+│   │       └── warmup              # Bypass warp warmup
+│   │
+│   ├── spawn                       # Spawn category
+│   │   ├── use                     # /spawn command
+│   │   ├── set                     # /setspawn command (Admin)
+│   │   ├── protection
+│   │   │   └── bypass              # Bypass spawn protection
+│   │   └── bypass
+│   │       ├── cooldown            # Bypass spawn cooldown
+│   │       └── warmup              # Bypass spawn warmup
+│   │
+│   ├── kit                         # Kit category
+│   │   ├── use                     # Base permission for /kit
+│   │   ├── gui                     # Open kit selection GUI
+│   │   ├── <kitname>               # Access specific kit
+│   │   ├── create                  # /kitcreate (Admin)
+│   │   ├── delete                  # /kitdelete (Admin)
+│   │   └── bypass
+│   │       └── cooldown            # Bypass kit cooldowns
+│   │
+│   ├── misc                        # Utility commands
+│   │   ├── msg                     # /msg command
+│   │   ├── reply                   # /reply command
+│   │   ├── motd                    # /motd command
+│   │   ├── rules                   # /rules command
+│   │   ├── discord                 # /discord command
+│   │   ├── list                    # /list command
+│   │   ├── eehelp                  # /eehelp command
+│   │   ├── seen                    # /seen command
+│   │   ├── god                     # /god command (Admin)
+│   │   ├── heal                    # /heal command (Admin)
+│   │   │   ├── bypass
+│   │   │   │   └── cooldown        # Bypass heal cooldown
+│   │   │   └── cooldown
+│   │   │       └── <seconds>       # Custom heal cooldown
+│   │   ├── fly                     # /fly command (Admin)
+│   │   ├── flyspeed                # /flyspeed command (Admin)
+│   │   ├── broadcast               # /broadcast command (Admin)
+│   │   ├── clearinv                # /clearinv command (Admin)
+│   │   └── sleeppercent            # /sleeppercent command (Admin)
+│   │
+│   └── economy                     # Economy commands
+│       ├── wallet                  # /wallet (own balance)
+│       │   ├── others              # /wallet <player>
+│       │   └── admin               # /wallet set/add/remove
+│       ├── pay                     # /pay command
+│       └── baltop                  # /baltop command
+│
+├── bypass
+│   └── cost                        # Bypass ALL command costs
+│       ├── home                    # Bypass home cost
+│       ├── sethome                 # Bypass sethome cost
+│       ├── spawn                   # Bypass spawn cost
+│       ├── warp                    # Bypass warp cost
+│       ├── back                    # Bypass back cost
+│       ├── rtp                     # Bypass RTP cost
+│       ├── tpa                     # Bypass TPA cost
+│       └── tpahere                 # Bypass TPAHere cost
+│
+└── admin
+    ├── *                           # Full admin access (wildcard)
+    ├── reload                      # /eliteessentials reload
+    └── alias                       # /alias commands
+```
+
 ## Complete Permission Reference (Advanced Mode)
 
 ### Home Commands
