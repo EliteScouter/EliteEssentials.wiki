@@ -11,7 +11,7 @@ This guide provides ready-to-use LuckPerms commands to quickly set up permission
    ```
 3. Reload EliteEssentials: `/ee reload`
 
-## Quick Setup (Copy & Paste)
+## Quick Setup (Copy and Paste)
 
 ### Step 1: Set Up Default Group (All Players)
 
@@ -43,6 +43,9 @@ Copy and paste these commands into your server console:
 /lp group default permission set eliteessentials.command.kit.starter true
 /lp group default permission set eliteessentials.command.misc.eehelp true
 /lp group default permission set eliteessentials.command.misc.seen true
+/lp group default permission set eliteessentials.command.economy.wallet true
+/lp group default permission set eliteessentials.command.economy.pay true
+/lp group default permission set eliteessentials.command.economy.baltop true
 ```
 
 This gives all players:
@@ -52,17 +55,18 @@ This gives all players:
 - Kit GUI with starter kit access
 - Communication commands (msg, motd, rules, discord, list)
 - Help command to see available commands
+- Economy commands (wallet, pay, baltop)
 
 ### Step 2: Set Up Warp Permissions
 
 Warps have a two-tier permission system:
 
-**Option A: Give access to ALL public warps**
+Option A: Give access to ALL public warps
 ```
 /lp group default permission set eliteessentials.command.warp.use true
 ```
 
-**Option B: Give access to SPECIFIC warps only**
+Option B: Give access to SPECIFIC warps only
 ```
 /lp group default permission set eliteessentials.command.warp.spawn true
 /lp group default permission set eliteessentials.command.warp.shop true
@@ -72,7 +76,7 @@ This lets players see the warp list but only teleport to warps they have specifi
 
 ### Step 3: Set Up Admin Group
 
-**Option A: Use Wildcard (Recommended)**
+Option A: Use Wildcard (Recommended)
 
 ```
 /lp creategroup admin
@@ -82,7 +86,7 @@ This lets players see the warp list but only teleport to warps they have specifi
 
 The `eliteessentials.admin.*` wildcard gives access to ALL admin commands.
 
-**Option B: Individual Permissions (Granular Control)**
+Option B: Individual Permissions (Granular Control)
 
 ```
 /lp creategroup admin
@@ -107,8 +111,7 @@ The `eliteessentials.admin.*` wildcard gives access to ALL admin commands.
 /lp group admin permission set eliteessentials.command.tp.tphere true
 /lp group admin permission set eliteessentials.command.spawn.protection.bypass true
 /lp group admin permission set eliteessentials.admin.alias true
-/lp group admin permission set eliteessentials.command.misc.wallet.admin true
-/lp group admin permission set eliteessentials.command.misc.eco true
+/lp group admin permission set eliteessentials.command.economy.wallet.admin true
 ```
 
 ### Step 4: Add Users to Groups
@@ -125,9 +128,9 @@ EliteEssentials has a flexible warp permission system:
 |------------|--------------|
 | `warp.list` | Can open the warp GUI and see the list of warps |
 | `warp.use` | Can teleport to ALL public warps (permission level "all") |
-| `warp.<name>` | Can teleport to a SPECIFIC warp only |
+| `warp.<name>` | Can teleport to ONLY that specific warp |
 
-**Example Setup:**
+Example Setup:
 
 You want players to see all warps but only use certain ones:
 ```
@@ -138,7 +141,7 @@ You want players to see all warps but only use certain ones:
 
 Now players can browse warps but only teleport to "spawn" and "shop".
 
-**VIP players get more warps:**
+VIP players get more warps:
 ```
 /lp group vip permission set eliteessentials.command.warp.viparea true
 /lp group vip permission set eliteessentials.command.warp.farm true
@@ -182,7 +185,7 @@ VIP players get:
 /lp group moderator permission set eliteessentials.command.tp.bypass.cooldown true
 /lp group moderator permission set eliteessentials.command.tp.bypass.warmup true
 /lp group moderator permission set eliteessentials.command.warp.use true
-/lp group moderator permission set eliteessentials.command.misc.wallet.others true
+/lp group moderator permission set eliteessentials.command.economy.wallet.others true
 /lp group moderator permission set eliteessentials.command.home.limit.20 true
 ```
 
@@ -246,6 +249,7 @@ eliteessentials.command.tp.bypass.warmup
 eliteessentials.command.tp.bypass.cooldown.rtp
 eliteessentials.command.tp.bypass.cooldown.back
 eliteessentials.command.tp.bypass.cooldown.tpa
+eliteessentials.command.tp.bypass.warmup.rtp
 ```
 
 ### Warp Commands
@@ -259,6 +263,8 @@ eliteessentials.command.warp.delete        # /warpadmin delete (Admin)
 eliteessentials.command.warp.admin         # /warpadmin (Admin)
 eliteessentials.command.warp.setperm       # /warpsetperm (Admin)
 eliteessentials.command.warp.setdesc       # /warpsetdesc (Admin)
+eliteessentials.command.warp.limit.<n>     # Max warps player can create
+eliteessentials.command.warp.limit.unlimited
 eliteessentials.command.warp.bypass.cooldown
 eliteessentials.command.warp.bypass.warmup
 ```
@@ -297,6 +303,8 @@ eliteessentials.command.misc.eehelp        # /eehelp
 eliteessentials.command.misc.seen          # /seen
 eliteessentials.command.misc.god           # /god (Admin)
 eliteessentials.command.misc.heal          # /heal (Admin)
+eliteessentials.command.misc.heal.bypass.cooldown  # Bypass heal cooldown
+eliteessentials.command.misc.heal.cooldown.<seconds>  # Custom heal cooldown
 eliteessentials.command.misc.fly           # /fly (Admin)
 eliteessentials.command.misc.flyspeed      # /flyspeed (Admin)
 eliteessentials.command.misc.broadcast     # /broadcast (Admin)
@@ -307,13 +315,14 @@ eliteessentials.command.misc.sleeppercent  # /sleeppercent (Admin)
 ### Economy Commands
 
 ```
-eliteessentials.command.misc.wallet        # /wallet (own balance)
-eliteessentials.command.misc.wallet.others # /wallet <player>
-eliteessentials.command.misc.wallet.admin  # /wallet set/add/remove
-eliteessentials.command.misc.pay           # /pay
-eliteessentials.command.misc.baltop        # /baltop
-eliteessentials.command.misc.eco           # /eco (Admin)
+eliteessentials.command.economy.wallet        # /wallet (own balance)
+eliteessentials.command.economy.wallet.others # /wallet <player>
+eliteessentials.command.economy.wallet.admin  # /wallet set/add/remove
+eliteessentials.command.economy.pay           # /pay
+eliteessentials.command.economy.baltop        # /baltop
 ```
+
+Note: The /eco command uses `eliteessentials.admin.*` permission.
 
 ### Cost Bypass
 
@@ -393,10 +402,10 @@ The player needs the `eliteessentials.command.misc.eehelp` permission to use the
 
 ## Notes
 
-- **Wildcards**: Using `eliteessentials.admin.*` or `eliteessentials.admin` gives all admin permissions
-- **Inheritance**: Groups can inherit from other groups (e.g., VIP inherits from default)
-- **Priority**: Higher weight groups override lower ones for chat formatting
-- **Per-item access**: Use specific permissions for warps/kits to control access
-- **Bypass permissions**: Great for VIP/donor perks without making them full admin
+- Wildcards: Using `eliteessentials.admin.*` or `eliteessentials.admin` gives all admin permissions
+- Inheritance: Groups can inherit from other groups (e.g., VIP inherits from default)
+- Priority: Higher weight groups override lower ones for chat formatting
+- Per-item access: Use specific permissions for warps/kits to control access
+- Bypass permissions: Great for VIP/donor perks without making them full admin
 
 For a complete list of all permissions, see the [Permissions](Permissions) page.

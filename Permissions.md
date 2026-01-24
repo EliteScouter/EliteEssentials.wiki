@@ -2,7 +2,7 @@
 
 EliteEssentials supports two permission modes to accommodate different server setups.
 
-**Looking to set up LuckPerms?** See the [LuckPerms Setup Guide](LuckPerms-Setup.md) for ready-to-use commands.
+Looking to set up LuckPerms? See the [LuckPerms Setup Guide](LuckPerms-Setup.md) for ready-to-use commands.
 
 ## Permission Modes
 
@@ -10,8 +10,8 @@ EliteEssentials supports two permission modes to accommodate different server se
 
 When `advancedPermissions` is set to `false` in config.json, commands use simple access levels:
 
-- **Everyone** - All players can use the command
-- **Admin** - Only players with OP status or `eliteessentials.admin.*` permission
+- Everyone: All players can use the command
+- Admin: Only players with OP status or `eliteessentials.admin.*` permission
 
 This mode is ideal for small servers or servers without a permission plugin.
 
@@ -87,7 +87,7 @@ In Simple Mode, "Admin" means players with OP status or the `eliteessentials.adm
 | `eliteessentials.command.home.bypass.cooldown` | Bypass home command cooldown |
 | `eliteessentials.command.home.bypass.warmup` | Bypass home command warmup |
 
-**Home Limits:** Common values are 1, 3, 5, 10, 20, unlimited
+Home Limits: Common values are 1, 3, 5, 10, 20, unlimited
 
 ### Teleport Commands
 
@@ -121,10 +121,12 @@ In Simple Mode, "Admin" means players with OP status or the `eliteessentials.adm
 | `eliteessentials.command.warp.admin` | Use /warpadmin for administration (Admin) |
 | `eliteessentials.command.warp.setperm` | Use /warpsetperm to change warp permissions (Admin) |
 | `eliteessentials.command.warp.setdesc` | Use /warpsetdesc to set warp descriptions (Admin) |
+| `eliteessentials.command.warp.limit.<n>` | Set max warps player can create (Admin feature) |
+| `eliteessentials.command.warp.limit.unlimited` | Unlimited warp creation |
 | `eliteessentials.command.warp.bypass.cooldown` | Bypass warp cooldown |
 | `eliteessentials.command.warp.bypass.warmup` | Bypass warp warmup |
 
-**Warp Permission System:**
+Warp Permission System:
 - `warp.list` - Can see the warp list/GUI
 - `warp.use` - Can teleport to ALL public warps
 - `warp.<name>` - Can teleport to ONLY that specific warp
@@ -152,7 +154,7 @@ This allows you to let players browse warps but only use certain ones.
 | `eliteessentials.command.kit.delete` | Use /kitdelete to delete kits (Admin) |
 | `eliteessentials.command.kit.bypass.cooldown` | Bypass kit cooldowns |
 
-**Kit Permission Notes:**
+Kit Permission Notes:
 - Players need `kit.use` as the base permission
 - Add `kit.gui` to allow opening the GUI with `/kit`
 - Add `kit.<name>` for each kit they should access
@@ -172,6 +174,8 @@ This allows you to let players browse warps but only use certain ones.
 | `eliteessentials.command.misc.seen` | Use /seen to check player info |
 | `eliteessentials.command.misc.god` | Use /god to toggle invincibility (Admin) |
 | `eliteessentials.command.misc.heal` | Use /heal to restore health (Admin) |
+| `eliteessentials.command.misc.heal.bypass.cooldown` | Bypass heal command cooldown |
+| `eliteessentials.command.misc.heal.cooldown.<seconds>` | Set custom heal cooldown (e.g., `.cooldown.30`) |
 | `eliteessentials.command.misc.fly` | Use /fly to toggle flight (Admin) |
 | `eliteessentials.command.misc.flyspeed` | Use /flyspeed to set fly speed (Admin) |
 | `eliteessentials.command.misc.broadcast` | Use /broadcast to send announcements (Admin) |
@@ -182,12 +186,13 @@ This allows you to let players browse warps but only use certain ones.
 
 | Permission | Description |
 |------------|-------------|
-| `eliteessentials.command.misc.wallet` | Use /wallet to view own balance |
-| `eliteessentials.command.misc.wallet.others` | Use /wallet <player> to view others' balance |
-| `eliteessentials.command.misc.wallet.admin` | Use /wallet set/add/remove (Admin) |
-| `eliteessentials.command.misc.pay` | Use /pay to send money |
-| `eliteessentials.command.misc.baltop` | Use /baltop to view leaderboard |
-| `eliteessentials.command.misc.eco` | Use /eco for economy admin (Admin) |
+| `eliteessentials.command.economy.wallet` | Use /wallet to view own balance |
+| `eliteessentials.command.economy.wallet.others` | Use /wallet <player> to view others' balance |
+| `eliteessentials.command.economy.wallet.admin` | Use /wallet set/add/remove (Admin) |
+| `eliteessentials.command.economy.pay` | Use /pay to send money |
+| `eliteessentials.command.economy.baltop` | Use /baltop to view leaderboard |
+
+Note: The /eco command uses `eliteessentials.admin.*` permission.
 
 ### Admin Permissions
 
@@ -242,9 +247,9 @@ eliteessentials.command.misc.discord
 eliteessentials.command.misc.list
 eliteessentials.command.misc.eehelp
 eliteessentials.command.misc.seen
-eliteessentials.command.misc.wallet
-eliteessentials.command.misc.pay
-eliteessentials.command.misc.baltop
+eliteessentials.command.economy.wallet
+eliteessentials.command.economy.pay
+eliteessentials.command.economy.baltop
 ```
 
 ### VIP Group (Add to Default)
@@ -272,7 +277,7 @@ eliteessentials.command.spawn.protection.bypass
 eliteessentials.command.tp.bypass.cooldown
 eliteessentials.command.tp.bypass.warmup
 eliteessentials.command.warp.use
-eliteessentials.command.misc.wallet.others
+eliteessentials.command.economy.wallet.others
 eliteessentials.command.home.limit.20
 ```
 
@@ -299,6 +304,7 @@ Wildcards allow granting multiple permissions at once:
 | `eliteessentials.command.spawn.*` | All spawn commands + bypass |
 | `eliteessentials.command.kit.*` | All kit commands + bypass |
 | `eliteessentials.command.misc.*` | All utility commands |
+| `eliteessentials.command.economy.*` | All economy commands |
 | `eliteessentials.bypass.cost.*` | Bypass all command costs |
 
 ## Checking Permissions
