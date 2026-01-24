@@ -9,7 +9,7 @@ This page documents all commands available in EliteEssentials.
 | `/home [name]` | Teleport to a home | Everyone |
 | `/sethome [name]` | Set a home location | Everyone |
 | `/delhome <name>` | Delete a home | Everyone |
-| `/homes` | List your homes | Everyone |
+| `/homes` | Open homes GUI | Everyone |
 | `/back` | Return to previous location | Everyone |
 | `/spawn` | Teleport to spawn | Everyone |
 | `/setspawn` | Set server spawn location | Admin |
@@ -20,17 +20,25 @@ This page documents all commands available in EliteEssentials.
 | `/tpdeny` | Deny teleport request | Everyone |
 | `/tphere <player>` | Teleport player to you (instant) | Admin |
 | `/list` | Show all online players | Everyone |
-| `/warp [name]` | Teleport to a warp | Everyone |
-| `/warps` | List all warps | Everyone |
-| `/setwarp <name> [perm]` | Create a warp | Admin |
-| `/delwarp <name>` | Delete a warp | Admin |
-| `/warpadmin` | Warp administration panel | Admin |
-| `/kit` | Open kit selection GUI | Everyone |
+| `/warp` | Open warps GUI | Everyone |
+| `/warp <name>` | Teleport to a warp | Everyone |
+| `/warp list` | List all warps (text) | Everyone |
+| `/warpadmin create <name>` | Create a warp | Admin |
+| `/warpadmin delete <name>` | Delete a warp | Admin |
+| `/warpadmin info <name>` | View warp details | Admin |
+| `/warpsetperm <name> <perm>` | Set warp permission | Admin |
+| `/warpsetdesc <name> <desc>` | Set warp description | Admin |
+| `/kit` | Open kit GUI | Everyone |
+| `/kit <name>` | Claim specific kit | Everyone |
+| `/kitcreate` | Create a kit | Admin |
+| `/kitdelete` | Delete a kit | Admin |
 | `/msg <player> <message>` | Send private message | Everyone |
 | `/reply <message>` | Reply to last message | Everyone |
 | `/motd` | Display Message of the Day | Everyone |
 | `/rules` | Display server rules | Everyone |
 | `/discord` | Display server discord info | Everyone |
+| `/eehelp` | Show available commands | Everyone |
+| `/seen <player>` | View player info | Everyone |
 | `/broadcast <message>` | Broadcast to all players | Admin |
 | `/clearinv` | Clear all inventory items | Admin |
 | `/top` | Teleport to highest block | Admin |
@@ -39,6 +47,11 @@ This page documents all commands available in EliteEssentials.
 | `/fly` | Toggle flight mode | Admin |
 | `/flyspeed <speed>` | Set fly speed (1-100 or reset) | Admin |
 | `/sleeppercent [%]` | Set sleep percentage | Admin |
+| `/wallet` | View your balance | Everyone |
+| `/wallet <player>` | View another player's balance | Everyone* |
+| `/pay <player> <amount>` | Send money to another player | Everyone |
+| `/baltop` | View richest players | Everyone |
+| `/eco` | Economy admin commands | Admin |
 | `/alias` | Manage command aliases | Admin |
 | `/eliteessentials reload` | Reload configuration | Admin |
 
@@ -83,10 +96,16 @@ Delete one of your saved homes.
 
 ### /homes
 
-List all your saved homes with their coordinates.
+Open the homes GUI to view and teleport to your saved homes.
 
 **Usage:**
-- `/homes` - Shows all homes with format: `Your homes (count/max): name1, name2, ...`
+- `/homes` - Opens the homes selection GUI
+
+**Behavior:**
+- Opens a clickable GUI showing all your homes
+- Click any home to teleport directly to it
+- Shows home name, coordinates, and world
+- Your current location is saved for `/back` when teleporting
 
 ## Back Command
 
@@ -224,92 +243,140 @@ Instantly teleport a player to your location (admin command).
 
 ## Warp Commands
 
-### /warp [name]
+### /warp
 
-Teleport to a server warp.
+Open the warps GUI or teleport to a warp.
 
 **Usage:**
-- `/warp` - List available warps (same as `/warps`)
-- `/warp shop` - Teleport to the "shop" warp
+- `/warp` - Open the warps GUI
+- `/warp <name>` - Teleport to a specific warp
+- `/warp list` - Show text list of warps
 
 **Behavior:**
-- Only shows/allows warps you have permission to use
-- OP-only warps require admin status
+- GUI shows all warps you have permission to access
+- Click a warp in the GUI to teleport
+- Shows warp name and description (if set)
+- Admins see "[OP Only]" indicator for restricted warps
+- Respects warmup, cooldown, and cost settings
 
-### /warps
+**Permission System:**
+- `warp.list` - Can open GUI and see warp list
+- `warp.use` - Can teleport to ALL public warps
+- `warp.<name>` - Can teleport to ONLY that specific warp
 
-List all available server warps.
-
-**Usage:**
-- `/warps` - Display all warps with coordinates
-
-**Output Format:**
-```
-=== Server Warps ===
-shop - X: 100, Y: 64, Z: -200 [ALL]
-admin - X: 0, Y: 100, Z: 0 [OP]
-Use /warp <name> to teleport.
-```
-
-### /setwarp <name> [permission]
-
-Create or update a server warp at your current location.
-
-**Usage:**
-- `/setwarp shop` - Create warp accessible to everyone
-- `/setwarp shop all` - Create warp accessible to everyone
-- `/setwarp admin op` - Create warp accessible to admins only
-
-**Permission Levels:**
-- `all` - Everyone can use this warp (default)
-- `op` - Only admins/OPs can use this warp
-
-**Warp Name Rules:**
-- Must be alphanumeric (letters, numbers, underscore, dash)
-- Maximum 32 characters
-- Case-insensitive
-
-### /delwarp <name>
-
-Delete a server warp.
-
-**Usage:**
-- `/delwarp shop` - Delete the "shop" warp
+This allows players to browse warps but only use certain ones.
 
 ### /warpadmin
 
-Open the warp administration panel.
+Warp administration commands.
 
 **Usage:**
-- `/warpadmin` - View all warps with detailed info
-- `/warpadmin <name>` - View details for a specific warp
+- `/warpadmin create <name>` - Create a warp at your location
+- `/warpadmin delete <name>` - Delete a warp
+- `/warpadmin info <name>` - View warp details
 
-**Features:**
-- View all warps with creator and permission info
-- See exact coordinates and creation time
-- Quick reference for management commands
+**Behavior:**
+- Creates warps accessible to everyone by default
+- Use `/warpsetperm` to change access level
+- Use `/warpsetdesc` to add a description
+- Admin only
+
+### /warpsetperm
+
+Set the permission level for a warp.
+
+**Usage:**
+- `/warpsetperm <name> all` - Everyone can use this warp
+- `/warpsetperm <name> op` - Only admins can use this warp
+
+**Permission Levels:**
+- `all` - Everyone with warp permission can use
+- `op` - Only admins/OPs can use
+
+**Behavior:**
+- Changes who can teleport to the warp
+- Does not affect warp visibility in the list
+- Admin only
+
+### /warpsetdesc
+
+Set a description for a warp.
+
+**Usage:**
+- `/warpsetdesc <name> <description...>` - Set warp description
+- `/warpsetdesc shop Welcome to the server shop!`
+
+**Behavior:**
+- Description appears in the warp GUI
+- Supports color codes (`&a`, `&c`, etc.)
+- Use to provide context about the warp destination
+- Admin only
 
 ## Kit Commands
 
-### /kit
+### /kit [name]
 
-Open the kit selection GUI to browse and claim available kits.
+Open the kit selection GUI or claim a specific kit directly.
 
 **Usage:**
-- `/kit` - Opens the kit selection interface
+- `/kit` - Opens the kit selection GUI
+- `/kit knight` - Claims the "knight" kit directly
+
+**Aliases:** `/kits`
 
 **Behavior:**
-- Displays all kits you have permission to use
+- Without a name: Opens the kit selection GUI (requires `kit.gui` permission)
+- With a name: Claims that specific kit directly (requires `kit.<name>` permission)
 - Shows cooldown status and one-time claim status
-- Click a kit to claim it
+- Items are added to inventory, overflow drops on ground
 
 **Kit Types:**
 - **Cooldown kits** - Can be claimed again after cooldown expires
 - **One-time kits** - Can only be claimed once per player ever
 - **Starter kit** - Named "Starter", auto-given to new players on first join
 
+**NPC Integration:**
+The `/kit <name>` syntax is designed to work with NPCs. Assign `/kit knight` to an NPC's command and players can receive kits by interacting with the NPC. The command checks the player's permissions, not the NPC's.
+
+**Permissions:**
+- `eliteessentials.command.kit.use` - Base permission for /kit command
+- `eliteessentials.command.kit.gui` - Permission to open the kit GUI
+- `eliteessentials.command.kit.<name>` - Permission to claim a specific kit
+- `eliteessentials.command.kit.bypass.cooldown` - Bypass kit cooldowns
+
+### /kit create <name> <cooldown> <onetime>
+
+Create a new kit from your current inventory.
+
+**Usage:**
+- `/kit create knight 3600 no` - Create "knight" kit with 1 hour cooldown
+- `/kit create starter 0 yes` - Create one-time "starter" kit (auto-given to new players)
+
+**Parameters:**
+- `name` - Kit name (alphanumeric, underscores, hyphens)
+- `cooldown` - Cooldown in seconds (0 = no cooldown)
+- `onetime` - `yes` or `no` - Can only be claimed once ever
+
+**Behavior:**
+- Captures all items from your hotbar, storage, armor, utility, and tools
+- Skips editor/debug items
+- Kit named "Starter" is automatically given to new players on first join
+- Admin only
+
+### /kit delete <name>
+
+Delete an existing kit.
+
+**Usage:**
+- `/kit delete knight` - Delete the "knight" kit
+
+**Behavior:**
+- Permanently removes the kit from `kits.json`
+- Does not affect players who already claimed the kit
+- Admin only
+
 **Configuration:**
-Kits are configured in `kits.json`. See the Configuration page for details.
+Kits are stored in `kits.json`. See the Configuration page for details.
 
 ## Private Messaging
 
@@ -501,6 +568,56 @@ Alice, Bob, Charlie, Dave, EliteScouter
 
 **Note:** This command is especially useful since Hytale doesn't currently support tab completion for player names in commands.
 
+### /eehelp
+
+Show all EliteEssentials commands you have permission to use.
+
+**Usage:**
+- `/eehelp` - Display available commands
+
+**Aliases:** `/ehelp`
+
+**Behavior:**
+- Dynamically filters commands based on your permissions
+- Only shows commands you can actually use
+- Hides admin commands from non-admin players
+- Admins see all commands
+- Everyone can use (requires `eliteessentials.command.misc.eehelp` in advanced mode)
+
+**Example Output (Regular Player):**
+```
+=== EliteEssentials Commands ===
+/home, /sethome, /delhome, /homes, /back, /spawn, /rtp, /tpa, /tpahere, /tpaccept, /tpdeny, /warp, /kit, /msg, /reply, /motd, /rules, /discord, /list, /eehelp, /wallet, /pay, /baltop
+```
+
+**Example Output (Admin):**
+```
+=== EliteEssentials Commands ===
+/home, /sethome, /delhome, /homes, /back, /spawn, /setspawn, /rtp, /tpa, /tpahere, /tpaccept, /tpdeny, /tphere, /warp, /warpadmin, /warpsetperm, /warpsetdesc, /kit, /kitcreate, /kitdelete, /msg, /reply, /motd, /rules, /discord, /broadcast, /clearinv, /top, /god, /heal, /fly, /flyspeed, /sleeppercent, /list, /eehelp, /wallet, /pay, /baltop, /eco, /alias, /ee
+```
+
+### /seen
+
+View information about a player.
+
+**Usage:**
+- `/seen <player>` - View player info
+
+**Behavior:**
+- Shows when the player was last online
+- Shows first join date
+- Shows total play time
+- Works for both online and offline players
+- Everyone can use
+
+**Example Output:**
+```
+Player: EliteScouter
+First Joined: 2026-01-15 10:30:00
+Last Seen: Online now
+Play Time: 5h 23m
+```
+
 ### /clearinv
 
 Clear all items from your inventory.
@@ -635,12 +752,32 @@ Create custom shortcut commands that execute existing commands.
 Use `;` to execute multiple commands in sequence:
 - `/alias create prep warp spawn; heal; fly` - Teleports to spawn, heals, and enables fly
 
-**Compatible Commands:** `warp`, `spawn`
+**Compatible Commands:** `warp`, `spawn`, `home`
 
 **Permission Levels:**
 - `everyone` (default) - All players can use
 - `op` - Only admins can use
 - Custom permission node - Requires specific permission
+
+**Silent Mode:**
+To suppress teleport confirmation messages when using an alias, manually edit `aliases.json` and add `"silent": true` to the alias entry:
+
+```json
+{
+  "explore": {
+    "command": "warp explore",
+    "permission": "everyone",
+    "silent": true
+  }
+}
+```
+
+When silent mode is enabled:
+- The initial "Teleporting to warp 'X' in Y seconds..." message is hidden
+- The warmup countdown messages (3... 2... 1...) still display
+- The final "Teleported to warp 'X'" message is hidden
+
+This is useful when combined with per-world MOTDs that provide context about the destination.
 
 **Behavior:**
 - Aliases are registered as real commands immediately (no restart needed)
@@ -662,3 +799,65 @@ Example to disable RTP:
   ...
 }
 ```
+
+## Economy Commands
+
+The economy system is disabled by default. Enable it in config.json with `"economy": { "enabled": true }`.
+
+### /wallet
+
+View your balance or manage other players' balances.
+
+**Usage:**
+- `/wallet` - View your own balance
+- `/wallet Steve` - View Steve's balance (requires permission)
+- `/wallet set Steve 1000` - Set Steve's balance to 1000 (admin)
+- `/wallet add Steve 500` - Add 500 to Steve's balance (admin)
+- `/wallet remove Steve 100` - Remove 100 from Steve's balance (admin)
+
+**Behavior:**
+- Shows balance formatted with currency symbol
+- Admin subcommands require admin permission
+- Viewing others' balance requires `wallet.others` permission in advanced mode
+
+### /pay <player> <amount>
+
+Send money to another player.
+
+**Usage:**
+- `/pay Steve 100` - Send 100 coins to Steve
+
+**Behavior:**
+- Cannot pay yourself
+- Cannot pay more than you have
+- Minimum payment amount configurable in config
+- Both players receive confirmation messages
+
+### /baltop
+
+View the richest players leaderboard.
+
+**Usage:**
+- `/baltop` - Display top players by balance
+
+**Behavior:**
+- Shows configurable number of top players (default: 10)
+- Displays rank, player name, and formatted balance
+- Only shows players who have joined the server
+
+### /eco
+
+Console/admin command for economy management.
+
+**Usage:**
+- `/eco check Steve` - Check Steve's balance
+- `/eco set Steve 1000` - Set Steve's balance
+- `/eco add Steve 500` - Add to Steve's balance
+- `/eco remove Steve 100` - Remove from Steve's balance
+
+**Aliases:** `/economy`
+
+**Behavior:**
+- Can be run from console or by admins in-game
+- Useful for server scripts and automation
+- Admin only

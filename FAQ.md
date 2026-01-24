@@ -38,7 +38,7 @@ EliteEssentials started successfully!
 1. Verify the JAR file is in the correct `mods` folder
 2. Check that your Hytale server version meets the requirements
 3. Look for error messages in the server logs
-4. Ensure the JAR file is not corrupted (re-download if needed)
+4. Ensure the JAR file is not corrupted (re-download from [CurseForge](https://www.curseforge.com/hytale/mods/eliteessentials) if needed)
 
 ## Commands
 
@@ -169,22 +169,59 @@ RTP includes invulnerability protection by default (5 seconds). If you are still
 
 ### What is the difference between Simple and Advanced mode?
 
-- **Simple Mode** (default): Commands are either for Everyone or Admin only
-- **Advanced Mode**: Full granular permission nodes for fine-tuned control
+- **Simple Mode** (default): Commands are either for Everyone or Admin only. No setup required.
+- **Advanced Mode**: Full granular permission nodes for fine-tuned control. Requires LuckPerms or similar.
 
 ### How do I enable Advanced permissions?
 
-Set `advancedPermissions: true` in config.json and reload.
+Set `advancedPermissions: true` in config.json and reload. Then set up permissions using LuckPerms.
+
+See the [LuckPerms Setup Guide](LuckPerms-Setup) for ready-to-use commands.
 
 ### Do I need a permission plugin?
 
-For Simple Mode, no. For Advanced Mode, you will need Hytale's built-in permission system or a permission management mod.
+For Simple Mode, no. For Advanced Mode, you need LuckPerms or Hytale's built-in permission system.
 
 ### What permission do admins need?
 
 Admins need either:
 - OP status (`hytale.command.op.*`)
 - The `eliteessentials.admin.*` permission
+- The `eliteessentials.admin` permission (without wildcard also works)
+
+### Players can see warps but can't teleport to them
+
+This is the warp permission system working as intended:
+- `warp.list` - Can see the warp list/GUI
+- `warp.use` - Can teleport to ALL public warps
+- `warp.<name>` - Can teleport to ONLY that specific warp
+
+Give players `warp.use` for all warps, or `warp.<name>` for specific warps.
+
+### /eehelp shows no commands for a player
+
+The player needs:
+1. `eliteessentials.command.misc.eehelp` permission to use the command
+2. Permissions for the commands they want to see listed
+
+### How do I give VIP players more homes?
+
+In Advanced Mode, use home limit permissions:
+```
+/lp group vip permission set eliteessentials.command.home.limit.10 true
+```
+
+### How do I let players bypass cooldowns?
+
+Use bypass permissions:
+```
+/lp group vip permission set eliteessentials.command.tp.bypass.cooldown true
+```
+
+Or for specific commands:
+```
+/lp group vip permission set eliteessentials.command.tp.bypass.cooldown.rtp true
+```
 
 ## Configuration
 
@@ -253,7 +290,7 @@ This usually means:
 1. Check for full error stack trace in logs
 2. Verify Hytale server version compatibility
 3. Try removing other mods to isolate the issue
-4. Re-download EliteEssentials in case of corruption
+4. Re-download EliteEssentials from [CurseForge](https://www.curseforge.com/hytale/mods/eliteessentials) in case of corruption
 
 ### High memory usage
 
@@ -268,15 +305,77 @@ For servers with many players:
 
 Open an issue on the [GitHub repository](https://github.com/EliteScouter/EliteEssentials/issues) with the "feature request" label.
 
-### What features are planned?
+## Economy
 
-See the Roadmap section in the [README](https://github.com/EliteScouter/EliteEssentials#roadmap) for planned features including:
-- Permissions and Groups system
-- Chat Prefixes
-- Chat Filter
-- Spawn Protection
-- Player Nicknames
-- MOTD and Announcements
-- AFK Detection
-- Vanish, Fly, God Mode
-- And more
+### How do I enable the economy system?
+
+Set `"economy": { "enabled": true }` in config.json and reload.
+
+### How do I charge players for commands?
+
+Set costs in config.json:
+```json
+"homes": {
+  "cost": 5.0,
+  "setHomeCost": 25.0
+},
+"rtp": {
+  "cost": 10.0
+}
+```
+
+### How do VIP players bypass costs?
+
+Give them the bypass permission:
+```
+/lp group vip permission set eliteessentials.bypass.cost true
+```
+
+Or for specific commands:
+```
+/lp group vip permission set eliteessentials.bypass.cost.rtp true
+```
+
+### Can other mods use the economy?
+
+Yes! Use the public API at `com.eliteessentials.api.EconomyAPI`:
+```java
+EconomyAPI.getBalance(playerUUID);
+EconomyAPI.withdraw(playerUUID, amount);
+EconomyAPI.deposit(playerUUID, amount);
+```
+
+## Aliases
+
+### How do I create a command alias?
+
+Use `/alias create <name> <command>`:
+```
+/alias create explore warp explore
+```
+
+Now `/explore` executes `/warp explore`.
+
+### How do I make an alias silent (no teleport messages)?
+
+Edit `aliases.json` and add `"silent": true`:
+```json
+{
+  "explore": {
+    "command": "warp explore",
+    "permission": "everyone",
+    "silent": true
+  }
+}
+```
+
+### Why does my alias show "no permission" even though it's silent?
+
+Silent mode only suppresses success messages. Error messages (no permission, warp not found, etc.) always show so players know why nothing happened.
+
+### Can I chain multiple commands in an alias?
+
+Yes, use `;` to separate commands:
+```
+/alias create prep warp spawn; heal; fly
+```

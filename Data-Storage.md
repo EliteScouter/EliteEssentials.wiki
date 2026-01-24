@@ -8,16 +8,19 @@ EliteEssentials stores all persistent data in JSON files within the mod's data f
 mods/
   EliteEssentials/
     config.json         - Configuration settings
+    messages.json       - Customizable messages (localization)
     homes.json          - Player home locations
     warps.json          - Server warp locations
     back.json           - Player back locations (previous positions)
-    spawn.json          - Server spawn location
+    spawn.json          - Per-world spawn locations
     kits.json           - Kit definitions
     kit_claims.json     - Player kit claim tracking
     motd.json           - Message of the Day content
     rules.json          - Server rules content
     discord.json        - Discord info content
     autobroadcast.json  - Auto broadcast configuration
+    aliases.json        - Command aliases
+    players.json        - Player data cache (economy, play time)
     first_join.json     - First join tracking
 ```
 
@@ -75,6 +78,7 @@ Stores all server warp locations.
       "z": 0.0
     },
     "permission": "ALL",
+    "description": "Server shop - buy and sell items!",
     "createdBy": "EliteScouter",
     "createdAt": 1704067200000
   },
@@ -87,6 +91,7 @@ Stores all server warp locations.
       "z": 1000.0
     },
     "permission": "OP",
+    "description": "",
     "createdBy": "Admin",
     "createdAt": 1704153600000
   }
@@ -96,8 +101,95 @@ Stores all server warp locations.
 **Structure:**
 - Top-level keys are warp names (lowercase)
 - `permission` is either `ALL` or `OP`
+- `description` is optional text shown in the warp GUI (set via `/warpsetdesc`)
 - `createdBy` is the player name who created the warp
 - `createdAt` is Unix timestamp in milliseconds
+
+### spawn.json
+
+Stores per-world spawn locations.
+
+```json
+{
+  "default": {
+    "world": "default",
+    "x": 0.0,
+    "y": 64.0,
+    "z": 0.0,
+    "yaw": 0.0,
+    "pitch": 0.0
+  },
+  "explore": {
+    "world": "explore",
+    "x": 100.0,
+    "y": 80.0,
+    "z": -50.0,
+    "yaw": 90.0,
+    "pitch": 0.0
+  }
+}
+```
+
+**Structure:**
+- Top-level keys are world names
+- Each world can have its own spawn point set via `/setspawn`
+- `yaw` and `pitch` control the direction the player faces after teleporting
+- Spawn protection is applied to each world that has a spawn set
+
+### players.json
+
+Stores player data cache including economy balances and play time.
+
+```json
+{
+  "550e8400-e29b-41d4-a716-446655440000": {
+    "uuid": "550e8400-e29b-41d4-a716-446655440000",
+    "name": "EliteScouter",
+    "firstJoin": 1704067200000,
+    "lastSeen": 1704153600000,
+    "wallet": 1500.0,
+    "playTime": 36000
+  }
+}
+```
+
+**Structure:**
+- Top-level keys are player UUIDs
+- `name` is the player's current username (updated on each login)
+- `firstJoin` is Unix timestamp of first server join
+- `lastSeen` is Unix timestamp of last logout (or current time if online)
+- `wallet` is the player's economy balance (requires economy enabled)
+- `playTime` is total play time in seconds
+
+### aliases.json
+
+Stores custom command aliases.
+
+```json
+{
+  "explore": {
+    "command": "warp explore",
+    "permission": "everyone",
+    "silent": true
+  },
+  "hub": {
+    "command": "warp spawn",
+    "permission": "everyone",
+    "silent": false
+  },
+  "staffwarp": {
+    "command": "warp staff",
+    "permission": "op",
+    "silent": false
+  }
+}
+```
+
+**Structure:**
+- Top-level keys are alias names (the command players type)
+- `command` is the command to execute (without leading /)
+- `permission` is `"everyone"`, `"op"`, or a custom permission node
+- `silent` when true, suppresses teleport confirmation messages (warmup countdown still shows)
 
 ### back.json
 
@@ -126,6 +218,33 @@ Stores player back location history.
 - Top-level keys are player UUIDs
 - Each player has an array of locations (most recent first)
 - Array size is limited by `back.maxHistory` config
+
+### messages.json
+
+Stores all customizable player-facing messages (localization).
+
+```json
+{
+  "prefix": "[EliteEssentials] ",
+  "noPermission": "You don't have permission to use this command.",
+  "playerNotFound": "Player not found.",
+  "commandDisabled": "This command is disabled.",
+  "onCooldown": "You must wait {seconds} seconds before using this command again.",
+  "warmupStarted": "Teleporting in {seconds} seconds. Don't move!",
+  "warmupCancelled": "Teleport cancelled - you moved!",
+  "warmupCountdown": "Teleporting in {seconds}...",
+  "homeSet": "Home '{name}' has been set!",
+  "homeTeleported": "Teleported to home '{name}'."
+}
+```
+
+**Structure:**
+- Key-value pairs where key is the message identifier
+- Values support placeholders like `{player}`, `{seconds}`, `{name}`
+- Supports color codes (`&a`, `&c`, `&l`, `&o`, `&r`)
+- See [Placeholders](Placeholders) for complete message reference
+
+**Note:** Messages were moved from config.json to messages.json in version 1.0.9. Existing messages are automatically migrated on first startup.
 
 ### Location Object
 

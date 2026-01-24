@@ -7,9 +7,11 @@
 - [Commands](Commands)
 - [Configuration](Configuration)
 
-### Reference
-- [Permissions](Permissions)
+### Permissions
+- [Permissions Overview](Permissions)
 - [LuckPerms Setup](LuckPerms-Setup)
+
+### Reference
 - [Placeholders](Placeholders)
 - [Data Storage](Data-Storage)
 - [Chat Formatting](Chat-Formatting)
@@ -18,5 +20,6 @@
 - [FAQ](FAQ)
 
 ### Links
+- [Download on CurseForge](https://www.curseforge.com/hytale/mods/eliteessentials)
 - [GitHub Repository](https://github.com/EliteScouter/EliteEssentials)
 - [Report Issues](https://github.com/EliteScouter/EliteEssentials/issues)

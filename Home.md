@@ -21,41 +21,65 @@ Welcome to the official wiki for **EliteEssentials**, a server-side essentials m
 EliteEssentials provides a comprehensive set of features for Hytale servers:
 
 ### Teleportation System
-- **Home System** - Players can set, teleport to, and manage multiple named home locations
-- **Warps** - Server-wide warp points with permission-based access control
+- **Home System** - Players can set, teleport to, and manage multiple named home locations with clickable GUI
+- **Warps** - Server-wide warp points with clickable GUI, descriptions, and permission-based access control
 - **Random Teleport (RTP)** - Teleport to random safe locations with water/lava avoidance
 - **Teleport Requests** - Request to teleport to players (`/tpa`) or request them to you (`/tpahere`)
 - **Back Command** - Return to your previous location (including death location)
-- **Spawn** - Teleport to the world spawn point with spawn protection
+- **Spawn** - Teleport to the world spawn point with per-world spawn support
 
 ### Server Utilities
-- **Kit System** - Configurable item kits with GUI, cooldowns, and one-time restrictions
+- **Kit System** - Configurable item kits with clickable GUI, cooldowns, and one-time restrictions
 - **God Mode** - Toggle invincibility for admins
 - **Heal** - Restore full health
 - **Flight** - Toggle creative flight with adjustable speed (`/fly` and `/flyspeed`)
 - **Top** - Teleport to the highest block at your position
 - **Private Messaging** - Send private messages with `/msg` and `/reply`
 - **Communication** - MOTD system with color codes, placeholders, and clickable URLs
+- **Per-World MOTDs** - Configure unique welcome messages for each world
 - **Rules** - Display server rules with color formatting
 - **Discord** - Display server discord info with clickable invite link
 - **Broadcast** - Send server-wide announcements
 - **Auto Broadcast** - Automatic scheduled announcements with multi-line support
 - **Clear Inventory** - Clear all items from inventory (admin)
+- **Help Command** - `/eehelp` shows commands based on player permissions
+- **Player Info** - `/seen` shows player join date, last seen, and play time
+
+### Chat & Communication
 - **Group-Based Chat Formatting** - Customize chat appearance by player group with priority system
 - **Join Messages** - Customizable join messages with first-join tracking
-- **Sleep Percentage** - Configure what percentage of players must sleep to skip the night
+- **Quit Messages** - Customizable leave messages
 - **Death Messages** - Customizable death messages with killer and cause information
+
+### Economy System (Optional)
+- **Wallet** - View and manage player balances
+- **Pay** - Transfer money between players
+- **Baltop** - Leaderboard of richest players
+- **Command Costs** - Charge players for using teleport commands
+- **Economy API** - Public API for other mods to integrate
+
+### Protection & Security
 - **Spawn Protection** - Protect spawn area from building/breaking, PvP, and all damage
-- **Full Localization** - All 60+ player-facing messages are configurable
+- **Per-World Spawn Protection** - Each world with `/setspawn` is protected
 
 ### Permission System
 - **Simple Mode** - Commands are either available to Everyone or Admin only
 - **Advanced Mode** - Full granular permission nodes for fine-tuned access control
-- **Bypass Permissions** - Allow specific players to bypass cooldowns and warmups
+- **Bypass Permissions** - Allow specific players to bypass cooldowns, warmups, and costs
+- **LuckPerms Integration** - Full support for LuckPerms permission management
+
+### Command Aliases
+- **Custom Aliases** - Create shortcut commands (e.g., `/explore` -> `/warp explore`)
+- **Command Chains** - Execute multiple commands with one alias
+- **Silent Mode** - Suppress teleport messages for cleaner experience
+
+### Full Localization
+- All 60+ player-facing messages are configurable
+- Color code support throughout
 
 ## Quick Start
 
-1. Download the latest release from the [releases page](https://github.com/EliteScouter/EliteEssentials/releases)
+1. Download the latest release from [CurseForge](https://www.curseforge.com/hytale/mods/eliteessentials)
 2. Place the JAR file in your server's `mods` folder
 3. Start your server to generate the default configuration
 4. Edit `mods/EliteEssentials/config.json` to customize settings

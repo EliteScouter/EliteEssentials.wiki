@@ -69,7 +69,8 @@ This setting controls how command access is determined:
   "minSurfaceY": 50,
   "chunkLoadTimeoutMs": 500,
   "defaultHeight": 128,
-  "invulnerabilitySeconds": 5
+  "invulnerabilitySeconds": 5,
+  "cost": 0.0
 }
 ```
 
@@ -85,6 +86,7 @@ This setting controls how command access is determined:
 | `chunkLoadTimeoutMs` | int | `500` | Timeout for loading unloaded chunks (0 = skip) |
 | `defaultHeight` | int | `128` | Default Y height when chunk is not loaded |
 | `invulnerabilitySeconds` | int | `5` | Seconds of invulnerability after RTP (0 = disabled) |
+| `cost` | double | `0.0` | Cost to use this command (requires economy enabled) |
 
 ### Back Command
 
@@ -94,7 +96,8 @@ This setting controls how command access is determined:
   "maxHistory": 5,
   "workOnDeath": true,
   "cooldownSeconds": 0,
-  "warmupSeconds": 0
+  "warmupSeconds": 0,
+  "cost": 0.0
 }
 ```
 
@@ -105,6 +108,7 @@ This setting controls how command access is determined:
 | `workOnDeath` | boolean | `true` | Save death location for /back |
 | `cooldownSeconds` | int | `0` | Cooldown between uses |
 | `warmupSeconds` | int | `0` | Warmup time before teleport |
+| `cost` | double | `0.0` | Cost to use this command (requires economy enabled) |
 
 ### Teleport Requests (TPA)
 
@@ -112,7 +116,9 @@ This setting controls how command access is determined:
 "tpa": {
   "enabled": true,
   "timeoutSeconds": 30,
-  "warmupSeconds": 3
+  "warmupSeconds": 3,
+  "cost": 0.0,
+  "tpahereCost": 0.0
 }
 ```
 
@@ -121,6 +127,8 @@ This setting controls how command access is determined:
 | `enabled` | boolean | `true` | Enable/disable TPA commands |
 | `timeoutSeconds` | int | `30` | Seconds before request expires |
 | `warmupSeconds` | int | `3` | Warmup after accepting (requester must stand still) |
+| `cost` | double | `0.0` | Cost to use /tpa (requires economy enabled) |
+| `tpahereCost` | double | `0.0` | Cost to use /tpahere (requires economy enabled) |
 
 ### Homes
 
@@ -130,7 +138,9 @@ This setting controls how command access is determined:
   "maxHomes": 3,
   "defaultMaxHomes": 3,
   "cooldownSeconds": 0,
-  "warmupSeconds": 3
+  "warmupSeconds": 3,
+  "cost": 0.0,
+  "setHomeCost": 0.0
 }
 ```
 
@@ -141,6 +151,8 @@ This setting controls how command access is determined:
 | `defaultMaxHomes` | int | `3` | Default max for new players |
 | `cooldownSeconds` | int | `0` | Cooldown between /home uses |
 | `warmupSeconds` | int | `3` | Warmup time before teleport |
+| `cost` | double | `0.0` | Cost to teleport home (requires economy enabled) |
+| `setHomeCost` | double | `0.0` | Cost to set a home (requires economy enabled) |
 
 ### Spawn
 
@@ -150,7 +162,8 @@ This setting controls how command access is determined:
   "cooldownSeconds": 0,
   "warmupSeconds": 3,
   "perWorld": false,
-  "mainWorld": "default"
+  "mainWorld": "default",
+  "cost": 0.0
 }
 ```
 
@@ -161,6 +174,7 @@ This setting controls how command access is determined:
 | `warmupSeconds` | int | `3` | Warmup time before teleport |
 | `perWorld` | boolean | `false` | If false, always teleport to main world spawn; if true, teleport to current world's spawn |
 | `mainWorld` | string | `"default"` | Which world is the main world (used when perWorld=false) |
+| `cost` | double | `0.0` | Cost to use this command (requires economy enabled) |
 
 ### Spawn Protection
 
@@ -196,6 +210,7 @@ This setting controls how command access is determined:
   "cooldownSeconds": 0,
   "warmupSeconds": 3,
   "maxWarps": -1,
+  "cost": 0.0,
   "groupLimits": {
     "Admin": -1,
     "Owner": -1,
@@ -212,6 +227,7 @@ This setting controls how command access is determined:
 | `cooldownSeconds` | int | `0` | Cooldown between /warp uses |
 | `warmupSeconds` | int | `3` | Warmup time before teleport |
 | `maxWarps` | int | `-1` | Maximum warps that can be created (-1 = unlimited) |
+| `cost` | double | `0.0` | Cost to use /warp (requires economy enabled) |
 | `groupLimits` | object | see below | Per-group warp limits (advanced permissions mode) |
 
 **Warp Limits:**
@@ -252,6 +268,56 @@ This setting controls how command access is determined:
 | `showKiller` | boolean | `true` | Show killer name (player or mob) |
 | `showCause` | boolean | `true` | Show death cause (fall, fire, etc.) |
 
+### Economy
+
+```json
+"economy": {
+  "enabled": false,
+  "currencyName": "coin",
+  "currencyNamePlural": "coins",
+  "currencySymbol": "$",
+  "startingBalance": 0.0,
+  "minPayment": 1.0,
+  "baltopLimit": 10
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `false` | Enable/disable the economy system |
+| `currencyName` | string | `"coin"` | Singular currency name (e.g., "1 coin") |
+| `currencyNamePlural` | string | `"coins"` | Plural currency name (e.g., "5 coins") |
+| `currencySymbol` | string | `"$"` | Symbol shown before amounts (e.g., "$100") |
+| `startingBalance` | double | `0.0` | Balance given to new players |
+| `minPayment` | double | `1.0` | Minimum amount for /pay command |
+| `baltopLimit` | int | `10` | Number of players shown in /baltop |
+
+**Economy API:**
+Other mods can integrate with EliteEssentials economy using the public API at `com.eliteessentials.api.EconomyAPI`:
+
+```java
+// Check if economy is available
+if (EconomyAPI.isEnabled()) {
+    // Get player balance
+    double balance = EconomyAPI.getBalance(playerUUID);
+    
+    // Check if player can afford something
+    if (EconomyAPI.has(playerUUID, 100.0)) {
+        // Withdraw money
+        EconomyAPI.withdraw(playerUUID, 100.0);
+    }
+    
+    // Deposit money
+    EconomyAPI.deposit(playerUUID, 50.0);
+    
+    // Transfer between players
+    EconomyAPI.transfer(fromUUID, toUUID, 25.0);
+    
+    // Format amount with currency symbol
+    String formatted = EconomyAPI.format(100.0); // "$100.00"
+}
+```
+
 ### Discord
 
 ```json
@@ -266,6 +332,80 @@ This setting controls how command access is determined:
 
 **Configuration:**
 The discord content is configured in `mods/EliteEssentials/discord.json`. Edit this file to customize your server's discord information. URLs are automatically made clickable.
+
+### MOTD (Message of the Day)
+
+```json
+"motd": {
+  "enabled": true,
+  "showOnJoin": true,
+  "delaySeconds": 1,
+  "serverName": "Our Server"
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable MOTD display |
+| `showOnJoin` | boolean | `true` | Show MOTD automatically when player joins server |
+| `delaySeconds` | int | `1` | Delay before showing MOTD on join (0 = instant) |
+| `serverName` | string | `"Our Server"` | Server name for `{server}` placeholder |
+
+**Configuration:**
+The MOTD content is configured in `mods/EliteEssentials/motd.json`.
+
+**Example motd.json:**
+```json
+{
+  "lines": [
+    "",
+    "&6&l========================================",
+    "&b&l     Welcome to {server}, &f{player}&b&l!",
+    "&6&l========================================",
+    "",
+    "&7There are &e{playercount} &7players online.",
+    "&7You are in world &a{world}&7.",
+    "",
+    "&6&l> &eServer Resources:",
+    "  &7* Type &a/help&7 for commands",
+    "  &7* Type &a/rules&7 for rules",
+    ""
+  ],
+  "worldMotds": {
+    "explore": {
+      "enabled": true,
+      "showAlways": false,
+      "lines": [
+        "",
+        "&a&l=== Welcome to Explore! ===",
+        "&7This is the exploration world.",
+        "&7Be careful out there, &f{player}&7!",
+        ""
+      ]
+    }
+  }
+}
+```
+
+**Global MOTD:**
+- The `lines` array is the global MOTD shown when players first join the server
+- Only shows on initial server connection, NOT when changing worlds
+
+**Per-World MOTDs:**
+- Configure unique MOTDs for specific worlds in the `worldMotds` section
+- Each world entry has:
+  - `enabled` - Enable/disable this world's MOTD
+  - `showAlways` - When `true`, shows every time player enters the world; when `false`, shows only once per session (first time entering)
+  - `lines` - Array of message lines to display
+
+**Placeholders:**
+- `{player}` - Player's name
+- `{server}` - Server name from config
+- `{world}` - Current world name
+- `{playercount}` - Number of online players
+
+**Color Codes:**
+All standard color codes are supported: `&0-9`, `&a-f`, `&l` (bold), `&o` (italic), `&r` (reset)
 
 ### Auto Broadcast
 
@@ -424,3 +564,110 @@ See the [Placeholders](Placeholders) page for a complete list of all configurabl
 ## Configuration Migration
 
 When updating EliteEssentials, your existing configuration is preserved. New options are automatically added with their default values. You do not need to recreate your config file when updating.
+
+## Command Costs
+
+EliteEssentials supports charging players for using commands when the economy system is enabled. This allows server owners to create an economy sink and add value to their currency.
+
+### How It Works
+
+1. Enable the economy system in config: `"economy": { "enabled": true }`
+2. Set costs for individual commands (default is 0.0 = free)
+3. Players are charged when they execute the command
+4. Admins and players with bypass permissions are not charged
+
+### Supported Commands
+
+The following commands support costs:
+
+| Command | Config Path | Description |
+|---------|-------------|-------------|
+| `/home` | `homes.cost` | Cost to teleport home |
+| `/sethome` | `homes.setHomeCost` | Cost to set a home |
+| `/spawn` | `spawn.cost` | Cost to teleport to spawn |
+| `/warp` | `warps.cost` | Cost to use a warp |
+| `/back` | `back.cost` | Cost to return to previous location |
+| `/rtp` | `rtp.cost` | Cost for random teleport |
+| `/tpa` | `tpa.cost` | Cost to send a teleport request |
+| `/tpahere` | `tpa.tpahereCost` | Cost to request someone teleport to you |
+
+### Example Configuration
+
+```json
+{
+  "economy": {
+    "enabled": true,
+    "currencyName": "coin",
+    "currencyNamePlural": "coins",
+    "startingBalance": 100.0
+  },
+  "homes": {
+    "cost": 5.0,
+    "setHomeCost": 25.0
+  },
+  "rtp": {
+    "cost": 10.0
+  },
+  "spawn": {
+    "cost": 0.0
+  }
+}
+```
+
+### Bypass Permissions
+
+In advanced permissions mode, players can bypass costs with:
+
+- `eliteessentials.bypass.cost` - Bypass all command costs
+- `eliteessentials.bypass.cost.<command>` - Bypass cost for specific command (e.g., `eliteessentials.bypass.cost.home`)
+
+Admins automatically bypass all costs.
+
+## Command Aliases
+
+Command aliases are stored in `mods/EliteEssentials/aliases.json`. You can create aliases using the `/alias` command, but some options like silent mode must be configured by editing the file directly.
+
+### aliases.json Structure
+
+```json
+{
+  "explore": {
+    "command": "warp explore",
+    "permission": "everyone",
+    "silent": false
+  },
+  "hub": {
+    "command": "warp spawn",
+    "permission": "everyone",
+    "silent": true
+  }
+}
+```
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `command` | string | required | The command to execute (without leading /) |
+| `permission` | string | `"everyone"` | `"everyone"`, `"op"`, or custom permission node |
+| `silent` | boolean | `false` | Suppress teleport confirmation messages |
+
+### Silent Mode
+
+When `silent: true` is set on an alias:
+- The initial warmup message ("Teleporting to warp 'X' in Y seconds...") is hidden
+- The warmup countdown messages (3... 2... 1...) still display so players know something is happening
+- The final confirmation message ("Teleported to warp 'X'") is hidden
+
+This is useful when combined with per-world MOTDs that provide context about the destination instead of generic teleport messages.
+
+**Example Use Case:**
+You have a `/explore` alias that warps to the "explore" world, and that world has a per-world MOTD configured. With silent mode, players see:
+1. `Teleporting in 3... 2... 1...` (countdown)
+2. *teleport happens*
+3. World MOTD displays with welcome message
+
+Instead of:
+1. `Teleporting to warp 'explore' in 3 seconds... Stand still!`
+2. `Teleporting in 3... 2... 1...`
+3. *teleport happens*
+4. `Teleported to warp 'explore'`
+5. World MOTD displays
