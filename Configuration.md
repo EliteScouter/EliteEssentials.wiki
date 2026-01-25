@@ -318,6 +318,106 @@ if (EconomyAPI.isEnabled()) {
 }
 ```
 
+### PlayTime Rewards
+
+```json
+"playTimeRewards": {
+  "enabled": true,
+  "checkIntervalSeconds": 60,
+  "onlyCountNewPlaytime": true,
+  "enabledTimestamp": 0
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the playtime rewards system |
+| `checkIntervalSeconds` | int | `60` | How often to check for reward eligibility (seconds) |
+| `onlyCountNewPlaytime` | boolean | `true` | Only count playtime accumulated after system was enabled |
+| `enabledTimestamp` | long | `0` | Auto-populated when system first starts (Unix timestamp) |
+
+**Reward Configuration:**
+Rewards are configured in `mods/EliteEssentials/playtime_rewards.json`. This file contains an array of reward definitions.
+
+**Example playtime_rewards.json:**
+```json
+[
+  {
+    "id": "hourly_bonus",
+    "name": "Hourly Bonus",
+    "minutesRequired": 60,
+    "repeatable": true,
+    "enabled": true,
+    "message": "&a[Reward] &fYou received your hourly playtime bonus!",
+    "commands": [
+      "eco add {player} 100"
+    ]
+  },
+  {
+    "id": "100h_vip",
+    "name": "100 Hour VIP",
+    "minutesRequired": 6000,
+    "repeatable": false,
+    "enabled": true,
+    "message": "&d[Milestone] &fAmazing! 100 hours played! You've earned VIP status!",
+    "commands": [
+      "lp user {player} group set vip",
+      "eco add {player} 5000"
+    ]
+  },
+  {
+    "id": "rank_up",
+    "name": "Rank Promotion",
+    "minutesRequired": 1440,
+    "repeatable": false,
+    "enabled": true,
+    "message": "&b[Rank Up] &fYou've been promoted on the ranks track!",
+    "commands": [
+      "lp user {player} promote ranks"
+    ]
+  }
+]
+```
+
+**Reward Options:**
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | string | Unique identifier for the reward |
+| `name` | string | Display name for the reward |
+| `minutesRequired` | int | Minutes of playtime required to earn this reward |
+| `repeatable` | boolean | If true, reward triggers every X minutes; if false, one-time milestone |
+| `enabled` | boolean | Enable/disable this specific reward |
+| `message` | string | Message sent to player when reward is granted (supports color codes) |
+| `commands` | array | Commands to execute when reward is granted |
+
+**Supported Commands:**
+
+| Command Type | Format | Description |
+|--------------|--------|-------------|
+| Economy | `eco add {player} <amount>` | Add currency to player |
+| Economy | `eco remove {player} <amount>` | Remove currency from player |
+| Economy | `eco set {player} <amount>` | Set player's balance |
+| LuckPerms | `lp user {player} group set <group>` | Set player's primary group |
+| LuckPerms | `lp user {player} group add <group>` | Add player to a group |
+| LuckPerms | `lp user {player} group remove <group>` | Remove player from a group |
+| LuckPerms | `lp user {player} permission set <perm> [true/false]` | Set a permission |
+| LuckPerms | `lp user {player} permission unset <perm>` | Remove a permission |
+| LuckPerms | `lp user {player} promote <track>` | Promote player on a track |
+| LuckPerms | `lp user {player} demote <track>` | Demote player on a track |
+
+**Important Notes:**
+- The `{player}` placeholder is replaced with the player's name
+- Economy commands execute internally via the EliteEssentials economy system
+- LuckPerms commands execute via the LuckPerms API (requires LuckPerms to be installed)
+- If LuckPerms is not installed, LP commands are skipped with a warning in the console
+- The mod works fine without LuckPerms - you just can't use LP commands in rewards
+- Repeatable rewards grant ONE reward per check cycle (not all at once)
+- Claims are tracked in `playtime_claims.json` to prevent duplicate claims
+
+**onlyCountNewPlaytime:**
+When `true` (default), this prevents a flood of catch-up rewards when enabling the system on an existing server. Players who have accumulated playtime before the system was enabled will start fresh from when the system was turned on.
+
 ### Discord
 
 ```json

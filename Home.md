@@ -58,6 +58,14 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 - **Command Costs** - Charge players for using teleport commands
 - **Economy API** - Public API for other mods to integrate
 
+### PlayTime Rewards
+- **Repeatable Rewards** - Trigger every X minutes of playtime (e.g., hourly bonus)
+- **Milestone Rewards** - One-time rewards at specific playtime thresholds
+- **LuckPerms Integration** - Execute group/permission/track commands via API
+- **Economy Integration** - Grant currency rewards automatically
+- **Custom Messages** - Configurable messages per reward
+- Works without LuckPerms installed
+
 ### Protection & Security
 - **Spawn Protection** - Protect spawn area from building/breaking, PvP, and all damage
 - **Per-World Spawn Protection** - Each world with `/setspawn` is protected
