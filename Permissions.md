@@ -31,6 +31,8 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/spawn` | Everyone |
 | `/setspawn` | Admin |
 | `/rtp` | Everyone |
+| `/rtp <player>` | Admin |
+| `/rtp <player> <world>` | Admin |
 | `/tpa <player>` | Everyone |
 | `/tpahere <player>` | Everyone |
 | `/tpaccept` | Everyone |
@@ -47,6 +49,7 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/kitdelete` | Admin |
 | `/msg <player> <message>` | Everyone |
 | `/reply <message>` | Everyone |
+| `/gc [group] <message>` | Everyone |
 | `/motd` | Everyone |
 | `/rules` | Everyone |
 | `/discord` | Everyone |
@@ -67,6 +70,7 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/pay <player> <amount>` | Everyone |
 | `/baltop` | Everyone |
 | `/eco` | Admin |
+| `/sendmessage` | Admin |
 | `/alias` | Admin |
 | `/eliteessentials reload` | Admin |
 
@@ -143,7 +147,8 @@ eliteessentials
 │   │
 │   ├── misc                        # Utility commands
 │   │   ├── msg                     # /msg command
-│   │   ├── reply                   # /reply command
+│   │   ├── reply                   # /reply command (alias: /r)
+│   │   ├── groupchat               # /gc command (group chat)
 │   │   ├── motd                    # /motd command
 │   │   ├── rules                   # /rules command
 │   │   ├── discord                 # /discord command
@@ -183,7 +188,9 @@ eliteessentials
 └── admin
     ├── *                           # Full admin access (wildcard)
     ├── reload                      # /eliteessentials reload
-    └── alias                       # /alias commands
+    ├── alias                       # /alias commands
+    ├── sendmessage                 # /sendmessage command
+    └── rtp                         # /rtp <player> [world] (admin/console)
 ```
 
 ## Complete Permission Reference (Advanced Mode)
@@ -280,6 +287,7 @@ Kit Permission Notes:
 |------------|-------------|
 | `eliteessentials.command.misc.msg` | Use /msg for private messaging |
 | `eliteessentials.command.misc.reply` | Use /reply to reply to messages |
+| `eliteessentials.command.misc.groupchat` | Use /gc for group chat |
 | `eliteessentials.command.misc.motd` | Use /motd to view message of the day |
 | `eliteessentials.command.misc.rules` | Use /rules to view server rules |
 | `eliteessentials.command.misc.discord` | Use /discord to view discord info |
@@ -316,6 +324,8 @@ Note: The /eco command uses `eliteessentials.admin.*` permission.
 | `eliteessentials.admin` | Also works as admin wildcard |
 | `eliteessentials.admin.reload` | Use /eliteessentials reload |
 | `eliteessentials.admin.alias` | Use /alias commands |
+| `eliteessentials.admin.sendmessage` | Use /sendmessage command (console/admin) |
+| `eliteessentials.admin.rtp` | Use /rtp <player> [world] (console/admin) |
 
 ### Cost Bypass Permissions
 
@@ -355,6 +365,7 @@ eliteessentials.command.kit.gui
 eliteessentials.command.kit.starter
 eliteessentials.command.misc.msg
 eliteessentials.command.misc.reply
+eliteessentials.command.misc.groupchat
 eliteessentials.command.misc.motd
 eliteessentials.command.misc.rules
 eliteessentials.command.misc.discord

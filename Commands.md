@@ -14,6 +14,8 @@ This page documents all commands available in EliteEssentials.
 | `/spawn` | Teleport to spawn | Everyone |
 | `/setspawn` | Set server spawn location | Admin |
 | `/rtp` | Random teleport | Everyone |
+| `/rtp <player>` | Admin: RTP player in their world | Admin |
+| `/rtp <player> <world>` | Admin: RTP player to specific world | Admin |
 | `/tpa <player>` | Request teleport to player | Everyone |
 | `/tpahere <player>` | Request player to teleport to you | Everyone |
 | `/tpaccept` | Accept teleport request | Everyone |
@@ -34,6 +36,7 @@ This page documents all commands available in EliteEssentials.
 | `/kitdelete` | Delete a kit | Admin |
 | `/msg <player> <message>` | Send private message | Everyone |
 | `/reply <message>` | Reply to last message | Everyone |
+| `/gc [group] <message>` | Send message to group chat | Everyone |
 | `/motd` | Display Message of the Day | Everyone |
 | `/rules` | Display server rules | Everyone |
 | `/discord` | Display server discord info | Everyone |
@@ -52,6 +55,7 @@ This page documents all commands available in EliteEssentials.
 | `/pay <player> <amount>` | Send money to another player | Everyone |
 | `/baltop` | View richest players | Everyone |
 | `/eco` | Economy admin commands | Admin |
+| `/sendmessage` | Send formatted message to player/group/all | Admin |
 | `/alias` | Manage command aliases | Admin |
 | `/eliteessentials reload` | Reload configuration | Admin |
 
@@ -157,7 +161,9 @@ Set the server spawn location at your current position.
 Teleport to a random safe location in the world.
 
 **Usage:**
-- `/rtp` - Find and teleport to a random location
+- `/rtp` - Find and teleport to a random location (self)
+- `/rtp <player>` - Admin: RTP player in their current world
+- `/rtp <player> <world>` - Admin: RTP player to a specific world
 
 **Behavior:**
 - Searches within configured min/max range from world center
@@ -165,12 +171,22 @@ Teleport to a random safe location in the world.
 - Maximum attempts configurable to prevent infinite loops
 - Grants brief invulnerability after teleport (configurable)
 
+**Admin Usage:**
+- Can be executed from console for automation (e.g., portal NPCs)
+- Admin RTP bypasses warmup and cooldown
+- Cross-world RTP teleports player to a random location in the specified world
+- Example: `/rtp Steve explore` - RTP Steve to a random location in the "explore" world
+
 **Configuration Options:**
 - `minRange` - Minimum distance from center (default: 100)
 - `maxRange` - Maximum distance from center (default: 5000)
 - `maxAttempts` - Max tries to find safe location (default: 10)
 - `minSurfaceY` - Minimum Y level to accept (default: 50)
 - `invulnerabilitySeconds` - Protection after teleport (default: 5)
+
+**Permissions:**
+- `eliteessentials.command.tp.rtp` - Use /rtp (self)
+- `eliteessentials.admin.rtp` - RTP other players / use from console
 
 ## Teleport Requests
 
@@ -405,6 +421,68 @@ Reply to your last private message conversation.
 **Behavior:**
 - Sends to whoever you last messaged or received a message from
 - Shows error if you haven't messaged anyone yet
+
+## Group Chat
+
+### /gc [group] <message>
+
+Send a message to your LuckPerms group's private chat channel.
+
+**Usage:**
+- `/gc Hello team!` - Send to your primary group (or only group)
+- `/gc admin Need help with a griefer` - Send to a specific group you belong to
+
+**Aliases:** `/groupchat`, `/gchat`
+
+**Behavior:**
+- Messages are only visible to players in the same LuckPerms group
+- If you belong to multiple groups, you can specify which group to chat in
+- If you only belong to one group, you don't need to specify it
+- Requires LuckPerms for group detection
+
+**Configuration:**
+Group chat channels are configured in `groupchat.json`. Each group can have:
+- `groupName` - The LuckPerms group name (case-insensitive)
+- `displayName` - Friendly name shown in messages
+- `prefix` - Prefix shown before messages (e.g., "[ADMIN]")
+- `color` - Hex color for the prefix (e.g., "#f85149")
+- `enabled` - Whether this group chat is active
+
+**Example groupchat.json:**
+```json
+[
+  {
+    "groupName": "admin",
+    "displayName": "Admin Chat",
+    "prefix": "[ADMIN]",
+    "color": "#f85149",
+    "enabled": true
+  },
+  {
+    "groupName": "moderator",
+    "displayName": "Mod Chat",
+    "prefix": "[MOD]",
+    "color": "#58a6ff",
+    "enabled": true
+  },
+  {
+    "groupName": "staff",
+    "displayName": "Staff Chat",
+    "prefix": "[STAFF]",
+    "color": "#a371f7",
+    "enabled": true
+  },
+  {
+    "groupName": "vip",
+    "displayName": "VIP Chat",
+    "prefix": "[VIP]",
+    "color": "#f0883e",
+    "enabled": true
+  }
+]
+```
+
+**Note:** This feature requires LuckPerms to be installed and configured. Players must be assigned to groups in LuckPerms to use group chat.
 
 ## Communication Commands
 
@@ -860,4 +938,37 @@ Console/admin command for economy management.
 **Behavior:**
 - Can be run from console or by admins in-game
 - Useful for server scripts and automation
+- Admin only
+
+### /sendmessage
+
+Send a formatted message to a player, group, or all players. Can be executed from console.
+
+**Usage:**
+- `/sendmessage player <name> <message>` - Send to a specific player
+- `/sendmessage group <group> <message>` - Send to all players in a LuckPerms group
+- `/sendmessage all <message>` - Send to all online players
+
+**Aliases:** `/sm`
+
+**Examples:**
+- `/sm player Steve &aWelcome back!` - Send green welcome to Steve
+- `/sm group admin &#FF5555Server maintenance in 5 minutes` - Send red message to admins
+- `/sm all &l&6Important: &fServer restart soon!` - Broadcast to everyone
+
+**Placeholders:**
+- `{player}` - Recipient's username
+- `{server}` - Server name
+- `{world}` - Recipient's current world
+- `{playercount}` - Number of online players
+
+**Color Codes:**
+- Standard codes: `&0-f`, `&l` (bold), `&o` (italic), `&r` (reset)
+- Hex colors: `&#RRGGBB` (e.g., `&#FF5555` for red)
+
+**Behavior:**
+- Can be run from console or by admins in-game
+- Supports full chat formatting including hex colors and gradients
+- Group messages require LuckPerms
+- Useful for server scripts, automation, and console announcements
 - Admin only

@@ -111,6 +111,8 @@ Option B: Individual Permissions (Granular Control)
 /lp group admin permission set eliteessentials.command.tp.tphere true
 /lp group admin permission set eliteessentials.command.spawn.protection.bypass true
 /lp group admin permission set eliteessentials.admin.alias true
+/lp group admin permission set eliteessentials.admin.sendmessage true
+/lp group admin permission set eliteessentials.admin.rtp true
 /lp group admin permission set eliteessentials.command.economy.wallet.admin true
 ```
 
@@ -345,6 +347,8 @@ eliteessentials.admin.*                    # All admin permissions
 eliteessentials.admin                      # Also works as admin wildcard
 eliteessentials.admin.reload               # /ee reload
 eliteessentials.admin.alias                # /alias commands
+eliteessentials.admin.sendmessage          # /sendmessage (console/admin)
+eliteessentials.admin.rtp                  # /rtp <player> [world] (console/admin)
 ```
 
 ## Troubleshooting
