@@ -340,6 +340,35 @@ eliteessentials.bypass.cost.tpa            # Bypass TPA cost
 eliteessentials.bypass.cost.tpahere        # Bypass TPAHere cost
 ```
 
+### Permission-Based Command Costs
+
+Set different costs per group. The lowest matching cost wins.
+
+```
+eliteessentials.cost.<command>.<amount>    # Set cost for a command
+```
+
+Supported commands: `home`, `sethome`, `spawn`, `warp`, `back`, `rtp`, `tpa`, `tpahere`
+
+Common cost values: 0, 1, 2, 5, 10, 15, 20, 25, 50, 100, 250, 500, 1000
+
+Example setup:
+```
+# Default players pay 50 for RTP
+/lp group default permission set eliteessentials.cost.rtp.50 true
+
+# VIP players pay only 10 for RTP
+/lp group vip permission set eliteessentials.cost.rtp.10 true
+
+# Premium players get free warps
+/lp group premium permission set eliteessentials.cost.warp.0 true
+
+# Set home costs 25 for everyone
+/lp group default permission set eliteessentials.cost.sethome.25 true
+```
+
+Note: If no cost permission is set, the config.json cost is used as fallback.
+
 ### Admin Permissions
 
 ```

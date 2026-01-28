@@ -58,6 +58,12 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 - **Command Costs** - Charge players for using teleport commands
 - **Economy API** - Public API for other mods to integrate
 
+### Mail System
+- **Offline Mail** - Send messages to players even when they're offline
+- **Login Notifications** - Players are notified of unread mail on login
+- **Spam Protection** - Cooldown between sending mail to the same player
+- **Mailbox Limits** - Configurable max messages per player
+
 ### PlayTime Rewards
 - **Repeatable Rewards** - Trigger every X minutes of playtime (e.g., hourly bonus)
 - **Milestone Rewards** - One-time rewards at specific playtime thresholds

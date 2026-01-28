@@ -36,7 +36,9 @@ This page documents all commands available in EliteEssentials.
 | `/kitdelete` | Delete a kit | Admin |
 | `/msg <player> <message>` | Send private message | Everyone |
 | `/reply <message>` | Reply to last message | Everyone |
-| `/gc [group] <message>` | Send message to group chat | Everyone |
+| `/gc [chat] <message>` | Send message to chat channel | Everyone |
+| `/g [chat] <message>` | Alias for /gc | Everyone |
+| `/chats` | List available chat channels | Everyone |
 | `/motd` | Display Message of the Day | Everyone |
 | `/rules` | Display server rules | Everyone |
 | `/discord` | Display server discord info | Everyone |
@@ -56,6 +58,7 @@ This page documents all commands available in EliteEssentials.
 | `/baltop` | View richest players | Everyone |
 | `/eco` | Economy admin commands | Admin |
 | `/sendmessage` | Send formatted message to player/group/all | Admin |
+| `/mail` | Send and receive mail | Everyone |
 | `/alias` | Manage command aliases | Admin |
 | `/eliteessentials reload` | Reload configuration | Admin |
 
@@ -424,29 +427,64 @@ Reply to your last private message conversation.
 
 ## Group Chat
 
-### /gc [group] <message>
+### /gc [chat] <message>
 
-Send a message to your LuckPerms group's private chat channel.
+Send a message to a private chat channel.
 
 **Usage:**
-- `/gc Hello team!` - Send to your primary group (or only group)
-- `/gc admin Need help with a griefer` - Send to a specific group you belong to
+- `/gc Hello team!` - Send to your primary chat (or only chat)
+- `/gc admin Need help with a griefer` - Send to a specific chat you have access to
+- `/g trade WTS Diamond Sword 500g` - Send to trade chat using the /g alias
 
-**Aliases:** `/groupchat`, `/gchat`
+**Aliases:** `/groupchat`, `/gchat`, `/g`
 
 **Behavior:**
-- Messages are only visible to players in the same LuckPerms group
-- If you belong to multiple groups, you can specify which group to chat in
-- If you only belong to one group, you don't need to specify it
-- Requires LuckPerms for group detection
+- Messages are only visible to players who have access to the same chat channel
+- If you have access to multiple chats, you can specify which chat to use
+- If you only have access to one chat, you don't need to specify it
+
+**Chat Channel Types:**
+
+1. **Group-based chats** (`requiresGroup: true`, default)
+   - Tied to LuckPerms groups
+   - Players in the LuckPerms group can use the chat
+   - Example: Admin chat for players in the "admin" group
+
+2. **Permission-based chats** (`requiresGroup: false`)
+   - Tied to a permission node: `eliteessentials.chat.<chatname>`
+   - Any player with the permission can use the chat
+   - Useful for cross-group chats like "Trade" or "Help"
+   - Example: Trade chat accessible to anyone with `eliteessentials.chat.trade`
+
+### /chats
+
+List all chat channels you have access to.
+
+**Usage:**
+- `/chats` - Display your available chat channels
+
+**Behavior:**
+- Shows all chats you can use (both group-based and permission-based)
+- Displays chat name, display name, prefix, and type
+- Helpful for seeing which chats are available to you
+
+**Example Output:**
+```
+=== Your Chat Channels (3) ===
+[ADMIN] admin - Admin Chat [group]
+[STAFF] staff - Staff Chat [group]
+[TRADE] trade - Trade Chat [permission]
+Use /gc [chat] <message> or /g [chat] <message> to chat.
+```
 
 **Configuration:**
-Group chat channels are configured in `groupchat.json`. Each group can have:
-- `groupName` - The LuckPerms group name (case-insensitive)
+Chat channels are configured in `groupchat.json`. Each chat can have:
+- `groupName` - The chat identifier (case-insensitive)
 - `displayName` - Friendly name shown in messages
 - `prefix` - Prefix shown before messages (e.g., "[ADMIN]")
 - `color` - Hex color for the prefix (e.g., "#f85149")
-- `enabled` - Whether this group chat is active
+- `enabled` - Whether this chat is active
+- `requiresGroup` - `true` for group-based, `false` for permission-based
 
 **Example groupchat.json:**
 ```json
@@ -456,33 +494,52 @@ Group chat channels are configured in `groupchat.json`. Each group can have:
     "displayName": "Admin Chat",
     "prefix": "[ADMIN]",
     "color": "#f85149",
-    "enabled": true
+    "enabled": true,
+    "requiresGroup": true
   },
   {
     "groupName": "moderator",
     "displayName": "Mod Chat",
     "prefix": "[MOD]",
     "color": "#58a6ff",
-    "enabled": true
+    "enabled": true,
+    "requiresGroup": true
   },
   {
     "groupName": "staff",
     "displayName": "Staff Chat",
     "prefix": "[STAFF]",
     "color": "#a371f7",
-    "enabled": true
+    "enabled": true,
+    "requiresGroup": true
   },
   {
     "groupName": "vip",
     "displayName": "VIP Chat",
     "prefix": "[VIP]",
     "color": "#f0883e",
-    "enabled": true
+    "enabled": true,
+    "requiresGroup": true
+  },
+  {
+    "groupName": "trade",
+    "displayName": "Trade Chat",
+    "prefix": "[TRADE]",
+    "color": "#f0c674",
+    "enabled": true,
+    "requiresGroup": false
   }
 ]
 ```
 
-**Note:** This feature requires LuckPerms to be installed and configured. Players must be assigned to groups in LuckPerms to use group chat.
+**Permission-Based Chat Setup:**
+To create a chat like "Trade" that anyone can access with a permission:
+
+1. Add the chat to `groupchat.json` with `"requiresGroup": false`
+2. Grant the permission `eliteessentials.chat.trade` to groups/players who should have access
+3. Players with that permission can now use `/gc trade <message>` or `/g trade <message>`
+
+**Note:** Group-based chats require LuckPerms to be installed. Permission-based chats work with any permission system.
 
 ## Communication Commands
 
@@ -972,3 +1029,48 @@ Send a formatted message to a player, group, or all players. Can be executed fro
 - Group messages require LuckPerms
 - Useful for server scripts, automation, and console announcements
 - Admin only
+
+## Mail Commands
+
+### /mail
+
+Send and receive mail from other players, even when they're offline.
+
+**Usage:**
+- `/mail` - List your mail (same as `/mail list`)
+- `/mail list` - List all your mail messages
+- `/mail read [number]` - Read a specific mail (or first unread)
+- `/mail send <player> <message>` - Send mail to a player
+- `/mail clear` - Clear all mail
+- `/mail clear read` - Clear only read mail
+- `/mail delete <number>` - Delete a specific mail
+
+**Examples:**
+- `/mail send Steve Hey, want to trade tomorrow?` - Send mail to Steve
+- `/mail read` - Read your first unread message
+- `/mail read 3` - Read mail #3
+- `/mail clear read` - Delete all messages you've already read
+
+**Behavior:**
+- Mail is stored in each player's data file and persists across server restarts
+- Recipients are notified on login if they have unread mail
+- Online recipients get an instant notification when they receive new mail
+- Spam protection: Cooldown between sending mail to the same player (default: 30 seconds)
+- Mailbox limit prevents abuse (default: 50 messages per player)
+- Message length limit (default: 500 characters)
+
+**Permissions:**
+- `eliteessentials.command.mail.use` - Use mail commands (read, list, clear)
+- `eliteessentials.command.mail.send` - Send mail to other players
+
+**Configuration:**
+```json
+"mail": {
+  "enabled": true,
+  "maxMailPerPlayer": 50,
+  "maxMessageLength": 500,
+  "sendCooldownSeconds": 30,
+  "notifyOnLogin": true,
+  "notifyDelaySeconds": 3
+}
+```

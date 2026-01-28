@@ -268,6 +268,106 @@ This setting controls how command access is determined:
 | `showKiller` | boolean | `true` | Show killer name (player or mob) |
 | `showCause` | boolean | `true` | Show death cause (fall, fire, etc.) |
 
+### Admin Commands
+
+These commands are admin-only and support optional cooldowns that can be configured per-group using permissions.
+
+#### God Mode
+
+```json
+"god": {
+  "enabled": true,
+  "cooldownSeconds": 0
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the /god command |
+| `cooldownSeconds` | int | `0` | Cooldown between uses (0 = no cooldown) |
+
+#### Heal
+
+```json
+"heal": {
+  "enabled": true,
+  "cooldownSeconds": 0,
+  "cost": 0.0
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the /heal command |
+| `cooldownSeconds` | int | `0` | Cooldown between uses (0 = no cooldown) |
+| `cost` | double | `0.0` | Cost to use this command (requires economy enabled) |
+
+#### Fly
+
+```json
+"fly": {
+  "enabled": true,
+  "cooldownSeconds": 0
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the /fly command |
+| `cooldownSeconds` | int | `0` | Cooldown between uses (0 = no cooldown) |
+
+#### Repair
+
+```json
+"repair": {
+  "enabled": true,
+  "cooldownSeconds": 0
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the /repair command |
+| `cooldownSeconds` | int | `0` | Cooldown between uses (0 = no cooldown) |
+
+#### Clear Inventory
+
+```json
+"clearInv": {
+  "enabled": true,
+  "cooldownSeconds": 0
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the /clearinv command |
+| `cooldownSeconds` | int | `0` | Cooldown between uses (0 = no cooldown) |
+
+#### Top
+
+```json
+"top": {
+  "enabled": true,
+  "cooldownSeconds": 0,
+  "cost": 0.0
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the /top command |
+| `cooldownSeconds` | int | `0` | Cooldown between uses (0 = no cooldown) |
+| `cost` | double | `0.0` | Cost to use this command (requires economy enabled) |
+
+**Permission-Based Cooldowns:**
+
+In advanced permissions mode, you can set different cooldowns per group:
+- `eliteessentials.command.misc.<cmd>.bypass.cooldown` - Bypass cooldown entirely
+- `eliteessentials.command.misc.<cmd>.cooldown.<seconds>` - Set specific cooldown (e.g., `.cooldown.60` for 1 minute)
+
+Common cooldown values: 30, 60, 120, 180, 300, 600, 900, 1800, 3600 seconds
+
 ### Economy
 
 ```json
