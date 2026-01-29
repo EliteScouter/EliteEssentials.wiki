@@ -19,16 +19,38 @@ Example:
 |-------------|-------------|---------|
 | `{player}` | Player name | `Steve` |
 | `{seconds}` | Time in seconds | `30` |
-| `{name}` | Home/warp name | `base` |
+| `{time}` | Formatted time | `5m 30s` |
+| `{name}` | Home/warp/kit name | `base` |
 | `{count}` | Current count | `2` |
 | `{max}` | Maximum allowed | `3` |
 | `{location}` | Formatted coordinates | `X: 100, Y: 64, Z: -200` |
+| `{world}` | World name | `default` |
 | `{attempts}` | Number of attempts | `10` |
 | `{list}` | Comma-separated list | `shop, spawn, arena` |
 | `{permission}` | Permission level | `all` or `op` |
 | `{value}` | Input value | `invalid` |
 | `{sleeping}` | Players sleeping | `3` |
 | `{needed}` | Players needed | `5` |
+| `{balance}` | Player balance | `1500.00` |
+| `{amount}` | Transaction amount | `100` |
+| `{currency}` | Currency name | `coins` |
+| `{cost}` | Command cost | `50` |
+| `{rank}` | Leaderboard rank | `1` |
+| `{kit}` | Kit name | `starter` |
+| `{reward}` | Reward name | `Hourly Bonus` |
+| `{date}` | Formatted date | `2026-01-15` |
+| `{preview}` | Message preview | `Hey, want to...` |
+| `{number}` | Mail number | `3` |
+| `{total}` | Total count | `10` |
+| `{unread}` | Unread count | `5` |
+| `{message}` | Message content | `Hello!` |
+| `{killer}` | Killer name | `Zombie` |
+| `{server}` | Server name | `My Server` |
+| `{playercount}` | Online players | `15` |
+| `{speed}` | Fly speed | `50` |
+| `{group}` | Group name | `Admin` |
+| `{groups}` | Available groups | `admin, vip` |
+| `{description}` | Warp description | `Welcome!` |
 
 ## Complete Message Reference
 
@@ -38,7 +60,7 @@ Example:
 |-------------|---------------|--------------|
 | `prefix` | `[EliteEssentials] ` | None |
 | `noPermission` | `You don't have permission to use this command.` | None |
-| `playerNotFound` | `Player not found.` | None |
+| `playerNotFound` | `Player '{player}' is not online.` | `{player}` |
 | `commandDisabled` | `This command is disabled.` | None |
 | `onCooldown` | `You must wait {seconds} seconds before using this command again.` | `{seconds}` |
 | `warmupStarted` | `Teleporting in {seconds} seconds. Don't move!` | `{seconds}` |
@@ -56,18 +78,31 @@ Example:
 | `tpaRequestInstructions` | `Type /tpaccept to accept or /tpdeny to deny.` | None |
 | `tpaSelfRequest` | `You cannot teleport to yourself.` | None |
 | `tpaAlreadyPending` | `You already have a pending request to this player.` | None |
-| `tpaRequestFailed` | `Could not send teleport request.` | None |
 | `tpaNoPending` | `You have no pending teleport requests.` | None |
 | `tpaExpired` | `Teleport request has expired.` | None |
 | `tpaPlayerOffline` | `{player} is no longer online.` | `{player}` |
 | `tpaAccepted` | `Teleport request accepted! {player} will teleport to you shortly.` | `{player}` |
 | `tpaAcceptedRequester` | `{player} accepted your teleport request!` | `{player}` |
 | `tpaRequesterWarmup` | `Teleporting to {player} in {seconds} seconds... Stand still!` | `{player}`, `{seconds}` |
-| `tpaRequesterInProgress` | `The requester already has a teleport in progress.` | None |
 | `tpaDenied` | `Teleport request from {player} denied.` | `{player}` |
 | `tpaDeniedRequester` | `{player} denied your teleport request.` | `{player}` |
-| `tpaCouldNotFindRequester` | `Could not find requester.` | None |
-| `tpaCouldNotGetRequesterPosition` | `Could not get requester's position.` | None |
+
+### TPAHERE Messages
+
+| Message Key | Default Value | Placeholders |
+|-------------|---------------|--------------|
+| `tpahereRequestSent` | `Teleport request sent to {player}. They will teleport to you if they accept.` | `{player}` |
+| `tpahereRequestReceived` | `{player} wants you to teleport to them.` | `{player}` |
+| `tpahereAcceptedTarget` | `Teleporting to {player}...` | `{player}` |
+| `tpahereAcceptedRequester` | `{player} accepted your request and is teleporting to you!` | `{player}` |
+
+### TPHERE Messages
+
+| Message Key | Default Value | Placeholders |
+|-------------|---------------|--------------|
+| `tphereSuccess` | `Teleported {player} to your location.` | `{player}` |
+| `tphereTeleported` | `You have been teleported to {player}.` | `{player}` |
+| `tphereSelf` | `You cannot teleport yourself to yourself!` | None |
 
 ### Home Messages
 
@@ -82,9 +117,10 @@ Example:
 | `homeSet` | `Home '{name}' has been set!` | `{name}` |
 | `homeLimitReached` | `You have reached your home limit ({max}).` | `{max}` |
 | `homeInvalidName` | `Invalid home name.` | None |
-| `homeSetFailed` | `Failed to set home.` | None |
 | `homeDeleted` | `Home '{name}' has been deleted.` | `{name}` |
-| `homeDeleteFailed` | `Failed to delete home.` | None |
+| `homeRenamed` | `Home renamed to '{name}'.` | `{name}` |
+| `homeNameTaken` | `A home named '{name}' already exists.` | `{name}` |
+| `cannotSetHomeInInstance` | `You cannot set a home in a temporary instance world!` | None |
 
 ### Warp Messages
 
@@ -98,23 +134,9 @@ Example:
 | `warpWarmup` | `Teleporting to warp '{name}' in {seconds} seconds... Stand still!` | `{name}`, `{seconds}` |
 | `warpCreated` | `Created warp '{name}' for {permission} at {location}.` | `{name}`, `{permission}`, `{location}` |
 | `warpUpdated` | `Updated warp '{name}' for {permission} at {location}.` | `{name}`, `{permission}`, `{location}` |
-| `warpInvalidPermission` | `Invalid permission '{value}'. Use 'all' or 'op'.` | `{value}` |
 | `warpDeleted` | `Deleted warp '{name}'.` | `{name}` |
-| `warpDeleteFailed` | `Failed to delete warp.` | None |
-| `warpListTitle` | `=== Server Warps ===` | None |
-| `warpListFooter` | `Use /warp <name> to teleport.` | None |
-
-### Warp Admin Messages
-
-| Message Key | Default Value | Placeholders |
-|-------------|---------------|--------------|
-| `warpAdminNoWarps` | `No warps configured.` | None |
-| `warpAdminCreateHint` | `Use /setwarp <name> [all\|op] to create one.` | None |
-| `warpAdminTitle` | `=== Warp Admin Panel ===` | None |
-| `warpAdminTotal` | `Total warps: {count}` | `{count}` |
-| `warpAdminCommands` | `Commands:` | None |
-| `warpAdminInfoTitle` | `=== Warp: {name} ===` | `{name}` |
-| `warpAdminPermissionUpdated` | `Warp '{name}' permission updated to {permission}.` | `{name}`, `{permission}` |
+| `warpLimitReached` | `Warp limit reached! ({count}/{max})` | `{count}`, `{max}` |
+| `cannotSetWarpInInstance` | `You cannot set a warp in a temporary instance world!` | None |
 
 ### Back Messages
 
@@ -128,8 +150,7 @@ Example:
 
 | Message Key | Default Value | Placeholders |
 |-------------|---------------|--------------|
-| `spawnNoSpawn` | `No spawn point configured for this world.` | None |
-| `spawnNotFound` | `Could not find spawn point.` | None |
+| `spawnNoSpawn` | `No spawn point set. An admin must use /setspawn first.` | None |
 | `spawnTeleported` | `Teleported to spawn!` | None |
 | `spawnWarmup` | `Teleporting to spawn in {seconds} seconds... Stand still!` | `{seconds}` |
 
@@ -140,22 +161,142 @@ Example:
 | `rtpSearching` | `Searching for a safe location...` | None |
 | `rtpPreparing` | `Preparing random teleport... Stand still for {seconds} seconds!` | `{seconds}` |
 | `rtpTeleported` | `Teleported to {location}.` | `{location}` |
+| `rtpTeleportedWorld` | `Teleported to {location} in world {world}.` | `{location}`, `{world}` |
 | `rtpFailed` | `Could not find a safe location after {attempts} attempts. Try again.` | `{attempts}` |
-| `rtpCouldNotDeterminePosition` | `Could not determine your position.` | None |
 
-### Sleep Messages
+### Economy Messages
 
 | Message Key | Default Value | Placeholders |
 |-------------|---------------|--------------|
-| `sleepProgress` | `{sleeping}/{needed} players sleeping...` | `{sleeping}`, `{needed}` |
-| `sleepSkipping` | `{sleeping}/{needed} players sleeping - Skipping to morning!` | `{sleeping}`, `{needed}` |
+| `walletBalance` | `Your balance: {balance} {currency}` | `{balance}`, `{currency}` |
+| `walletBalanceOther` | `{player}'s balance: {balance} {currency}` | `{player}`, `{balance}`, `{currency}` |
+| `walletSet` | `Set {player}'s balance to {balance}.` | `{player}`, `{balance}` |
+| `walletAdded` | `Added {amount} to {player}'s wallet. New balance: {balance}` | `{amount}`, `{player}`, `{balance}` |
+| `walletRemoved` | `Removed {amount} from {player}'s wallet. New balance: {balance}` | `{amount}`, `{player}`, `{balance}` |
+| `walletInvalidAmount` | `Invalid amount. Must be a positive number.` | None |
+| `walletInsufficientFunds` | `{player} doesn't have enough funds.` | `{player}` |
+| `paySent` | `Sent {amount} to {player}.` | `{amount}`, `{player}` |
+| `payReceived` | `Received {amount} from {player}.` | `{amount}`, `{player}` |
+| `payInvalidAmount` | `Amount must be greater than 0.` | None |
+| `payMinimum` | `Minimum payment is {amount}.` | `{amount}` |
+| `paySelf` | `You cannot pay yourself.` | None |
+| `payInsufficientFunds` | `Insufficient funds. Your balance: {balance}` | `{balance}` |
+| `baltopHeader` | `=== Richest Players ===` | None |
+| `baltopEntry` | `{rank}. {player} - {balance}` | `{rank}`, `{player}`, `{balance}` |
+| `baltopYourBalance` | `Your balance: {balance}` | `{balance}` |
+| `costCharged` | `-{cost} {currency}` | `{cost}`, `{currency}` |
+| `costInsufficientFunds` | `Insufficient funds. Cost: {cost} {currency}, Balance: {balance} {currency}` | `{cost}`, `{currency}`, `{balance}` |
+
+### Mail Messages
+
+| Message Key | Default Value | Placeholders |
+|-------------|---------------|--------------|
+| `mailEmpty` | `You have no mail.` | None |
+| `mailSent` | `Mail sent to {player}.` | `{player}` |
+| `mailReceived` | `You received new mail from {player}! Type /mail read to view.` | `{player}` |
+| `mailSendSelf` | `You cannot send mail to yourself.` | None |
+| `mailPlayerNotFound` | `Player '{player}' has never joined this server.` | `{player}` |
+| `mailOnCooldown` | `Please wait {seconds} seconds before sending mail to this player again.` | `{seconds}` |
+| `mailRecipientFull` | `{player}'s mailbox is full.` | `{player}` |
+| `mailMessageTooLong` | `Message too long. Maximum {max} characters.` | `{max}` |
+| `mailListHeader` | `=== Your Mail ({count} total, {unread} unread) ===` | `{count}`, `{unread}` |
+| `mailListEntry` | `{status}{number}. {date} {player}: {preview}` | `{status}`, `{number}`, `{date}`, `{player}`, `{preview}` |
+| `mailReadHeader` | `=== Mail {number}/{total} ===` | `{number}`, `{total}` |
+| `mailReadFrom` | `From: {player} on {date}` | `{player}`, `{date}` |
+| `mailReadContent` | `{message}` | `{message}` |
+| `mailNotFound` | `Mail not found.` | None |
+| `mailCleared` | `Cleared {count} mail messages.` | `{count}` |
+| `mailClearedRead` | `Cleared {count} read mail messages.` | `{count}` |
+| `mailDeleted` | `Mail deleted.` | None |
+| `mailNotifyLogin` | `You have {count} unread mail message(s). Type /mail to view.` | `{count}` |
+
+### Kit Messages
+
+| Message Key | Default Value | Placeholders |
+|-------------|---------------|--------------|
+| `kitNoKits` | `No kits are available.` | None |
+| `kitNotFound` | `Kit not found.` | None |
+| `kitNoPermission` | `You don't have permission to use this kit.` | None |
+| `kitOnCooldown` | `This kit is on cooldown. {time} remaining.` | `{time}` |
+| `kitAlreadyClaimed` | `You have already claimed this one-time kit.` | None |
+| `kitClaimed` | `You received the {kit} kit!` | `{kit}` |
+
+### Vanish Messages
+
+| Message Key | Default Value | Placeholders |
+|-------------|---------------|--------------|
+| `vanishEnabled` | `You are now vanished. Other players cannot see you.` | None |
+| `vanishDisabled` | `You are now visible to other players.` | None |
+| `vanishReminder` | `>> YOU ARE STILL VANISHED <<` | None |
+| `vanishFakeLeave` | `{player} left the server.` | `{player}` |
+| `vanishFakeJoin` | `{player} joined the server.` | `{player}` |
+
+### Fly Messages
+
+| Message Key | Default Value | Placeholders |
+|-------------|---------------|--------------|
+| `flyEnabled` | `Flight mode enabled! Double-tap jump to fly.` | None |
+| `flyDisabled` | `Flight mode disabled.` | None |
+| `flySpeedSet` | `Fly speed set to {speed}x.` | `{speed}` |
+| `flySpeedReset` | `Fly speed reset to default.` | None |
+| `flySpeedInvalid` | `Invalid speed value. Use a number (10-100) or 'reset'.` | None |
+| `flySpeedOutOfRange` | `Speed must be between 10 and 100, or use 'reset'.` | None |
+
+### Group Chat Messages
+
+| Message Key | Default Value | Placeholders |
+|-------------|---------------|--------------|
+| `groupChatNoAccess` | `You don't have access to any chat channels.` | None |
+| `groupChatUsage` | `Usage: /gc <message>` | None |
+| `groupChatUsageMultiple` | `Usage: /gc [chat] <message> - Chats: {groups}` | `{groups}` |
+| `chatsHeader` | `=== Your Chat Channels ({count}) ===` | `{count}` |
+| `chatsFooter` | `Use /gc [chat] <message> or /g [chat] <message> to chat.` | None |
+
+### PlayTime Rewards Messages
+
+| Message Key | Default Value | Placeholders |
+|-------------|---------------|--------------|
+| `playTimeRewardReceived` | `[Reward] You received: {reward}` | `{reward}` |
+| `playTimeMilestoneBroadcast` | `[Milestone] {player} reached {reward} ({time} playtime)!` | `{player}`, `{reward}`, `{time}` |
+
+### Join/Quit Messages
+
+| Message Key | Default Value | Placeholders |
+|-------------|---------------|--------------|
+| `joinMessage` | `{player} joined the server.` | `{player}` |
+| `firstJoinMessage` | `{player} joined the server for the first time! Welcome!` | `{player}` |
+| `quitMessage` | `{player} left the server.` | `{player}` |
+| `worldJoinMessage` | `{player} entered {world}` | `{player}`, `{world}` |
+| `worldLeaveMessage` | `{player} left {world}` | `{player}`, `{world}` |
+
+### Death Messages
+
+| Message Key | Default Value | Placeholders |
+|-------------|---------------|--------------|
+| `deathByEntity` | `{player} was killed by {killer}` | `{player}`, `{killer}` |
+| `deathByPlayer` | `{player} was killed by {killer}` | `{player}`, `{killer}` |
+| `deathByFall` | `{player} fell to their death` | `{player}` |
+| `deathByFire` | `{player} burned to death` | `{player}` |
+| `deathByLava` | `{player} burned to death` | `{player}` |
+| `deathByDrowning` | `{player} drowned` | `{player}` |
+| `deathBySuffocation` | `{player} suffocated` | `{player}` |
+| `deathByVoid` | `{player} fell into the void` | `{player}` |
+| `deathGeneric` | `{player} died` | `{player}` |
+
+### Seen Messages
+
+| Message Key | Default Value | Placeholders |
+|-------------|---------------|--------------|
+| `seenOnline` | `{player} is currently online.` | `{player}` |
+| `seenLastSeen` | `{player} was last seen {time}.` | `{player}`, `{time}` |
+| `seenNeverJoined` | `{player} has never joined this server.` | `{player}` |
 
 ## Localization Examples
 
 ### Spanish Translation
 
 ```json
-"messages": {
+{
   "prefix": "[EliteEssentials] ",
   "noPermission": "No tienes permiso para usar este comando.",
   "playerNotFound": "Jugador no encontrado.",
@@ -164,15 +305,14 @@ Example:
   "warmupStarted": "Teletransportando en {seconds} segundos. No te muevas!",
   "warmupCancelled": "Teletransporte cancelado - te moviste!",
   "homeSet": "Casa '{name}' ha sido establecida!",
-  "homeTeleported": "Teletransportado a casa '{name}'.",
-  "homeNotFound": "Casa '{name}' no encontrada."
+  "homeTeleported": "Teletransportado a casa '{name}'."
 }
 ```
 
 ### German Translation
 
 ```json
-"messages": {
+{
   "prefix": "[EliteEssentials] ",
   "noPermission": "Du hast keine Berechtigung, diesen Befehl zu verwenden.",
   "playerNotFound": "Spieler nicht gefunden.",
@@ -181,8 +321,7 @@ Example:
   "warmupStarted": "Teleportiere in {seconds} Sekunden. Nicht bewegen!",
   "warmupCancelled": "Teleport abgebrochen - du hast dich bewegt!",
   "homeSet": "Zuhause '{name}' wurde gesetzt!",
-  "homeTeleported": "Zu Zuhause '{name}' teleportiert.",
-  "homeNotFound": "Zuhause '{name}' nicht gefunden."
+  "homeTeleported": "Zu Zuhause '{name}' teleportiert."
 }
 ```
 
@@ -190,5 +329,5 @@ Example:
 
 1. **Keep placeholders intact** - Always include the required placeholders or the message may not make sense
 2. **Test your messages** - After changing messages, test each command to ensure they display correctly
-3. **Use colors** - Messages support color codes (handled by the Hytale message system)
+3. **Use colors** - Messages support color codes (`&a`, `&c`, etc.) and hex colors (`&#RRGGBB`)
 4. **Prefix is optional** - Set `prefix` to an empty string `""` to remove the prefix from all messages

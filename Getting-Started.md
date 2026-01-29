@@ -23,7 +23,8 @@ your-server/
 Start your server. EliteEssentials will automatically:
 - Create the `mods/EliteEssentials/` data folder
 - Generate a default `config.json` with sensible defaults
-- Create empty data files for homes, warps, and back locations
+- Create empty data files for warps, spawn, and other features
+- Create the `players/` folder for per-player data
 
 ### Step 4: Configure
 
@@ -44,21 +45,20 @@ After installation, EliteEssentials creates the following file structure:
 ```
 mods/
   EliteEssentials/
-    config.json         - Main configuration file
-    messages.json       - All customizable messages
-    homes.json          - Player home locations
-    warps.json          - Server warp locations
-    back.json           - Player back locations
-    spawn.json          - Per-world spawn locations
-    kits.json           - Kit definitions
-    kit_claims.json     - Kit claim tracking
-    motd.json           - Message of the Day content
-    rules.json          - Server rules content
-    discord.json        - Discord info content
-    autobroadcast.json  - Auto broadcast configuration
-    aliases.json        - Command aliases
-    players.json        - Player data cache (economy, play time)
-    first_join.json     - First join tracking
+    config.json           - Main configuration file
+    messages.json         - All customizable messages
+    warps.json            - Server warp locations
+    spawn.json            - Per-world spawn locations
+    kits.json             - Kit definitions
+    motd.json             - Message of the Day content
+    rules.json            - Server rules content
+    discord.json          - Discord info content
+    autobroadcast.json    - Auto broadcast configuration
+    groupchat.json        - Group chat channels
+    aliases.json          - Command aliases
+    playtime_rewards.json - PlayTime reward definitions
+    players/              - Per-player data folder
+      <uuid>.json         - Individual player data files
 ```
 
 ## Default Configuration
@@ -76,6 +76,8 @@ On first run, EliteEssentials generates a configuration with these defaults:
 | Advanced Permissions | Disabled (Simple Mode) |
 | Economy | Disabled |
 | Spawn Protection | Disabled |
+| Mail System | Enabled |
+| PlayTime Rewards | Disabled |
 
 ## Verifying Installation
 
@@ -89,6 +91,63 @@ To verify EliteEssentials is working correctly:
 6. Run `/delhome test` to clean up
 
 If all commands work, the installation is successful.
+
+## Essential First Steps
+
+### 1. Set Server Spawn
+
+As an admin, go to where you want spawn to be and run:
+```
+/setspawn
+```
+
+This sets the spawn point for `/spawn` and enables spawn protection (if configured).
+
+### 2. Create Warps
+
+Create useful warps for your server:
+```
+/warpadmin create shop
+/warpadmin create arena
+/warpsetdesc shop Welcome to the server shop!
+```
+
+### 3. Create a Starter Kit
+
+Hold the items you want new players to receive, then:
+```
+/kit create starter 0 yes
+```
+
+This creates a one-time kit that new players automatically receive on first join.
+
+### 4. Configure MOTD
+
+Edit `mods/EliteEssentials/motd.json` to customize your welcome message:
+```json
+{
+  "lines": [
+    "",
+    "&e&lWelcome to My Server, {player}!",
+    "&7Type &a/help &7for commands.",
+    ""
+  ]
+}
+```
+
+### 5. Set Up Rules
+
+Edit `mods/EliteEssentials/rules.json`:
+```json
+{
+  "lines": [
+    "&c&l=== Server Rules ===",
+    "&a1. &7Be respectful",
+    "&a2. &7No cheating",
+    "&a3. &7Have fun!"
+  ]
+}
+```
 
 ## Setting Up Permissions
 
@@ -105,6 +164,45 @@ No setup required! Commands work based on:
 3. Set up permissions using LuckPerms
 
 See the [LuckPerms Setup Guide](LuckPerms-Setup) for ready-to-use commands.
+
+## Enabling Optional Features
+
+### Economy System
+
+1. Edit config.json:
+```json
+"economy": {
+  "enabled": true,
+  "currencyName": "coin",
+  "startingBalance": 100.0
+}
+```
+2. Run `/ee reload`
+3. Players can now use `/wallet`, `/pay`, `/baltop`
+
+### Spawn Protection
+
+1. Set spawn with `/setspawn`
+2. Edit config.json:
+```json
+"spawnProtection": {
+  "enabled": true,
+  "radius": 50,
+  "disablePvp": true
+}
+```
+3. Run `/ee reload`
+
+### PlayTime Rewards
+
+1. Edit config.json:
+```json
+"playTimeRewards": {
+  "enabled": true
+}
+```
+2. Edit `playtime_rewards.json` to define rewards
+3. Run `/ee reload`
 
 ## Updating
 
@@ -136,8 +234,15 @@ Your configuration and data files are preserved during updates. New configuratio
 - Check for missing commas or brackets
 - Review server logs for parsing errors
 
+### LuckPerms Not Detected
+
+- Ensure LuckPerms is installed and loaded
+- Check server logs for LuckPerms registration messages
+- EliteEssentials retries detection for 10 seconds on startup
+
 ## Next Steps
 
 - [Commands](Commands) - Learn all available commands
 - [Configuration](Configuration) - Customize every aspect of the mod
 - [Permissions](Permissions) - Set up permission-based access control
+- [LuckPerms Setup](LuckPerms-Setup) - Ready-to-use permission commands

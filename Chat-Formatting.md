@@ -260,6 +260,28 @@ If LuckPerms is not installed, the system falls back to simple permissions:
 - Players with OP status get the "OP" or "Admin" format (whichever has higher priority)
 - All other players get the "Default" format
 
+## Player Chat Colors and Formatting
+
+By default, only admins can use color codes and formatting in their chat messages. You can allow regular players to use these features:
+
+**Configuration in config.json:**
+```json
+"chatFormat": {
+  "allowPlayerColors": false,
+  "allowPlayerFormatting": false
+}
+```
+
+- `allowPlayerColors` - When `true`, all players can use color codes (`&a`, `&c`, etc.) in chat
+- `allowPlayerFormatting` - When `true`, all players can use formatting codes (`&l`, `&o`) in chat
+
+**Permission-Based Control (Advanced Mode):**
+In advanced permission mode, you can grant these permissions to specific players or groups:
+- `eliteessentials.chat.color` - Allow using color codes in chat
+- `eliteessentials.chat.format` - Allow using formatting codes in chat
+
+This allows fine-grained control - for example, VIP players could use colors while regular players cannot.
+
 ## Disabling Chat Formatting
 
 To disable chat formatting entirely, set `enabled` to `false`:

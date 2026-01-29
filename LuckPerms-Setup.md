@@ -34,6 +34,8 @@ Copy and paste these commands into your server console:
 /lp group default permission set eliteessentials.command.spawn.use true
 /lp group default permission set eliteessentials.command.misc.msg true
 /lp group default permission set eliteessentials.command.misc.reply true
+/lp group default permission set eliteessentials.command.misc.groupchat true
+/lp group default permission set eliteessentials.command.misc.chats true
 /lp group default permission set eliteessentials.command.misc.motd true
 /lp group default permission set eliteessentials.command.misc.rules true
 /lp group default permission set eliteessentials.command.misc.discord true
@@ -46,6 +48,8 @@ Copy and paste these commands into your server console:
 /lp group default permission set eliteessentials.command.economy.wallet true
 /lp group default permission set eliteessentials.command.economy.pay true
 /lp group default permission set eliteessentials.command.economy.baltop true
+/lp group default permission set eliteessentials.command.mail.use true
+/lp group default permission set eliteessentials.command.mail.send true
 ```
 
 This gives all players:
@@ -54,8 +58,10 @@ This gives all players:
 - Warp list access (but NOT warp.use - see warp permissions below)
 - Kit GUI with starter kit access
 - Communication commands (msg, motd, rules, discord, list)
+- Group chat and chat channel listing
 - Help command to see available commands
 - Economy commands (wallet, pay, baltop)
+- Mail system access
 
 ### Step 2: Set Up Warp Permissions
 
@@ -104,6 +110,8 @@ Option B: Individual Permissions (Granular Control)
 /lp group admin permission set eliteessentials.command.misc.heal true
 /lp group admin permission set eliteessentials.command.misc.fly true
 /lp group admin permission set eliteessentials.command.misc.flyspeed true
+/lp group admin permission set eliteessentials.command.misc.vanish true
+/lp group admin permission set eliteessentials.command.misc.repair true
 /lp group admin permission set eliteessentials.command.misc.broadcast true
 /lp group admin permission set eliteessentials.command.misc.clearinv true
 /lp group admin permission set eliteessentials.command.misc.sleeppercent true
@@ -164,6 +172,7 @@ VIP players get more warps:
 /lp group vip permission set eliteessentials.command.kit.bypass.cooldown true
 /lp group vip permission set eliteessentials.command.warp.viparea true
 /lp group vip permission set eliteessentials.bypass.cost true
+/lp group vip permission set eliteessentials.chat.color true
 ```
 
 VIP players get:
@@ -171,6 +180,7 @@ VIP players get:
 - No cooldowns on homes, RTP, and warps
 - Access to VIP kit and VIP warp
 - Bypass all command costs
+- Can use color codes in chat
 
 ### Moderator Group
 
@@ -180,6 +190,7 @@ VIP players get:
 /lp group moderator permission set eliteessentials.command.misc.fly true
 /lp group moderator permission set eliteessentials.command.misc.heal true
 /lp group moderator permission set eliteessentials.command.misc.god true
+/lp group moderator permission set eliteessentials.command.misc.vanish true
 /lp group moderator permission set eliteessentials.command.misc.broadcast true
 /lp group moderator permission set eliteessentials.command.tp.top true
 /lp group moderator permission set eliteessentials.command.tp.tphere true
@@ -192,7 +203,7 @@ VIP players get:
 ```
 
 Moderators get:
-- Flight, heal, god mode
+- Flight, heal, god mode, vanish
 - Broadcast announcements
 - Teleport to top, teleport players to them
 - Bypass spawn protection for building
@@ -219,6 +230,68 @@ Builders get:
 - Can build in spawn area
 - 20 homes for build projects
 - No warmup delays
+
+## Permission-Based Limits and Cooldowns
+
+### Home Limits
+
+```
+/lp group default permission set eliteessentials.command.home.limit.3 true
+/lp group vip permission set eliteessentials.command.home.limit.10 true
+/lp group premium permission set eliteessentials.command.home.limit.unlimited true
+```
+
+### Custom Cooldowns
+
+Set different cooldowns per group (lowest value wins):
+
+```
+# Default players: 60 second heal cooldown
+/lp group default permission set eliteessentials.command.misc.heal.cooldown.60 true
+
+# VIP players: 30 second heal cooldown
+/lp group vip permission set eliteessentials.command.misc.heal.cooldown.30 true
+
+# Premium players: bypass heal cooldown entirely
+/lp group premium permission set eliteessentials.command.misc.heal.bypass.cooldown true
+```
+
+Supported commands: god, fly, repair, clearinv, top, heal
+
+### Permission-Based Command Costs
+
+Set different costs per group (lowest value wins):
+
+```
+# Default players pay 50 for RTP
+/lp group default permission set eliteessentials.cost.rtp.50 true
+
+# VIP players pay only 10 for RTP
+/lp group vip permission set eliteessentials.cost.rtp.10 true
+
+# Premium players get free warps
+/lp group premium permission set eliteessentials.cost.warp.0 true
+
+# Set home costs 25 for everyone
+/lp group default permission set eliteessentials.cost.sethome.25 true
+```
+
+Supported commands: home, sethome, spawn, warp, back, rtp, tpa, tpahere
+
+## Chat Channel Permissions
+
+For permission-based chat channels (not group-based):
+
+```
+# Give all players access to trade chat
+/lp group default permission set eliteessentials.chat.trade true
+
+# Give VIP players access to VIP chat
+/lp group vip permission set eliteessentials.chat.vip true
+
+# Allow VIP to use colors in chat
+/lp group vip permission set eliteessentials.chat.color true
+```
 
 ## Complete Permission Reference
 
@@ -252,6 +325,7 @@ eliteessentials.command.tp.bypass.cooldown.rtp
 eliteessentials.command.tp.bypass.cooldown.back
 eliteessentials.command.tp.bypass.cooldown.tpa
 eliteessentials.command.tp.bypass.warmup.rtp
+eliteessentials.command.tp.cooldown.<cmd>.<seconds>
 ```
 
 ### Warp Commands
@@ -287,8 +361,8 @@ eliteessentials.command.spawn.bypass.warmup
 eliteessentials.command.kit.use            # Base permission for /kit
 eliteessentials.command.kit.gui            # Open kit GUI with /kit
 eliteessentials.command.kit.<name>         # Access specific kit
-eliteessentials.command.kit.create         # /kitcreate (Admin)
-eliteessentials.command.kit.delete         # /kitdelete (Admin)
+eliteessentials.command.kit.create         # /kit create (Admin)
+eliteessentials.command.kit.delete         # /kit delete (Admin)
 eliteessentials.command.kit.bypass.cooldown
 ```
 
@@ -297,6 +371,8 @@ eliteessentials.command.kit.bypass.cooldown
 ```
 eliteessentials.command.misc.msg           # /msg
 eliteessentials.command.misc.reply         # /reply
+eliteessentials.command.misc.groupchat     # /gc
+eliteessentials.command.misc.chats         # /chats
 eliteessentials.command.misc.motd          # /motd
 eliteessentials.command.misc.rules         # /rules
 eliteessentials.command.misc.discord       # /discord
@@ -304,13 +380,24 @@ eliteessentials.command.misc.list          # /list
 eliteessentials.command.misc.eehelp        # /eehelp
 eliteessentials.command.misc.seen          # /seen
 eliteessentials.command.misc.god           # /god (Admin)
+eliteessentials.command.misc.god.bypass.cooldown
+eliteessentials.command.misc.god.cooldown.<seconds>
 eliteessentials.command.misc.heal          # /heal (Admin)
-eliteessentials.command.misc.heal.bypass.cooldown  # Bypass heal cooldown
-eliteessentials.command.misc.heal.cooldown.<seconds>  # Custom heal cooldown
+eliteessentials.command.misc.heal.bypass.cooldown
+eliteessentials.command.misc.heal.cooldown.<seconds>
 eliteessentials.command.misc.fly           # /fly (Admin)
+eliteessentials.command.misc.fly.bypass.cooldown
+eliteessentials.command.misc.fly.cooldown.<seconds>
 eliteessentials.command.misc.flyspeed      # /flyspeed (Admin)
+eliteessentials.command.misc.vanish        # /vanish (Admin)
+eliteessentials.command.misc.repair        # /repair (Admin)
+eliteessentials.command.misc.repair.all    # /repair all
+eliteessentials.command.misc.repair.bypass.cooldown
+eliteessentials.command.misc.repair.cooldown.<seconds>
 eliteessentials.command.misc.broadcast     # /broadcast (Admin)
 eliteessentials.command.misc.clearinv      # /clearinv (Admin)
+eliteessentials.command.misc.clearinv.bypass.cooldown
+eliteessentials.command.misc.clearinv.cooldown.<seconds>
 eliteessentials.command.misc.sleeppercent  # /sleeppercent (Admin)
 ```
 
@@ -324,7 +411,20 @@ eliteessentials.command.economy.pay           # /pay
 eliteessentials.command.economy.baltop        # /baltop
 ```
 
-Note: The /eco command uses `eliteessentials.admin.*` permission.
+### Mail Commands
+
+```
+eliteessentials.command.mail.use           # /mail (read, list, clear)
+eliteessentials.command.mail.send          # /mail send
+```
+
+### Chat Permissions
+
+```
+eliteessentials.chat.color                 # Use color codes in chat
+eliteessentials.chat.format                # Use formatting codes in chat
+eliteessentials.chat.<chatname>            # Access permission-based chat channel
+```
 
 ### Cost Bypass
 
@@ -338,36 +438,15 @@ eliteessentials.bypass.cost.back           # Bypass back cost
 eliteessentials.bypass.cost.rtp            # Bypass RTP cost
 eliteessentials.bypass.cost.tpa            # Bypass TPA cost
 eliteessentials.bypass.cost.tpahere        # Bypass TPAHere cost
+eliteessentials.bypass.cost.heal           # Bypass heal cost
+eliteessentials.bypass.cost.top            # Bypass top cost
 ```
 
-### Permission-Based Command Costs
-
-Set different costs per group. The lowest matching cost wins.
+### Permission-Based Costs
 
 ```
 eliteessentials.cost.<command>.<amount>    # Set cost for a command
 ```
-
-Supported commands: `home`, `sethome`, `spawn`, `warp`, `back`, `rtp`, `tpa`, `tpahere`
-
-Common cost values: 0, 1, 2, 5, 10, 15, 20, 25, 50, 100, 250, 500, 1000
-
-Example setup:
-```
-# Default players pay 50 for RTP
-/lp group default permission set eliteessentials.cost.rtp.50 true
-
-# VIP players pay only 10 for RTP
-/lp group vip permission set eliteessentials.cost.rtp.10 true
-
-# Premium players get free warps
-/lp group premium permission set eliteessentials.cost.warp.0 true
-
-# Set home costs 25 for everyone
-/lp group default permission set eliteessentials.cost.sethome.25 true
-```
-
-Note: If no cost permission is set, the config.json cost is used as fallback.
 
 ### Admin Permissions
 
@@ -429,7 +508,7 @@ The player needs the `eliteessentials.command.misc.eehelp` permission to use the
 /lp group <name> permission set <perm> true      # Add permission to group
 /lp group <name> permission unset <perm>         # Remove permission from group
 /lp group <name> parent add <parent>             # Make group inherit from another
-/lp group <name> setweight <number>              # Set group priority (higher = more important)
+/lp group <name> setweight <number>              # Set group priority
 /lp editor                                       # Open web editor
 ```
 

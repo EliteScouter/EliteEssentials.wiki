@@ -12,8 +12,10 @@ Welcome to the official wiki for **EliteEssentials**, a server-side essentials m
 - [Commands](Commands)
 - [Configuration](Configuration)
 - [Permissions](Permissions)
+- [LuckPerms Setup](LuckPerms-Setup)
 - [Placeholders](Placeholders)
 - [Data Storage](Data-Storage)
+- [Chat Formatting](Chat-Formatting)
 - [FAQ](FAQ)
 
 ## Features Overview
@@ -23,17 +25,19 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 ### Teleportation System
 - **Home System** - Players can set, teleport to, and manage multiple named home locations with clickable GUI
 - **Warps** - Server-wide warp points with clickable GUI, descriptions, and permission-based access control
-- **Random Teleport (RTP)** - Teleport to random safe locations with water/lava avoidance
+- **Random Teleport (RTP)** - Teleport to random safe locations with water/lava avoidance and per-world ranges
 - **Teleport Requests** - Request to teleport to players (`/tpa`) or request them to you (`/tpahere`)
 - **Back Command** - Return to your previous location (including death location)
 - **Spawn** - Teleport to the world spawn point with per-world spawn support
+- **Top** - Teleport to the highest block at your position
 
 ### Server Utilities
 - **Kit System** - Configurable item kits with clickable GUI, cooldowns, and one-time restrictions
 - **God Mode** - Toggle invincibility for admins
 - **Heal** - Restore full health
 - **Flight** - Toggle creative flight with adjustable speed (`/fly` and `/flyspeed`)
-- **Top** - Teleport to the highest block at your position
+- **Vanish** - Hide from other players with fake join/leave messages
+- **Repair** - Repair items in hand or all items
 - **Private Messaging** - Send private messages with `/msg` and `/reply`
 - **Communication** - MOTD system with color codes, placeholders, and clickable URLs
 - **Per-World MOTDs** - Configure unique welcome messages for each world
@@ -47,16 +51,21 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 
 ### Chat & Communication
 - **Group-Based Chat Formatting** - Customize chat appearance by player group with priority system
+- **Group Chat Channels** - Private chat channels for groups or permission-based access
 - **Join Messages** - Customizable join messages with first-join tracking
 - **Quit Messages** - Customizable leave messages
 - **Death Messages** - Customizable death messages with killer and cause information
+- **Player Colors** - Optional color code support in player chat
 
 ### Economy System (Optional)
 - **Wallet** - View and manage player balances
 - **Pay** - Transfer money between players
 - **Baltop** - Leaderboard of richest players
+- **Eco** - Admin economy management commands
 - **Command Costs** - Charge players for using teleport commands
+- **Permission-Based Costs** - Different costs per group via permissions
 - **Economy API** - Public API for other mods to integrate
+- **VaultUnlocked Integration** - Cross-plugin economy support (provider or consumer)
 
 ### Mail System
 - **Offline Mail** - Send messages to players even when they're offline
@@ -80,6 +89,7 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 - **Simple Mode** - Commands are either available to Everyone or Admin only
 - **Advanced Mode** - Full granular permission nodes for fine-tuned access control
 - **Bypass Permissions** - Allow specific players to bypass cooldowns, warmups, and costs
+- **Permission-Based Limits** - Home limits, warp limits, and cooldowns per group
 - **LuckPerms Integration** - Full support for LuckPerms permission management
 
 ### Command Aliases
@@ -88,8 +98,9 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 - **Silent Mode** - Suppress teleport messages for cleaner experience
 
 ### Full Localization
-- All 60+ player-facing messages are configurable
+- All 100+ player-facing messages are configurable
 - Color code support throughout
+- Hex color support (&#RRGGBB format)
 
 ## Quick Start
 

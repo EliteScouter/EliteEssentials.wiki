@@ -32,8 +32,8 @@ This page documents all commands available in EliteEssentials.
 | `/warpsetdesc <name> <desc>` | Set warp description | Admin |
 | `/kit` | Open kit GUI | Everyone |
 | `/kit <name>` | Claim specific kit | Everyone |
-| `/kitcreate` | Create a kit | Admin |
-| `/kitdelete` | Delete a kit | Admin |
+| `/kit create <name> <cooldown> <onetime>` | Create a kit | Admin |
+| `/kit delete <name>` | Delete a kit | Admin |
 | `/msg <player> <message>` | Send private message | Everyone |
 | `/reply <message>` | Reply to last message | Everyone |
 | `/gc [chat] <message>` | Send message to chat channel | Everyone |
@@ -51,6 +51,9 @@ This page documents all commands available in EliteEssentials.
 | `/heal` | Restore full health | Admin |
 | `/fly` | Toggle flight mode | Admin |
 | `/flyspeed <speed>` | Set fly speed (1-100 or reset) | Admin |
+| `/vanish` | Toggle invisibility to other players | Admin |
+| `/repair` | Repair item in hand | Admin |
+| `/repair all` | Repair all items in inventory | Admin |
 | `/sleeppercent [%]` | Set sleep percentage | Admin |
 | `/wallet` | View your balance | Everyone |
 | `/wallet <player>` | View another player's balance | Everyone* |
@@ -170,7 +173,7 @@ Teleport to a random safe location in the world.
 
 **Behavior:**
 - Searches within configured min/max range from world center
-- Attempts to find safe ground (not underground, not in water)
+- Attempts to find safe ground (not underground, not in water/lava)
 - Maximum attempts configurable to prevent infinite loops
 - Grants brief invulnerability after teleport (configurable)
 
@@ -180,12 +183,27 @@ Teleport to a random safe location in the world.
 - Cross-world RTP teleports player to a random location in the specified world
 - Example: `/rtp Steve explore` - RTP Steve to a random location in the "explore" world
 
+**Per-World Ranges:**
+You can configure different RTP ranges for each world in `config.json`:
+```json
+"rtp": {
+  "minRange": 100,
+  "maxRange": 5000,
+  "worldRanges": {
+    "explore": { "minRange": 500, "maxRange": 10000 },
+    "hub": { "minRange": 50, "maxRange": 500 }
+  }
+}
+```
+If a world isn't in `worldRanges`, it uses the default `minRange`/`maxRange`.
+
 **Configuration Options:**
 - `minRange` - Minimum distance from center (default: 100)
 - `maxRange` - Maximum distance from center (default: 5000)
 - `maxAttempts` - Max tries to find safe location (default: 10)
 - `minSurfaceY` - Minimum Y level to accept (default: 50)
 - `invulnerabilitySeconds` - Protection after teleport (default: 5)
+- `worldRanges` - Per-world range overrides
 
 **Permissions:**
 - `eliteessentials.command.tp.rtp` - Use /rtp (self)
@@ -350,9 +368,9 @@ Open the kit selection GUI or claim a specific kit directly.
 - Items are added to inventory, overflow drops on ground
 
 **Kit Types:**
-- **Cooldown kits** - Can be claimed again after cooldown expires
-- **One-time kits** - Can only be claimed once per player ever
-- **Starter kit** - Named "Starter", auto-given to new players on first join
+- Cooldown kits - Can be claimed again after cooldown expires
+- One-time kits - Can only be claimed once per player ever
+- Starter kit - Named "Starter", auto-given to new players on first join
 
 **NPC Integration:**
 The `/kit <name>` syntax is designed to work with NPCs. Assign `/kit knight` to an NPC's command and players can receive kits by interacting with the NPC. The command checks the player's permissions, not the NPC's.
@@ -445,12 +463,12 @@ Send a message to a private chat channel.
 
 **Chat Channel Types:**
 
-1. **Group-based chats** (`requiresGroup: true`, default)
+1. Group-based chats (`requiresGroup: true`, default)
    - Tied to LuckPerms groups
    - Players in the LuckPerms group can use the chat
    - Example: Admin chat for players in the "admin" group
 
-2. **Permission-based chats** (`requiresGroup: false`)
+2. Permission-based chats (`requiresGroup: false`)
    - Tied to a permission node: `eliteessentials.chat.<chatname>`
    - Any player with the permission can use the chat
    - Useful for cross-group chats like "Trade" or "Help"
@@ -498,30 +516,6 @@ Chat channels are configured in `groupchat.json`. Each chat can have:
     "requiresGroup": true
   },
   {
-    "groupName": "moderator",
-    "displayName": "Mod Chat",
-    "prefix": "[MOD]",
-    "color": "#58a6ff",
-    "enabled": true,
-    "requiresGroup": true
-  },
-  {
-    "groupName": "staff",
-    "displayName": "Staff Chat",
-    "prefix": "[STAFF]",
-    "color": "#a371f7",
-    "enabled": true,
-    "requiresGroup": true
-  },
-  {
-    "groupName": "vip",
-    "displayName": "VIP Chat",
-    "prefix": "[VIP]",
-    "color": "#f0883e",
-    "enabled": true,
-    "requiresGroup": true
-  },
-  {
     "groupName": "trade",
     "displayName": "Trade Chat",
     "prefix": "[TRADE]",
@@ -558,7 +552,7 @@ Display the Message of the Day.
 - Can be configured to auto-display on player join
 
 **Configuration:**
-Edit `mods/EliteEssentials/motd.json` to customize the MOTD content. The file contains an array of lines with color code support.
+Edit `mods/EliteEssentials/motd.json` to customize the MOTD content.
 
 **Example motd.json:**
 ```json
@@ -573,7 +567,6 @@ Edit `mods/EliteEssentials/motd.json` to customize the MOTD content. The file co
     "&7* Type &a/help&7 for commands",
     "&7* Type &a/rules&7 for rules",
     "",
-    "&7EliteEssentials is brought to you by: &bEliteScouter",
     "&9https://github.com/EliteScouter/EliteEssentials",
     ""
   ]
@@ -593,7 +586,7 @@ Display the server rules.
 - Fully customizable content
 
 **Configuration:**
-Edit `mods/EliteEssentials/rules.json` to customize the rules. The file contains an array of lines with color code support.
+Edit `mods/EliteEssentials/rules.json` to customize the rules.
 
 **Example rules.json:**
 ```json
@@ -629,31 +622,7 @@ Display the server's discord information with clickable invite link.
 - Fully customizable content
 
 **Configuration:**
-Edit `mods/EliteEssentials/discord.json` to customize the discord info. The file contains an array of lines with color code support.
-
-**Example discord.json:**
-```json
-{
-  "lines": [
-    "",
-    "&b&l========================================",
-    "&e&l         JOIN OUR DISCORD!",
-    "&b&l========================================",
-    "",
-    "&7THIS IS AN EXAMPLE - Edit discord.json to customize!",
-    "",
-    "&aWELCOME TO EliteEssentials!",
-    "",
-    "&7Please join our discord at:",
-    "&bhttps://discord.gg/CEP7XuH2D2",
-    "",
-    "&7Click the link above to join!",
-    ""
-  ]
-}
-```
-
-**Note:** The discord link is automatically made clickable in chat. Players can click it to open the invite in their browser.
+Edit `mods/EliteEssentials/discord.json` to customize the discord info.
 
 ### /broadcast <message>
 
@@ -671,14 +640,6 @@ Broadcast a message to all online players.
 - Supports color codes (`&a`, `&c`, `&l`, `&o`, `&r`)
 - Displayed with `[BROADCAST]` prefix (customizable in config)
 - Admin only
-
-**Configuration:**
-The broadcast format can be customized in `config.json`:
-```json
-"messages": {
-  "broadcast": "[BROADCAST] {message}"
-}
-```
 
 ### /list
 
@@ -719,19 +680,7 @@ Show all EliteEssentials commands you have permission to use.
 - Admins see all commands
 - Everyone can use (requires `eliteessentials.command.misc.eehelp` in advanced mode)
 
-**Example Output (Regular Player):**
-```
-=== EliteEssentials Commands ===
-/home, /sethome, /delhome, /homes, /back, /spawn, /rtp, /tpa, /tpahere, /tpaccept, /tpdeny, /warp, /kit, /msg, /reply, /motd, /rules, /discord, /list, /eehelp, /wallet, /pay, /baltop
-```
-
-**Example Output (Admin):**
-```
-=== EliteEssentials Commands ===
-/home, /sethome, /delhome, /homes, /back, /spawn, /setspawn, /rtp, /tpa, /tpahere, /tpaccept, /tpdeny, /tphere, /warp, /warpadmin, /warpsetperm, /warpsetdesc, /kit, /kitcreate, /kitdelete, /msg, /reply, /motd, /rules, /discord, /broadcast, /clearinv, /top, /god, /heal, /fly, /flyspeed, /sleeppercent, /list, /eehelp, /wallet, /pay, /baltop, /eco, /alias, /ee
-```
-
-### /seen
+### /seen <player>
 
 View information about a player.
 
@@ -781,6 +730,7 @@ Teleport to the highest block at your current X/Z position.
 - Finds the highest solid block at your X/Z coordinates
 - Teleports you on top of that block
 - Useful for getting out of caves or underground areas
+- Admin only
 
 ### /god
 
@@ -826,7 +776,7 @@ Set your fly speed multiplier.
 - `/flyspeed 1` - Set to very slow speed
 - `/flyspeed 15` - Set to default speed
 - `/flyspeed 50` - Set to 50x speed (very fast!)
-- `/flyspeed 100` - Set to maximum speed (insane!)
+- `/flyspeed 100` - Set to maximum speed
 
 **Valid Range:** 1-100, or "reset" to restore default (15)
 
@@ -834,8 +784,46 @@ Set your fly speed multiplier.
 - Modifies how fast you fly when flight is enabled
 - Higher values = faster flight
 - Default speed is 15
-- **WARNING**: Setting speed to 0 will crash the server (validation prevents this)
 - Admin only
+
+### /vanish
+
+Toggle invisibility to other players.
+
+**Usage:**
+- `/vanish` - Toggle vanish mode on/off
+
+**Aliases:** `/v`
+
+**Behavior:**
+- When enabled, you are invisible to other players
+- Other players cannot see you in the player list
+- Useful for monitoring players or investigating issues
+- Persists until toggled off or server restart
+- Admin only
+
+### /repair
+
+Repair items in your inventory.
+
+**Usage:**
+- `/repair` - Repair the item in your hand
+- `/repair all` - Repair all items in your inventory
+
+**Aliases:** `/fix`
+
+**Behavior:**
+- Without "all": Repairs only the item in your active hotbar slot
+- With "all": Repairs all damaged items in hotbar, storage, armor, utility, and backpack
+- Only repairs items that have durability (tools, weapons, armor)
+- Shows count of items repaired when using "all"
+- Admin only
+
+**Permissions:**
+- `eliteessentials.command.misc.repair` - Use /repair command
+- `eliteessentials.command.misc.repair.all` - Use /repair all
+- `eliteessentials.command.misc.repair.bypass.cooldown` - Skip cooldown
+- `eliteessentials.command.misc.repair.cooldown.<seconds>` - Set specific cooldown
 
 ## Admin Commands
 
@@ -853,6 +841,7 @@ Set the percentage of players required to skip the night.
 - 0% means one player sleeping skips night
 - 100% means all players must sleep
 - Progress messages shown to all players
+- Admin only
 
 ### /eliteessentials reload
 
@@ -861,10 +850,13 @@ Reload the plugin configuration from disk.
 **Usage:**
 - `/eliteessentials reload` - Reload config.json
 
+**Aliases:** `/ee reload`
+
 **Behavior:**
 - Reloads all configuration values
 - Does not reload homes, warps, or back data (already in memory)
 - Useful for applying config changes without restart
+- Admin only
 
 ## Command Aliases
 
@@ -938,6 +930,8 @@ Example to disable RTP:
 ## Economy Commands
 
 The economy system is disabled by default. Enable it in config.json with `"economy": { "enabled": true }`.
+
+EliteEssentials supports VaultUnlocked integration for cross-mod economy compatibility. When VaultUnlocked is installed, EliteEssentials registers as an economy provider, allowing other mods to use its economy system.
 
 ### /wallet
 
@@ -1025,7 +1019,7 @@ Send a formatted message to a player, group, or all players. Can be executed fro
 
 **Behavior:**
 - Can be run from console or by admins in-game
-- Supports full chat formatting including hex colors and gradients
+- Supports full chat formatting including hex colors
 - Group messages require LuckPerms
 - Useful for server scripts, automation, and console announcements
 - Admin only
@@ -1054,23 +1048,26 @@ Send and receive mail from other players, even when they're offline.
 **Behavior:**
 - Mail is stored in each player's data file and persists across server restarts
 - Recipients are notified on login if they have unread mail
-- Online recipients get an instant notification when they receive new mail
-- Spam protection: Cooldown between sending mail to the same player (default: 30 seconds)
-- Mailbox limit prevents abuse (default: 50 messages per player)
-- Message length limit (default: 500 characters)
+- Mail shows sender, timestamp, and read/unread status
+- Maximum mail per player is configurable (default: 50)
+- Everyone can use
 
 **Permissions:**
-- `eliteessentials.command.mail.use` - Use mail commands (read, list, clear)
+- `eliteessentials.command.mail.use` - Use /mail command (list, read, clear, delete)
 - `eliteessentials.command.mail.send` - Send mail to other players
 
 **Configuration:**
 ```json
 "mail": {
   "enabled": true,
-  "maxMailPerPlayer": 50,
-  "maxMessageLength": 500,
-  "sendCooldownSeconds": 30,
-  "notifyOnLogin": true,
-  "notifyDelaySeconds": 3
+  "maxMailPerPlayer": 50
 }
 ```
+
+## See Also
+
+- [Configuration](Configuration) - Full configuration reference
+- [Permissions](Permissions) - All permission nodes
+- [LuckPerms Setup](LuckPerms-Setup) - Advanced permission configuration
+- [Chat Formatting](Chat-Formatting) - Color codes and formatting
+- [Placeholders](Placeholders) - Available message placeholders

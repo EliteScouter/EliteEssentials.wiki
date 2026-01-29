@@ -45,8 +45,8 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/warpsetperm` | Admin |
 | `/warpsetdesc` | Admin |
 | `/kit` | Everyone |
-| `/kitcreate` | Admin |
-| `/kitdelete` | Admin |
+| `/kit create` | Admin |
+| `/kit delete` | Admin |
 | `/msg <player> <message>` | Everyone |
 | `/reply <message>` | Everyone |
 | `/gc [chat] <message>` | Everyone |
@@ -65,6 +65,8 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/heal` | Admin |
 | `/fly` | Admin |
 | `/flyspeed` | Admin |
+| `/vanish` | Admin |
+| `/repair` | Admin |
 | `/sleeppercent [%]` | Admin |
 | `/wallet` | Everyone |
 | `/wallet <player>` | Everyone |
@@ -111,6 +113,8 @@ eliteessentials
 │   │   │   └── cooldown
 │   │   │       └── <seconds>       # Custom top cooldown
 │   │   ├── tphere                  # /tphere command (Admin)
+│   │   ├── cooldown
+│   │   │   └── <cmd>.<seconds>     # Custom cooldown per command
 │   │   └── bypass
 │   │       ├── cooldown            # Bypass all tp cooldowns
 │   │       │   ├── rtp             # Bypass RTP cooldown
@@ -148,8 +152,8 @@ eliteessentials
 │   │   ├── use                     # Base permission for /kit
 │   │   ├── gui                     # Open kit selection GUI
 │   │   ├── <kitname>               # Access specific kit
-│   │   ├── create                  # /kitcreate (Admin)
-│   │   ├── delete                  # /kitdelete (Admin)
+│   │   ├── create                  # /kit create (Admin)
+│   │   ├── delete                  # /kit delete (Admin)
 │   │   └── bypass
 │   │       └── cooldown            # Bypass kit cooldowns
 │   │
@@ -195,16 +199,21 @@ eliteessentials
 │   │   ├── vanish                  # /vanish command (Admin)
 │   │   └── sleeppercent            # /sleeppercent command (Admin)
 │   │
-│   └── economy                     # Economy commands
-│       ├── wallet                  # /wallet (own balance)
-│       │   ├── others              # /wallet <player>
-│       │   └── admin               # /wallet set/add/remove
-│       ├── pay                     # /pay command
-│       └── baltop                  # /baltop command
-│
+│   ├── economy                     # Economy commands
+│   │   ├── wallet                  # /wallet (own balance)
+│   │   │   ├── others              # /wallet <player>
+│   │   │   └── admin               # /wallet set/add/remove
+│   │   ├── pay                     # /pay command
+│   │   └── baltop                  # /baltop command
+│   │
 │   └── mail                        # Mail commands
 │       ├── use                     # /mail (read, list, clear)
 │       └── send                    # /mail send
+│
+├── chat                            # Chat permissions
+│   ├── color                       # Use color codes in chat
+│   ├── format                      # Use formatting codes in chat
+│   └── <chatname>                  # Access permission-based chat channel
 │
 ├── bypass
 │   └── cost                        # Bypass ALL command costs
@@ -215,10 +224,12 @@ eliteessentials
 │       ├── back                    # Bypass back cost
 │       ├── rtp                     # Bypass RTP cost
 │       ├── tpa                     # Bypass TPA cost
-│       └── tpahere                 # Bypass TPAHere cost
+│       ├── tpahere                 # Bypass TPAHere cost
+│       ├── heal                    # Bypass heal cost
+│       └── top                     # Bypass top cost
 │
 ├── cost                            # Permission-based command costs
-│   ├── home.<amount>               # Set /home cost (e.g., cost.home.5)
+│   ├── home.<amount>               # Set /home cost
 │   ├── sethome.<amount>            # Set /sethome cost
 │   ├── spawn.<amount>              # Set /spawn cost
 │   ├── warp.<amount>               # Set /warp cost
@@ -265,7 +276,7 @@ Home Limits: Common values are 1, 3, 5, 10, 20, unlimited
 | `eliteessentials.command.tp.back.ondeath` | Use /back to return to death location |
 | `eliteessentials.command.tp.top` | Use /top to teleport to highest block (Admin) |
 | `eliteessentials.command.tp.top.bypass.cooldown` | Bypass top command cooldown |
-| `eliteessentials.command.tp.top.cooldown.<seconds>` | Set custom top cooldown (e.g., `.cooldown.30`) |
+| `eliteessentials.command.tp.top.cooldown.<seconds>` | Set custom top cooldown |
 | `eliteessentials.command.tp.tphere` | Use /tphere to teleport player to you (Admin) |
 | `eliteessentials.command.tp.bypass.cooldown` | Bypass all teleport cooldowns |
 | `eliteessentials.command.tp.bypass.cooldown.rtp` | Bypass RTP cooldown specifically |
@@ -273,6 +284,7 @@ Home Limits: Common values are 1, 3, 5, 10, 20, unlimited
 | `eliteessentials.command.tp.bypass.cooldown.tpa` | Bypass TPA cooldown specifically |
 | `eliteessentials.command.tp.bypass.warmup` | Bypass all teleport warmups |
 | `eliteessentials.command.tp.bypass.warmup.rtp` | Bypass RTP warmup specifically |
+| `eliteessentials.command.tp.cooldown.<cmd>.<seconds>` | Set custom cooldown per command |
 
 ### Warp Commands
 
@@ -280,13 +292,13 @@ Home Limits: Common values are 1, 3, 5, 10, 20, unlimited
 |------------|-------------|
 | `eliteessentials.command.warp.list` | Use /warp (GUI) and /warp list |
 | `eliteessentials.command.warp.use` | Teleport to ALL public warps |
-| `eliteessentials.command.warp.<name>` | Teleport to a specific warp (e.g., `.warp.shop`) |
-| `eliteessentials.command.warp.set` | Use /warpadmin create to create warps (Admin) |
-| `eliteessentials.command.warp.delete` | Use /warpadmin delete to delete warps (Admin) |
+| `eliteessentials.command.warp.<name>` | Teleport to a specific warp |
+| `eliteessentials.command.warp.set` | Use /warpadmin create (Admin) |
+| `eliteessentials.command.warp.delete` | Use /warpadmin delete (Admin) |
 | `eliteessentials.command.warp.admin` | Use /warpadmin for administration (Admin) |
-| `eliteessentials.command.warp.setperm` | Use /warpsetperm to change warp permissions (Admin) |
-| `eliteessentials.command.warp.setdesc` | Use /warpsetdesc to set warp descriptions (Admin) |
-| `eliteessentials.command.warp.limit.<n>` | Set max warps player can create (Admin feature) |
+| `eliteessentials.command.warp.setperm` | Use /warpsetperm (Admin) |
+| `eliteessentials.command.warp.setdesc` | Use /warpsetdesc (Admin) |
+| `eliteessentials.command.warp.limit.<n>` | Set max warps player can create |
 | `eliteessentials.command.warp.limit.unlimited` | Unlimited warp creation |
 | `eliteessentials.command.warp.bypass.cooldown` | Bypass warp cooldown |
 | `eliteessentials.command.warp.bypass.warmup` | Bypass warp warmup |
@@ -296,15 +308,13 @@ Warp Permission System:
 - `warp.use` - Can teleport to ALL public warps
 - `warp.<name>` - Can teleport to ONLY that specific warp
 
-This allows you to let players browse warps but only use certain ones.
-
 ### Spawn Commands
 
 | Permission | Description |
 |------------|-------------|
 | `eliteessentials.command.spawn.use` | Use /spawn to teleport to spawn |
 | `eliteessentials.command.spawn.set` | Use /setspawn to set spawn location (Admin) |
-| `eliteessentials.command.spawn.protection.bypass` | Bypass spawn protection (build in protected area) |
+| `eliteessentials.command.spawn.protection.bypass` | Bypass spawn protection |
 | `eliteessentials.command.spawn.bypass.cooldown` | Bypass spawn cooldown |
 | `eliteessentials.command.spawn.bypass.warmup` | Bypass spawn warmup |
 
@@ -314,16 +324,10 @@ This allows you to let players browse warps but only use certain ones.
 |------------|-------------|
 | `eliteessentials.command.kit.use` | Base permission for /kit command |
 | `eliteessentials.command.kit.gui` | Open kit selection GUI with /kit |
-| `eliteessentials.command.kit.<name>` | Access a specific kit (e.g., `.kit.starter`) |
-| `eliteessentials.command.kit.create` | Use /kitcreate to create kits (Admin) |
-| `eliteessentials.command.kit.delete` | Use /kitdelete to delete kits (Admin) |
+| `eliteessentials.command.kit.<name>` | Access a specific kit |
+| `eliteessentials.command.kit.create` | Use /kit create (Admin) |
+| `eliteessentials.command.kit.delete` | Use /kit delete (Admin) |
 | `eliteessentials.command.kit.bypass.cooldown` | Bypass kit cooldowns |
-
-Kit Permission Notes:
-- Players need `kit.use` as the base permission
-- Add `kit.gui` to allow opening the GUI with `/kit`
-- Add `kit.<name>` for each kit they should access
-- `/kit <name>` works without `kit.gui` (useful for NPCs)
 
 ### Utility Commands
 
@@ -341,52 +345,34 @@ Kit Permission Notes:
 | `eliteessentials.command.misc.seen` | Use /seen to check player info |
 | `eliteessentials.command.misc.god` | Use /god to toggle invincibility (Admin) |
 | `eliteessentials.command.misc.god.bypass.cooldown` | Bypass god command cooldown |
-| `eliteessentials.command.misc.god.cooldown.<seconds>` | Set custom god cooldown (e.g., `.cooldown.60`) |
+| `eliteessentials.command.misc.god.cooldown.<seconds>` | Set custom god cooldown |
 | `eliteessentials.command.misc.heal` | Use /heal to restore health (Admin) |
 | `eliteessentials.command.misc.heal.bypass.cooldown` | Bypass heal command cooldown |
-| `eliteessentials.command.misc.heal.cooldown.<seconds>` | Set custom heal cooldown (e.g., `.cooldown.30`) |
+| `eliteessentials.command.misc.heal.cooldown.<seconds>` | Set custom heal cooldown |
 | `eliteessentials.command.misc.fly` | Use /fly to toggle flight (Admin) |
 | `eliteessentials.command.misc.fly.bypass.cooldown` | Bypass fly command cooldown |
-| `eliteessentials.command.misc.fly.cooldown.<seconds>` | Set custom fly cooldown (e.g., `.cooldown.60`) |
+| `eliteessentials.command.misc.fly.cooldown.<seconds>` | Set custom fly cooldown |
 | `eliteessentials.command.misc.flyspeed` | Use /flyspeed to set fly speed (Admin) |
 | `eliteessentials.command.misc.broadcast` | Use /broadcast to send announcements (Admin) |
 | `eliteessentials.command.misc.clearinv` | Use /clearinv to clear inventory (Admin) |
-| `eliteessentials.command.misc.clearinv.bypass.cooldown` | Bypass clearinv command cooldown |
+| `eliteessentials.command.misc.clearinv.bypass.cooldown` | Bypass clearinv cooldown |
 | `eliteessentials.command.misc.clearinv.cooldown.<seconds>` | Set custom clearinv cooldown |
 | `eliteessentials.command.misc.repair` | Use /repair to repair items (Admin) |
 | `eliteessentials.command.misc.repair.all` | Use /repair all to repair all items |
-| `eliteessentials.command.misc.repair.bypass.cooldown` | Bypass repair command cooldown |
+| `eliteessentials.command.misc.repair.bypass.cooldown` | Bypass repair cooldown |
 | `eliteessentials.command.misc.repair.cooldown.<seconds>` | Set custom repair cooldown |
 | `eliteessentials.command.misc.sleeppercent` | Use /sleeppercent command (Admin) |
 | `eliteessentials.command.misc.vanish` | Use /vanish to toggle visibility (Admin) |
 
-### Chat Channel Permissions
+### Chat Permissions
 
 | Permission | Description |
 |------------|-------------|
+| `eliteessentials.chat.color` | Use color codes in chat messages |
+| `eliteessentials.chat.format` | Use formatting codes (bold, italic) in chat |
 | `eliteessentials.chat.<name>` | Access a permission-based chat channel |
 
 Chat channels can be either group-based (requires LuckPerms group membership) or permission-based (requires this permission).
-
-Examples:
-```
-eliteessentials.chat.trade       # Access the "trade" chat channel
-eliteessentials.chat.help        # Access the "help" chat channel
-eliteessentials.chat.global      # Access the "global" chat channel
-```
-
-To create a permission-based chat:
-1. Add the chat to `groupchat.json` with `"requiresGroup": false`
-2. Grant `eliteessentials.chat.<chatname>` to groups/players who should have access
-
-LuckPerms setup example:
-```bash
-# Give all players access to trade chat
-/lp group default permission set eliteessentials.chat.trade true
-
-# Give VIP players access to VIP chat
-/lp group vip permission set eliteessentials.chat.vip true
-```
 
 ### Economy Commands
 
@@ -415,8 +401,8 @@ Note: The /eco command uses `eliteessentials.admin.*` permission.
 | `eliteessentials.admin` | Also works as admin wildcard |
 | `eliteessentials.admin.reload` | Use /eliteessentials reload |
 | `eliteessentials.admin.alias` | Use /alias commands |
-| `eliteessentials.admin.sendmessage` | Use /sendmessage command (console/admin) |
-| `eliteessentials.admin.rtp` | Use /rtp <player> [world] (console/admin) |
+| `eliteessentials.admin.sendmessage` | Use /sendmessage command |
+| `eliteessentials.admin.rtp` | Use /rtp <player> [world] (admin/console) |
 
 ### Cost Bypass Permissions
 
@@ -431,6 +417,8 @@ Note: The /eco command uses `eliteessentials.admin.*` permission.
 | `eliteessentials.bypass.cost.rtp` | Bypass RTP cost |
 | `eliteessentials.bypass.cost.tpa` | Bypass TPA cost |
 | `eliteessentials.bypass.cost.tpahere` | Bypass TPAHere cost |
+| `eliteessentials.bypass.cost.heal` | Bypass heal cost |
+| `eliteessentials.bypass.cost.top` | Bypass top cost |
 
 ### Permission-Based Command Costs
 
@@ -451,20 +439,6 @@ eliteessentials.cost.rtp.100      # /rtp costs 100
 eliteessentials.cost.warp.0       # /warp is free
 eliteessentials.cost.spawn.10     # /spawn costs 10
 ```
-
-LuckPerms setup example:
-```bash
-# Default players pay 50 for RTP
-/lp group default permission set eliteessentials.cost.rtp.50
-
-# VIP players pay only 10 for RTP
-/lp group vip permission set eliteessentials.cost.rtp.10
-
-# Premium players get free warps
-/lp group premium permission set eliteessentials.cost.warp.0
-```
-
-Note: If no cost permission is set, the config.json cost is used as the fallback.
 
 ## Recommended Permission Sets
 
@@ -491,6 +465,7 @@ eliteessentials.command.kit.starter
 eliteessentials.command.misc.msg
 eliteessentials.command.misc.reply
 eliteessentials.command.misc.groupchat
+eliteessentials.command.misc.chats
 eliteessentials.command.misc.motd
 eliteessentials.command.misc.rules
 eliteessentials.command.misc.discord
@@ -523,6 +498,7 @@ eliteessentials.command.misc.fly
 eliteessentials.command.misc.heal
 eliteessentials.command.misc.god
 eliteessentials.command.misc.broadcast
+eliteessentials.command.misc.vanish
 eliteessentials.command.tp.top
 eliteessentials.command.tp.tphere
 eliteessentials.command.spawn.protection.bypass
@@ -557,6 +533,7 @@ Wildcards allow granting multiple permissions at once:
 | `eliteessentials.command.kit.*` | All kit commands + bypass |
 | `eliteessentials.command.misc.*` | All utility commands |
 | `eliteessentials.command.economy.*` | All economy commands |
+| `eliteessentials.command.mail.*` | All mail commands |
 | `eliteessentials.bypass.cost.*` | Bypass all command costs |
 
 ## Checking Permissions

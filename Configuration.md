@@ -63,9 +63,10 @@ This setting controls how command access is determined:
   "enabled": true,
   "minRange": 100,
   "maxRange": 5000,
+  "worldRanges": {},
   "cooldownSeconds": 30,
   "warmupSeconds": 3,
-  "maxAttempts": 10,
+  "maxAttempts": 5,
   "minSurfaceY": 50,
   "chunkLoadTimeoutMs": 500,
   "defaultHeight": 128,
@@ -79,14 +80,35 @@ This setting controls how command access is determined:
 | `enabled` | boolean | `true` | Enable/disable the /rtp command |
 | `minRange` | int | `100` | Minimum distance from center for random location |
 | `maxRange` | int | `5000` | Maximum distance from center for random location |
+| `worldRanges` | object | `{}` | Per-world RTP range overrides (see below) |
 | `cooldownSeconds` | int | `30` | Cooldown between uses (0 = no cooldown) |
 | `warmupSeconds` | int | `3` | Time player must stand still before teleport (0 = instant) |
-| `maxAttempts` | int | `10` | Maximum attempts to find a safe location |
+| `maxAttempts` | int | `5` | Maximum attempts to find a safe location |
 | `minSurfaceY` | int | `50` | Minimum Y level to accept (avoids caves/dungeons) |
 | `chunkLoadTimeoutMs` | int | `500` | Timeout for loading unloaded chunks (0 = skip) |
 | `defaultHeight` | int | `128` | Default Y height when chunk is not loaded |
 | `invulnerabilitySeconds` | int | `5` | Seconds of invulnerability after RTP (0 = disabled) |
 | `cost` | double | `0.0` | Cost to use this command (requires economy enabled) |
+
+**Per-World RTP Ranges:**
+
+The `worldRanges` option allows you to set different min/max ranges for specific worlds. If a world is not listed, it uses the default `minRange` and `maxRange` values.
+
+```json
+"rtp": {
+  "minRange": 100,
+  "maxRange": 5000,
+  "worldRanges": {
+    "explore": {"minRange": 500, "maxRange": 10000},
+    "hub": {"minRange": 50, "maxRange": 500}
+  }
+}
+```
+
+In this example:
+- `explore` world: RTP range is 500-10000 blocks (larger exploration area)
+- `hub` world: RTP range is 50-500 blocks (smaller, contained area)
+- All other worlds: Use default 100-5000 blocks
 
 ### Back Command
 
@@ -154,6 +176,14 @@ This setting controls how command access is determined:
 | `cost` | double | `0.0` | Cost to teleport home (requires economy enabled) |
 | `setHomeCost` | double | `0.0` | Cost to set a home (requires economy enabled) |
 
+**Permission-Based Home Limits:**
+
+In advanced permissions mode, you can set different home limits per group:
+- `eliteessentials.command.home.limit.<number>` - Set specific limit (e.g., `.limit.10`)
+- `eliteessentials.command.home.limit.unlimited` - Unlimited homes
+
+The highest limit from the player's permissions is used.
+
 ### Spawn
 
 ```json
@@ -163,7 +193,9 @@ This setting controls how command access is determined:
   "warmupSeconds": 3,
   "perWorld": false,
   "mainWorld": "default",
-  "cost": 0.0
+  "cost": 0.0,
+  "teleportOnFirstJoin": true,
+  "teleportOnEveryLogin": false
 }
 ```
 
@@ -175,6 +207,8 @@ This setting controls how command access is determined:
 | `perWorld` | boolean | `false` | If false, always teleport to main world spawn; if true, teleport to current world's spawn |
 | `mainWorld` | string | `"default"` | Which world is the main world (used when perWorld=false) |
 | `cost` | double | `0.0` | Cost to use this command (requires economy enabled) |
+| `teleportOnFirstJoin` | boolean | `true` | Teleport new players to spawn on first join |
+| `teleportOnEveryLogin` | boolean | `false` | Teleport ALL players to spawn on every login |
 
 ### Spawn Protection
 
@@ -196,11 +230,13 @@ This setting controls how command access is determined:
 | `minY` | int | `-1` | Minimum Y level to protect (-1 = no limit) |
 | `maxY` | int | `-1` | Maximum Y level to protect (-1 = no limit) |
 | `disablePvp` | boolean | `true` | Disable PvP in spawn area |
-| `disableAllDamage` | boolean | `false` | Disable ALL damage in spawn area (fall, fire, drowning, etc.) |
+| `disableAllDamage` | boolean | `false` | Disable ALL damage in spawn area |
 
 **Important:** Spawn protection requires `/setspawn` to be used first. The protection area is centered on the spawn location set by an admin.
 
-**disableAllDamage:** When enabled, players in the spawn area are completely invulnerable to all damage sources including fall damage, fire, drowning, mob attacks, and environmental damage. This is useful for spawn areas where you want players to be completely safe.
+**disableAllDamage:** When enabled, players in the spawn area are completely invulnerable to all damage sources including fall damage, fire, drowning, mob attacks, and environmental damage.
+
+**Bypass Permission:** `eliteessentials.command.spawn.protection.bypass`
 
 ### Warps
 
@@ -281,11 +317,6 @@ These commands are admin-only and support optional cooldowns that can be configu
 }
 ```
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `enabled` | boolean | `true` | Enable/disable the /god command |
-| `cooldownSeconds` | int | `0` | Cooldown between uses (0 = no cooldown) |
-
 #### Heal
 
 ```json
@@ -296,12 +327,6 @@ These commands are admin-only and support optional cooldowns that can be configu
 }
 ```
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `enabled` | boolean | `true` | Enable/disable the /heal command |
-| `cooldownSeconds` | int | `0` | Cooldown between uses (0 = no cooldown) |
-| `cost` | double | `0.0` | Cost to use this command (requires economy enabled) |
-
 #### Fly
 
 ```json
@@ -311,10 +336,29 @@ These commands are admin-only and support optional cooldowns that can be configu
 }
 ```
 
+#### Vanish
+
+```json
+"vanish": {
+  "enabled": true,
+  "hideFromList": true,
+  "hideFromMap": true,
+  "mimicJoinLeave": true,
+  "persistOnReconnect": true,
+  "suppressJoinQuitMessages": true,
+  "showReminderOnJoin": true
+}
+```
+
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `enabled` | boolean | `true` | Enable/disable the /fly command |
-| `cooldownSeconds` | int | `0` | Cooldown between uses (0 = no cooldown) |
+| `enabled` | boolean | `true` | Enable/disable the /vanish command |
+| `hideFromList` | boolean | `true` | Hide vanished players from the Server Players list |
+| `hideFromMap` | boolean | `true` | Hide vanished players from the world map |
+| `mimicJoinLeave` | boolean | `true` | Send fake join/leave messages when vanishing/unvanishing |
+| `persistOnReconnect` | boolean | `true` | Keep vanish state across server restarts/reconnects |
+| `suppressJoinQuitMessages` | boolean | `true` | Suppress real join/quit messages for vanished players |
+| `showReminderOnJoin` | boolean | `true` | Show reminder to vanished players when they rejoin |
 
 #### Repair
 
@@ -325,11 +369,6 @@ These commands are admin-only and support optional cooldowns that can be configu
 }
 ```
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `enabled` | boolean | `true` | Enable/disable the /repair command |
-| `cooldownSeconds` | int | `0` | Cooldown between uses (0 = no cooldown) |
-
 #### Clear Inventory
 
 ```json
@@ -338,11 +377,6 @@ These commands are admin-only and support optional cooldowns that can be configu
   "cooldownSeconds": 0
 }
 ```
-
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `enabled` | boolean | `true` | Enable/disable the /clearinv command |
-| `cooldownSeconds` | int | `0` | Cooldown between uses (0 = no cooldown) |
 
 #### Top
 
@@ -354,17 +388,11 @@ These commands are admin-only and support optional cooldowns that can be configu
 }
 ```
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `enabled` | boolean | `true` | Enable/disable the /top command |
-| `cooldownSeconds` | int | `0` | Cooldown between uses (0 = no cooldown) |
-| `cost` | double | `0.0` | Cost to use this command (requires economy enabled) |
-
 **Permission-Based Cooldowns:**
 
 In advanced permissions mode, you can set different cooldowns per group:
 - `eliteessentials.command.misc.<cmd>.bypass.cooldown` - Bypass cooldown entirely
-- `eliteessentials.command.misc.<cmd>.cooldown.<seconds>` - Set specific cooldown (e.g., `.cooldown.60` for 1 minute)
+- `eliteessentials.command.misc.<cmd>.cooldown.<seconds>` - Set specific cooldown
 
 Common cooldown values: 30, 60, 120, 180, 300, 600, 900, 1800, 3600 seconds
 
@@ -378,52 +406,74 @@ Common cooldown values: 30, 60, 120, 180, 300, 600, 900, 1800, 3600 seconds
   "currencySymbol": "$",
   "startingBalance": 0.0,
   "minPayment": 1.0,
-  "baltopLimit": 10
+  "baltopLimit": 10,
+  "vaultUnlockedProvider": true,
+  "useExternalEconomy": false
 }
 ```
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `enabled` | boolean | `false` | Enable/disable the economy system |
-| `currencyName` | string | `"coin"` | Singular currency name (e.g., "1 coin") |
-| `currencyNamePlural` | string | `"coins"` | Plural currency name (e.g., "5 coins") |
-| `currencySymbol` | string | `"$"` | Symbol shown before amounts (e.g., "$100") |
+| `currencyName` | string | `"coin"` | Singular currency name |
+| `currencyNamePlural` | string | `"coins"` | Plural currency name |
+| `currencySymbol` | string | `"$"` | Symbol shown before amounts |
 | `startingBalance` | double | `0.0` | Balance given to new players |
 | `minPayment` | double | `1.0` | Minimum amount for /pay command |
 | `baltopLimit` | int | `10` | Number of players shown in /baltop |
+| `vaultUnlockedProvider` | boolean | `true` | Register as VaultUnlocked economy provider |
+| `useExternalEconomy` | boolean | `false` | Use external economy via VaultUnlocked |
+
+**VaultUnlocked Integration:**
+
+- `vaultUnlockedProvider`: When true, other plugins can use EliteEssentials economy via VaultUnlocked API
+- `useExternalEconomy`: When true, EliteEssentials uses another plugin's economy (e.g., Ecotale). This disables /eco and /pay commands to avoid conflicts.
 
 **Economy API:**
 Other mods can integrate with EliteEssentials economy using the public API at `com.eliteessentials.api.EconomyAPI`:
 
 ```java
-// Check if economy is available
 if (EconomyAPI.isEnabled()) {
-    // Get player balance
     double balance = EconomyAPI.getBalance(playerUUID);
-    
-    // Check if player can afford something
     if (EconomyAPI.has(playerUUID, 100.0)) {
-        // Withdraw money
         EconomyAPI.withdraw(playerUUID, 100.0);
     }
-    
-    // Deposit money
     EconomyAPI.deposit(playerUUID, 50.0);
-    
-    // Transfer between players
     EconomyAPI.transfer(fromUUID, toUUID, 25.0);
-    
-    // Format amount with currency symbol
     String formatted = EconomyAPI.format(100.0); // "$100.00"
 }
 ```
+
+### Mail
+
+```json
+"mail": {
+  "enabled": true,
+  "maxMailPerPlayer": 50,
+  "maxMessageLength": 500,
+  "sendCooldownSeconds": 30,
+  "notifyOnLogin": true,
+  "notifyDelaySeconds": 3
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the mail system |
+| `maxMailPerPlayer` | int | `50` | Maximum mail messages per player mailbox |
+| `maxMessageLength` | int | `500` | Maximum message length in characters |
+| `sendCooldownSeconds` | int | `30` | Cooldown between sending mail to the same player |
+| `notifyOnLogin` | boolean | `true` | Show notification on login if player has unread mail |
+| `notifyDelaySeconds` | int | `3` | Delay before showing mail notification on login |
 
 ### PlayTime Rewards
 
 ```json
 "playTimeRewards": {
-  "enabled": true,
-  "checkIntervalSeconds": 60,
+  "enabled": false,
+  "checkIntervalMinutes": 1,
+  "showRewardMessage": true,
+  "broadcastMilestones": true,
   "onlyCountNewPlaytime": true,
   "enabledTimestamp": 0
 }
@@ -431,15 +481,16 @@ if (EconomyAPI.isEnabled()) {
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `enabled` | boolean | `true` | Enable/disable the playtime rewards system |
-| `checkIntervalSeconds` | int | `60` | How often to check for reward eligibility (seconds) |
-| `onlyCountNewPlaytime` | boolean | `true` | Only count playtime accumulated after system was enabled |
-| `enabledTimestamp` | long | `0` | Auto-populated when system first starts (Unix timestamp) |
+| `enabled` | boolean | `false` | Enable/disable the playtime rewards system |
+| `checkIntervalMinutes` | int | `1` | How often to check for reward eligibility |
+| `showRewardMessage` | boolean | `true` | Show message when player receives a reward |
+| `broadcastMilestones` | boolean | `true` | Broadcast milestone rewards to all players |
+| `onlyCountNewPlaytime` | boolean | `true` | Only count playtime after system was enabled |
+| `enabledTimestamp` | long | `0` | Auto-set when system first starts |
 
 **Reward Configuration:**
-Rewards are configured in `mods/EliteEssentials/playtime_rewards.json`. This file contains an array of reward definitions.
+Rewards are configured in `mods/EliteEssentials/playtime_rewards.json`:
 
-**Example playtime_rewards.json:**
 ```json
 [
   {
@@ -449,9 +500,7 @@ Rewards are configured in `mods/EliteEssentials/playtime_rewards.json`. This fil
     "repeatable": true,
     "enabled": true,
     "message": "&a[Reward] &fYou received your hourly playtime bonus!",
-    "commands": [
-      "eco add {player} 100"
-    ]
+    "commands": ["eco add {player} 100"]
   },
   {
     "id": "100h_vip",
@@ -459,79 +508,92 @@ Rewards are configured in `mods/EliteEssentials/playtime_rewards.json`. This fil
     "minutesRequired": 6000,
     "repeatable": false,
     "enabled": true,
-    "message": "&d[Milestone] &fAmazing! 100 hours played! You've earned VIP status!",
+    "message": "&d[Milestone] &f100 hours played! You've earned VIP status!",
     "commands": [
       "lp user {player} group set vip",
       "eco add {player} 5000"
-    ]
-  },
-  {
-    "id": "rank_up",
-    "name": "Rank Promotion",
-    "minutesRequired": 1440,
-    "repeatable": false,
-    "enabled": true,
-    "message": "&b[Rank Up] &fYou've been promoted on the ranks track!",
-    "commands": [
-      "lp user {player} promote ranks"
     ]
   }
 ]
 ```
 
-**Reward Options:**
-
-| Field | Type | Description |
-|-------|------|-------------|
-| `id` | string | Unique identifier for the reward |
-| `name` | string | Display name for the reward |
-| `minutesRequired` | int | Minutes of playtime required to earn this reward |
-| `repeatable` | boolean | If true, reward triggers every X minutes; if false, one-time milestone |
-| `enabled` | boolean | Enable/disable this specific reward |
-| `message` | string | Message sent to player when reward is granted (supports color codes) |
-| `commands` | array | Commands to execute when reward is granted |
-
 **Supported Commands:**
+- Economy: `eco add/remove/set {player} <amount>`
+- LuckPerms: `lp user {player} group set/add/remove <group>`
+- LuckPerms: `lp user {player} permission set/unset <perm>`
+- LuckPerms: `lp user {player} promote/demote <track>`
 
-| Command Type | Format | Description |
-|--------------|--------|-------------|
-| Economy | `eco add {player} <amount>` | Add currency to player |
-| Economy | `eco remove {player} <amount>` | Remove currency from player |
-| Economy | `eco set {player} <amount>` | Set player's balance |
-| LuckPerms | `lp user {player} group set <group>` | Set player's primary group |
-| LuckPerms | `lp user {player} group add <group>` | Add player to a group |
-| LuckPerms | `lp user {player} group remove <group>` | Remove player from a group |
-| LuckPerms | `lp user {player} permission set <perm> [true/false]` | Set a permission |
-| LuckPerms | `lp user {player} permission unset <perm>` | Remove a permission |
-| LuckPerms | `lp user {player} promote <track>` | Promote player on a track |
-| LuckPerms | `lp user {player} demote <track>` | Demote player on a track |
-
-**Important Notes:**
-- The `{player}` placeholder is replaced with the player's name
-- Economy commands execute internally via the EliteEssentials economy system
-- LuckPerms commands execute via the LuckPerms API (requires LuckPerms to be installed)
-- If LuckPerms is not installed, LP commands are skipped with a warning in the console
-- The mod works fine without LuckPerms - you just can't use LP commands in rewards
-- Repeatable rewards grant ONE reward per check cycle (not all at once)
-- Claims are tracked in `playtime_claims.json` to prevent duplicate claims
-
-**onlyCountNewPlaytime:**
-When `true` (default), this prevents a flood of catch-up rewards when enabling the system on an existing server. Players who have accumulated playtime before the system was enabled will start fresh from when the system was turned on.
-
-### Discord
+### Group Chat
 
 ```json
-"discord": {
+"groupChat": {
   "enabled": true
+}
+```
+
+Chat channels are configured in `mods/EliteEssentials/groupchat.json`:
+
+```json
+[
+  {
+    "groupName": "admin",
+    "displayName": "Admin Chat",
+    "prefix": "[ADMIN]",
+    "color": "#f85149",
+    "enabled": true,
+    "requiresGroup": true
+  },
+  {
+    "groupName": "trade",
+    "displayName": "Trade Chat",
+    "prefix": "[TRADE]",
+    "color": "#f0c674",
+    "enabled": true,
+    "requiresGroup": false
+  }
+]
+```
+
+- `requiresGroup: true` - Requires LuckPerms group membership
+- `requiresGroup: false` - Requires `eliteessentials.chat.<chatname>` permission
+
+### Chat Format
+
+```json
+"chatFormat": {
+  "enabled": true,
+  "allowPlayerColors": false,
+  "allowPlayerFormatting": false,
+  "groupFormats": {
+    "Owner": "&4[Owner] {player}&r: {message}",
+    "Admin": "&c[Admin] {player}&r: {message}",
+    "VIP": "&6[VIP] {player}&r: {message}",
+    "Default": "&7{player}&r: {message}"
+  },
+  "groupPriorities": {
+    "Owner": 100,
+    "Admin": 90,
+    "VIP": 50,
+    "Default": 0
+  },
+  "defaultFormat": "&7{player}&r: {message}"
 }
 ```
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `enabled` | boolean | `true` | Enable/disable the /discord command |
+| `enabled` | boolean | `true` | Enable/disable group-based chat formatting |
+| `allowPlayerColors` | boolean | `false` | Allow regular players to use color codes in chat |
+| `allowPlayerFormatting` | boolean | `false` | Allow regular players to use formatting codes |
+| `groupFormats` | object | see above | Chat format per group |
+| `groupPriorities` | object | see above | Priority order (highest wins) |
+| `defaultFormat` | string | see above | Default format if no group matches |
 
-**Configuration:**
-The discord content is configured in `mods/EliteEssentials/discord.json`. Edit this file to customize your server's discord information. URLs are automatically made clickable.
+**Chat Permissions (Advanced Mode):**
+- `eliteessentials.chat.color` - Use color codes in chat
+- `eliteessentials.chat.format` - Use formatting codes in chat
+
+See [Chat Formatting](Chat-Formatting) for detailed documentation.
 
 ### MOTD (Message of the Day)
 
@@ -544,68 +606,47 @@ The discord content is configured in `mods/EliteEssentials/discord.json`. Edit t
 }
 ```
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `enabled` | boolean | `true` | Enable/disable MOTD display |
-| `showOnJoin` | boolean | `true` | Show MOTD automatically when player joins server |
-| `delaySeconds` | int | `1` | Delay before showing MOTD on join (0 = instant) |
-| `serverName` | string | `"Our Server"` | Server name for `{server}` placeholder |
+MOTD content is configured in `mods/EliteEssentials/motd.json`:
 
-**Configuration:**
-The MOTD content is configured in `mods/EliteEssentials/motd.json`.
-
-**Example motd.json:**
 ```json
 {
   "lines": [
-    "",
-    "&6&l========================================",
-    "&b&l     Welcome to {server}, &f{player}&b&l!",
-    "&6&l========================================",
-    "",
-    "&7There are &e{playercount} &7players online.",
-    "&7You are in world &a{world}&7.",
-    "",
-    "&6&l> &eServer Resources:",
-    "  &7* Type &a/help&7 for commands",
-    "  &7* Type &a/rules&7 for rules",
-    ""
+    "&e&lWelcome to {server}, {player}!",
+    "&7There are &a{playercount}&7 players online."
   ],
   "worldMotds": {
     "explore": {
       "enabled": true,
       "showAlways": false,
-      "lines": [
-        "",
-        "&a&l=== Welcome to Explore! ===",
-        "&7This is the exploration world.",
-        "&7Be careful out there, &f{player}&7!",
-        ""
-      ]
+      "lines": ["&a=== Welcome to Explore! ==="]
     }
   }
 }
 ```
 
-**Global MOTD:**
-- The `lines` array is the global MOTD shown when players first join the server
-- Only shows on initial server connection, NOT when changing worlds
-
 **Per-World MOTDs:**
-- Configure unique MOTDs for specific worlds in the `worldMotds` section
-- Each world entry has:
-  - `enabled` - Enable/disable this world's MOTD
-  - `showAlways` - When `true`, shows every time player enters the world; when `false`, shows only once per session (first time entering)
-  - `lines` - Array of message lines to display
+- `showAlways: true` - Shows every time player enters the world
+- `showAlways: false` - Shows only once per session
 
-**Placeholders:**
-- `{player}` - Player's name
-- `{server}` - Server name from config
-- `{world}` - Current world name
-- `{playercount}` - Number of online players
+### Join Messages
 
-**Color Codes:**
-All standard color codes are supported: `&0-9`, `&a-f`, `&l` (bold), `&o` (italic), `&r` (reset)
+```json
+"joinMsg": {
+  "joinEnabled": true,
+  "quitEnabled": true,
+  "firstJoinEnabled": true,
+  "suppressDefaultMessages": true,
+  "worldChangeEnabled": false
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `joinEnabled` | boolean | `true` | Enable join messages |
+| `quitEnabled` | boolean | `true` | Enable quit messages |
+| `firstJoinEnabled` | boolean | `true` | Enable first join broadcast |
+| `suppressDefaultMessages` | boolean | `true` | Suppress default Hytale join messages |
+| `worldChangeEnabled` | boolean | `false` | Broadcast world change messages |
 
 ### Auto Broadcast
 
@@ -615,14 +656,8 @@ All standard color codes are supported: `&0-9`, `&a-f`, `&l` (bold), `&o` (itali
 }
 ```
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `enabled` | boolean | `true` | Enable/disable the auto broadcast system |
+Broadcasts are configured in `mods/EliteEssentials/autobroadcast.json`:
 
-**Configuration:**
-Auto broadcasts are configured in `mods/EliteEssentials/autobroadcast.json`. This file contains an array of broadcast groups, each with their own settings.
-
-**Example autobroadcast.json:**
 ```json
 {
   "broadcasts": [
@@ -634,151 +669,40 @@ Auto broadcasts are configured in `mods/EliteEssentials/autobroadcast.json`. Thi
       "random": false,
       "requirePlayers": true,
       "messages": [
-        "&5&l[Discord]&7 - &fJoin our community!\n&7Chat, updates, events & support.\n&bhttps://discord.gg/YourInvite",
-        "&6&l[Tip]&7 - &fNeed help getting started?\n&7Check out our commands with &e/help\n&7Set your home with &e/sethome"
+        "&5&l[Discord]&7 - Join us!\n&bhttps://discord.gg/YourInvite"
       ]
     }
   ]
 }
 ```
 
-**Broadcast Options:**
-
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `id` | string | required | Unique identifier for this broadcast group |
-| `enabled` | boolean | `true` | Enable/disable this specific broadcast |
-| `intervalSeconds` | int | `600` | Seconds between broadcasts |
-| `prefix` | string | `""` | Prefix added before each message (supports color codes) |
-| `random` | boolean | `false` | If true, picks random message; if false, cycles sequentially |
-| `requirePlayers` | boolean | `true` | Only broadcast when players are online |
-| `messages` | array | required | Array of messages to broadcast |
-
-**Multi-line Messages:**
-Use `\n` within a message string to create multiple lines:
-```json
-"messages": [
-  "&5&l[Discord]&7 - &fJoin our community!\n&7Chat, updates & support.\n&bhttps://discord.gg/YourInvite"
-]
-```
-
-**Color Codes:**
-All standard color codes are supported: `&0-9`, `&a-f`, `&l` (bold), `&o` (italic), `&r` (reset)
-
-**Clickable URLs:**
-URLs starting with `http://` or `https://` are automatically made clickable.
-
-### Messages (Localization)
-
-All player-facing messages can be customized in the `messages` section. See [Placeholders](Placeholders) for available placeholders.
+### Command Aliases
 
 ```json
-"messages": {
-  "prefix": "[EliteEssentials] ",
-  "noPermission": "You don't have permission to use this command.",
-  "playerNotFound": "Player not found.",
-  "commandDisabled": "This command is disabled.",
-  "onCooldown": "You must wait {seconds} seconds before using this command again.",
-  "warmupStarted": "Teleporting in {seconds} seconds. Don't move!",
-  "warmupCancelled": "Teleport cancelled - you moved!",
-  "warmupCountdown": "Teleporting in {seconds}..."
+"aliases": {
+  "enabled": true
 }
 ```
 
-See the [Placeholders](Placeholders) page for a complete list of all configurable messages and their placeholders.
-
-## Example Configurations
-
-### Survival Server (Balanced)
+Aliases are stored in `mods/EliteEssentials/aliases.json`:
 
 ```json
 {
-  "debug": false,
-  "advancedPermissions": false,
-  "rtp": {
-    "enabled": true,
-    "minRange": 500,
-    "maxRange": 10000,
-    "cooldownSeconds": 300,
-    "warmupSeconds": 5
-  },
-  "homes": {
-    "enabled": true,
-    "maxHomes": 3,
-    "warmupSeconds": 5
-  },
-  "tpa": {
-    "enabled": true,
-    "timeoutSeconds": 60,
-    "warmupSeconds": 5
+  "explore": {
+    "command": "warp explore",
+    "permission": "everyone",
+    "silent": true
   }
 }
 ```
 
-### Creative/Build Server (Relaxed)
-
-```json
-{
-  "debug": false,
-  "advancedPermissions": false,
-  "rtp": {
-    "enabled": true,
-    "cooldownSeconds": 0,
-    "warmupSeconds": 0
-  },
-  "homes": {
-    "enabled": true,
-    "maxHomes": 10,
-    "warmupSeconds": 0
-  },
-  "tpa": {
-    "enabled": true,
-    "warmupSeconds": 0
-  }
-}
-```
-
-### Hardcore Server (Restrictive)
-
-```json
-{
-  "debug": false,
-  "advancedPermissions": true,
-  "rtp": {
-    "enabled": false
-  },
-  "back": {
-    "enabled": true,
-    "workOnDeath": false,
-    "cooldownSeconds": 600
-  },
-  "homes": {
-    "enabled": true,
-    "maxHomes": 1,
-    "cooldownSeconds": 300,
-    "warmupSeconds": 10
-  }
-}
-```
-
-## Configuration Migration
-
-When updating EliteEssentials, your existing configuration is preserved. New options are automatically added with their default values. You do not need to recreate your config file when updating.
+- `silent: true` - Suppresses teleport confirmation messages
 
 ## Command Costs
 
-EliteEssentials supports charging players for using commands when the economy system is enabled. This allows server owners to create an economy sink and add value to their currency.
-
-### How It Works
-
-1. Enable the economy system in config: `"economy": { "enabled": true }`
-2. Set costs for individual commands (default is 0.0 = free)
-3. Players are charged when they execute the command
-4. Admins and players with bypass permissions are not charged
+EliteEssentials supports charging players for using commands when the economy system is enabled.
 
 ### Supported Commands
-
-The following commands support costs:
 
 | Command | Config Path | Description |
 |---------|-------------|-------------|
@@ -790,84 +714,93 @@ The following commands support costs:
 | `/rtp` | `rtp.cost` | Cost for random teleport |
 | `/tpa` | `tpa.cost` | Cost to send a teleport request |
 | `/tpahere` | `tpa.tpahereCost` | Cost to request someone teleport to you |
+| `/heal` | `heal.cost` | Cost to heal |
+| `/top` | `top.cost` | Cost to teleport to top |
 
-### Example Configuration
+### Permission-Based Costs
 
-```json
-{
-  "economy": {
-    "enabled": true,
-    "currencyName": "coin",
-    "currencyNamePlural": "coins",
-    "startingBalance": 100.0
-  },
-  "homes": {
-    "cost": 5.0,
-    "setHomeCost": 25.0
-  },
-  "rtp": {
-    "cost": 10.0
-  },
-  "spawn": {
-    "cost": 0.0
-  }
-}
+In advanced permissions mode, set different costs per group:
+
+```bash
+# Default players pay 50 for RTP
+/lp group default permission set eliteessentials.cost.rtp.50 true
+
+# VIP players pay only 10 for RTP
+/lp group vip permission set eliteessentials.cost.rtp.10 true
+
+# Premium players get free warps
+/lp group premium permission set eliteessentials.cost.warp.0 true
 ```
 
 ### Bypass Permissions
 
-In advanced permissions mode, players can bypass costs with:
-
 - `eliteessentials.bypass.cost` - Bypass all command costs
-- `eliteessentials.bypass.cost.<command>` - Bypass cost for specific command (e.g., `eliteessentials.bypass.cost.home`)
+- `eliteessentials.bypass.cost.<command>` - Bypass cost for specific command
 
-Admins automatically bypass all costs.
+## Example Configurations
 
-## Command Aliases
-
-Command aliases are stored in `mods/EliteEssentials/aliases.json`. You can create aliases using the `/alias` command, but some options like silent mode must be configured by editing the file directly.
-
-### aliases.json Structure
+### Survival Server (Balanced)
 
 ```json
 {
-  "explore": {
-    "command": "warp explore",
-    "permission": "everyone",
-    "silent": false
+  "advancedPermissions": false,
+  "rtp": {
+    "enabled": true,
+    "minRange": 500,
+    "maxRange": 10000,
+    "cooldownSeconds": 300,
+    "warmupSeconds": 5
   },
-  "hub": {
-    "command": "warp spawn",
-    "permission": "everyone",
-    "silent": true
+  "homes": {
+    "maxHomes": 3,
+    "warmupSeconds": 5
+  },
+  "tpa": {
+    "timeoutSeconds": 60,
+    "warmupSeconds": 5
   }
 }
 ```
 
-| Field | Type | Default | Description |
-|-------|------|---------|-------------|
-| `command` | string | required | The command to execute (without leading /) |
-| `permission` | string | `"everyone"` | `"everyone"`, `"op"`, or custom permission node |
-| `silent` | boolean | `false` | Suppress teleport confirmation messages |
+### Creative/Build Server (Relaxed)
 
-### Silent Mode
+```json
+{
+  "advancedPermissions": false,
+  "rtp": {
+    "cooldownSeconds": 0,
+    "warmupSeconds": 0
+  },
+  "homes": {
+    "maxHomes": 10,
+    "warmupSeconds": 0
+  },
+  "tpa": {
+    "warmupSeconds": 0
+  }
+}
+```
 
-When `silent: true` is set on an alias:
-- The initial warmup message ("Teleporting to warp 'X' in Y seconds...") is hidden
-- The warmup countdown messages (3... 2... 1...) still display so players know something is happening
-- The final confirmation message ("Teleported to warp 'X'") is hidden
+### Hardcore Server (Restrictive)
 
-This is useful when combined with per-world MOTDs that provide context about the destination instead of generic teleport messages.
+```json
+{
+  "advancedPermissions": true,
+  "rtp": {
+    "enabled": false
+  },
+  "back": {
+    "workOnDeath": false,
+    "cooldownSeconds": 600
+  },
+  "homes": {
+    "maxHomes": 1,
+    "cooldownSeconds": 300,
+    "warmupSeconds": 10
+  }
+}
+```
 
-**Example Use Case:**
-You have a `/explore` alias that warps to the "explore" world, and that world has a per-world MOTD configured. With silent mode, players see:
-1. `Teleporting in 3... 2... 1...` (countdown)
-2. *teleport happens*
-3. World MOTD displays with welcome message
+## Configuration Migration
 
-Instead of:
-1. `Teleporting to warp 'explore' in 3 seconds... Stand still!`
-2. `Teleporting in 3... 2... 1...`
-3. *teleport happens*
-4. `Teleported to warp 'explore'`
-5. World MOTD displays
+When updating EliteEssentials, your existing configuration is preserved. New options are automatically added with their default values. You do not need to recreate your config file when updating.

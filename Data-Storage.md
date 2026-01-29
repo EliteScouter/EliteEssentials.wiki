@@ -7,61 +7,89 @@ EliteEssentials stores all persistent data in JSON files within the mod's data f
 ```
 mods/
   EliteEssentials/
-    config.json         - Configuration settings
-    messages.json       - Customizable messages (localization)
-    homes.json          - Player home locations
-    warps.json          - Server warp locations
-    back.json           - Player back locations (previous positions)
-    spawn.json          - Per-world spawn locations
-    kits.json           - Kit definitions
-    kit_claims.json     - Player kit claim tracking
-    motd.json           - Message of the Day content
-    rules.json          - Server rules content
-    discord.json        - Discord info content
-    autobroadcast.json  - Auto broadcast configuration
-    aliases.json        - Command aliases
-    players.json        - Player data cache (economy, play time)
-    first_join.json     - First join tracking
+    config.json           - Configuration settings
+    messages.json         - Customizable messages (localization)
+    warps.json            - Server warp locations
+    spawn.json            - Per-world spawn locations
+    kits.json             - Kit definitions
+    motd.json             - Message of the Day content
+    rules.json            - Server rules content
+    discord.json          - Discord info content
+    autobroadcast.json    - Auto broadcast configuration
+    groupchat.json        - Group chat channel configuration
+    aliases.json          - Command aliases
+    playtime_rewards.json - PlayTime reward definitions
+    playtime_claims.json  - PlayTime reward claim tracking
+    players/              - Per-player data files
+      <uuid>.json         - Individual player data
 ```
 
 ## File Formats
 
-### homes.json
+### Player Data (players/<uuid>.json)
 
-Stores all player home locations indexed by player UUID.
+Each player has their own data file stored by UUID. This contains all player-specific data.
 
 ```json
 {
-  "550e8400-e29b-41d4-a716-446655440000": {
+  "uuid": "550e8400-e29b-41d4-a716-446655440000",
+  "name": "EliteScouter",
+  "firstJoin": 1704067200000,
+  "lastSeen": 1704153600000,
+  "wallet": 1500.0,
+  "playTime": 36000,
+  "homes": {
     "base": {
       "name": "base",
-      "location": {
-        "world": "world",
-        "x": 100.5,
-        "y": 64.0,
-        "z": -200.5
-      },
+      "world": "default",
+      "x": 100.5,
+      "y": 64.0,
+      "z": -200.5,
+      "yaw": 90.0,
+      "pitch": 0.0,
       "createdAt": 1704067200000
-    },
-    "mine": {
-      "name": "mine",
-      "location": {
-        "world": "world",
-        "x": 500.0,
-        "y": 12.0,
-        "z": 300.0
-      },
-      "createdAt": 1704153600000
     }
-  }
+  },
+  "backLocations": [
+    {
+      "world": "default",
+      "x": 100.0,
+      "y": 64.0,
+      "z": -200.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    }
+  ],
+  "kitClaims": {
+    "starter": 1704067200000,
+    "vip": 1704153600000
+  },
+  "mail": [
+    {
+      "id": "abc123",
+      "from": "Steve",
+      "fromUuid": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+      "message": "Hey, want to trade?",
+      "timestamp": 1704067200000,
+      "read": false
+    }
+  ],
+  "playTimeRewardsClaimed": ["hourly_bonus", "100h_vip"]
 }
 ```
 
 **Structure:**
-- Top-level keys are player UUIDs
-- Each player has a map of home name to home object
-- Home names are stored lowercase
-- `createdAt` is Unix timestamp in milliseconds
+- `uuid` - Player's UUID
+- `name` - Player's current username (updated on each login)
+- `firstJoin` - Unix timestamp of first server join
+- `lastSeen` - Unix timestamp of last logout
+- `wallet` - Economy balance (requires economy enabled)
+- `playTime` - Total play time in seconds
+- `homes` - Map of home name to home object
+- `backLocations` - Array of previous locations (most recent first)
+- `kitClaims` - Map of kit ID to last claim timestamp
+- `mail` - Array of mail messages
+- `playTimeRewardsClaimed` - Array of claimed one-time reward IDs
 
 ### warps.json
 
@@ -72,28 +100,17 @@ Stores all server warp locations.
   "shop": {
     "name": "shop",
     "location": {
-      "world": "world",
+      "world": "default",
       "x": 0.0,
       "y": 64.0,
-      "z": 0.0
+      "z": 0.0,
+      "yaw": 0.0,
+      "pitch": 0.0
     },
     "permission": "ALL",
     "description": "Server shop - buy and sell items!",
     "createdBy": "EliteScouter",
     "createdAt": 1704067200000
-  },
-  "arena": {
-    "name": "arena",
-    "location": {
-      "world": "world",
-      "x": 1000.0,
-      "y": 80.0,
-      "z": 1000.0
-    },
-    "permission": "OP",
-    "description": "",
-    "createdBy": "Admin",
-    "createdAt": 1704153600000
   }
 }
 ```
@@ -101,7 +118,7 @@ Stores all server warp locations.
 **Structure:**
 - Top-level keys are warp names (lowercase)
 - `permission` is either `ALL` or `OP`
-- `description` is optional text shown in the warp GUI (set via `/warpsetdesc`)
+- `description` is optional text shown in the warp GUI
 - `createdBy` is the player name who created the warp
 - `createdAt` is Unix timestamp in milliseconds
 
@@ -133,33 +150,43 @@ Stores per-world spawn locations.
 **Structure:**
 - Top-level keys are world names
 - Each world can have its own spawn point set via `/setspawn`
-- `yaw` and `pitch` control the direction the player faces after teleporting
+- `yaw` and `pitch` control the direction the player faces
 - Spawn protection is applied to each world that has a spawn set
 
-### players.json
+### kits.json
 
-Stores player data cache including economy balances and play time.
+Stores kit definitions.
 
 ```json
-{
-  "550e8400-e29b-41d4-a716-446655440000": {
-    "uuid": "550e8400-e29b-41d4-a716-446655440000",
-    "name": "EliteScouter",
-    "firstJoin": 1704067200000,
-    "lastSeen": 1704153600000,
-    "wallet": 1500.0,
-    "playTime": 36000
+[
+  {
+    "id": "starter",
+    "name": "Starter Kit",
+    "cooldownSeconds": 0,
+    "oneTime": true,
+    "items": [
+      {
+        "itemId": "hytale:wooden_sword",
+        "quantity": 1,
+        "slot": "hotbar"
+      },
+      {
+        "itemId": "hytale:bread",
+        "quantity": 16,
+        "slot": "storage"
+      }
+    ]
   }
-}
+]
 ```
 
 **Structure:**
-- Top-level keys are player UUIDs
-- `name` is the player's current username (updated on each login)
-- `firstJoin` is Unix timestamp of first server join
-- `lastSeen` is Unix timestamp of last logout (or current time if online)
-- `wallet` is the player's economy balance (requires economy enabled)
-- `playTime` is total play time in seconds
+- Array of kit objects
+- `id` - Unique identifier (used in permissions)
+- `name` - Display name
+- `cooldownSeconds` - Time between claims (0 = no cooldown)
+- `oneTime` - If true, can only be claimed once ever
+- `items` - Array of items in the kit
 
 ### aliases.json
 
@@ -176,11 +203,6 @@ Stores custom command aliases.
     "command": "warp spawn",
     "permission": "everyone",
     "silent": false
-  },
-  "staffwarp": {
-    "command": "warp staff",
-    "permission": "op",
-    "silent": false
   }
 }
 ```
@@ -189,35 +211,7 @@ Stores custom command aliases.
 - Top-level keys are alias names (the command players type)
 - `command` is the command to execute (without leading /)
 - `permission` is `"everyone"`, `"op"`, or a custom permission node
-- `silent` when true, suppresses teleport confirmation messages (warmup countdown still shows)
-
-### back.json
-
-Stores player back location history.
-
-```json
-{
-  "550e8400-e29b-41d4-a716-446655440000": [
-    {
-      "world": "world",
-      "x": 100.0,
-      "y": 64.0,
-      "z": -200.0
-    },
-    {
-      "world": "world",
-      "x": 50.0,
-      "y": 70.0,
-      "z": -100.0
-    }
-  ]
-}
-```
-
-**Structure:**
-- Top-level keys are player UUIDs
-- Each player has an array of locations (most recent first)
-- Array size is limited by `back.maxHistory` config
+- `silent` when true, suppresses teleport confirmation messages
 
 ### messages.json
 
@@ -228,11 +222,6 @@ Stores all customizable player-facing messages (localization).
   "prefix": "[EliteEssentials] ",
   "noPermission": "You don't have permission to use this command.",
   "playerNotFound": "Player not found.",
-  "commandDisabled": "This command is disabled.",
-  "onCooldown": "You must wait {seconds} seconds before using this command again.",
-  "warmupStarted": "Teleporting in {seconds} seconds. Don't move!",
-  "warmupCancelled": "Teleport cancelled - you moved!",
-  "warmupCountdown": "Teleporting in {seconds}...",
   "homeSet": "Home '{name}' has been set!",
   "homeTeleported": "Teleported to home '{name}'."
 }
@@ -242,133 +231,104 @@ Stores all customizable player-facing messages (localization).
 - Key-value pairs where key is the message identifier
 - Values support placeholders like `{player}`, `{seconds}`, `{name}`
 - Supports color codes (`&a`, `&c`, `&l`, `&o`, `&r`)
+- Supports hex colors (`&#RRGGBB`)
 - See [Placeholders](Placeholders) for complete message reference
-
-**Note:** Messages were moved from config.json to messages.json in version 1.0.9. Existing messages are automatically migrated on first startup.
-
-### Location Object
-
-All location objects share the same structure:
-
-```json
-{
-  "world": "world",
-  "x": 100.5,
-  "y": 64.0,
-  "z": -200.5
-}
-```
-
-| Field | Type | Description |
-|-------|------|-------------|
-| `world` | string | World/dimension name |
-| `x` | double | X coordinate |
-| `y` | double | Y coordinate (height) |
-| `z` | double | Z coordinate |
 
 ### motd.json
 
-Stores the Message of the Day content with color code support.
+Stores the Message of the Day content with per-world support.
 
 ```json
 {
   "lines": [
-    "",
     "&e&lWelcome to {server}, {player}!",
-    "&7There are &a{playercount}&7 players online.",
-    "&7You are in world &b{world}&7.",
-    "",
-    "&6> Server Resources:",
-    "&7* Type &a/help&7 for commands",
-    "&7* Type &a/rules&7 for rules",
-    "",
-    "&7EliteEssentials is brought to you by: &bEliteScouter",
-    "&9https://github.com/EliteScouter/EliteEssentials",
-    ""
-  ]
+    "&7There are &a{playercount}&7 players online."
+  ],
+  "worldMotds": {
+    "explore": {
+      "enabled": true,
+      "showAlways": false,
+      "lines": [
+        "&a=== Welcome to Explore! ===",
+        "&7This is the exploration world."
+      ]
+    }
+  }
 }
 ```
 
 **Structure:**
-- Array of strings, each representing a line
-- Supports color codes (`&a`, `&c`, `&l`, `&o`, `&r`)
-- Supports placeholders: `{player}`, `{server}`, `{world}`, `{playercount}`
-- URLs are automatically detected and made clickable
+- `lines` - Global MOTD shown on first join
+- `worldMotds` - Per-world MOTDs
+  - `enabled` - Enable/disable this world's MOTD
+  - `showAlways` - Show every time (true) or once per session (false)
+  - `lines` - Array of message lines
 
 ### rules.json
 
-Stores the server rules content with color code support.
+Stores the server rules content.
 
 ```json
 {
   "lines": [
-    "",
     "&c&l========================================",
     "&e&l              SERVER RULES",
     "&c&l========================================",
-    "",
     "&a1. &7Be Respectful to others",
-    "&a2. &7No Cheating / Hacking",
-    "&a3. &7No Griefing",
-    "&a4. &7Have fun!",
-    "",
-    "&6Breaking these rules may result in a ban.",
-    ""
+    "&a2. &7No Cheating / Hacking"
   ]
 }
 ```
-
-**Structure:**
-- Array of strings, each representing a line
-- Supports color codes for formatting
-- Fully customizable content
-
-### first_join.json
-
-Tracks which players have joined the server before.
-
-```json
-{
-  "players": [
-    "550e8400-e29b-41d4-a716-446655440000",
-    "6ba7b810-9dad-11d1-80b4-00c04fd430c8"
-  ]
-}
-```
-
-**Structure:**
-- Array of player UUIDs who have joined before
-- Used to determine if a player is joining for the first time
-- Enables special first-join messages
 
 ### discord.json
 
-Stores the server discord information with color code support.
+Stores the server discord information.
 
 ```json
 {
   "lines": [
-    "",
     "&b&l========================================",
     "&e&l         JOIN OUR DISCORD!",
     "&b&l========================================",
-    "",
-    "&aWELCOME TO Our Server!",
-    "",
-    "&7Please join our discord at:",
-    "&bhttps://discord.gg/YourInvite",
-    "",
-    "&7Click the link above to join!",
-    ""
+    "&bhttps://discord.gg/YourInvite"
   ]
 }
 ```
 
+URLs are automatically made clickable.
+
+### groupchat.json
+
+Stores group chat channel configurations.
+
+```json
+[
+  {
+    "groupName": "admin",
+    "displayName": "Admin Chat",
+    "prefix": "[ADMIN]",
+    "color": "#f85149",
+    "enabled": true,
+    "requiresGroup": true
+  },
+  {
+    "groupName": "trade",
+    "displayName": "Trade Chat",
+    "prefix": "[TRADE]",
+    "color": "#f0c674",
+    "enabled": true,
+    "requiresGroup": false
+  }
+]
+```
+
 **Structure:**
-- Array of strings, each representing a line
-- Supports color codes for formatting
-- URLs are automatically detected and made clickable
-- Fully customizable content
+- `groupName` - Chat identifier (case-insensitive)
+- `displayName` - Friendly name shown in messages
+- `prefix` - Prefix shown before messages
+- `color` - Hex color for the prefix
+- `enabled` - Whether this chat is active
+- `requiresGroup` - `true` for LuckPerms group-based, `false` for permission-based
 
 ### autobroadcast.json
 
@@ -378,15 +338,14 @@ Stores automatic broadcast configurations.
 {
   "broadcasts": [
     {
-      "id": "example",
+      "id": "discord",
       "enabled": true,
       "intervalSeconds": 600,
       "prefix": "",
       "random": false,
       "requirePlayers": true,
       "messages": [
-        "&5&l[Discord]&7 - &fJoin our community!\n&7Chat, updates & support.\n&bhttps://discord.gg/YourInvite",
-        "&6&l[Tip]&7 - &fNeed help?\n&7Check out &e/help &7for commands."
+        "&5&l[Discord]&7 - Join us!\n&bhttps://discord.gg/YourInvite"
       ]
     }
   ]
@@ -394,35 +353,92 @@ Stores automatic broadcast configurations.
 ```
 
 **Structure:**
-- `broadcasts` - Array of broadcast group objects
-- Each broadcast group has:
-  - `id` - Unique identifier
-  - `enabled` - Whether this broadcast is active
-  - `intervalSeconds` - Time between broadcasts
-  - `prefix` - Optional prefix (supports color codes)
-  - `random` - If true, picks random message; if false, cycles sequentially
-  - `requirePlayers` - Only broadcast when players are online
-  - `messages` - Array of messages (use `\n` for multi-line)
+- `id` - Unique identifier
+- `enabled` - Whether this broadcast is active
+- `intervalSeconds` - Time between broadcasts
+- `prefix` - Optional prefix (supports color codes)
+- `random` - If true, picks random message; if false, cycles sequentially
+- `requirePlayers` - Only broadcast when players are online
+- `messages` - Array of messages (use `\n` for multi-line)
+
+### playtime_rewards.json
+
+Stores playtime reward definitions.
+
+```json
+[
+  {
+    "id": "hourly_bonus",
+    "name": "Hourly Bonus",
+    "minutesRequired": 60,
+    "repeatable": true,
+    "enabled": true,
+    "message": "&a[Reward] &fYou received your hourly bonus!",
+    "commands": ["eco add {player} 100"]
+  },
+  {
+    "id": "100h_vip",
+    "name": "100 Hour VIP",
+    "minutesRequired": 6000,
+    "repeatable": false,
+    "enabled": true,
+    "message": "&d[Milestone] &f100 hours played! VIP unlocked!",
+    "commands": [
+      "lp user {player} group set vip",
+      "eco add {player} 5000"
+    ]
+  }
+]
+```
+
+**Structure:**
+- `id` - Unique identifier for tracking claims
+- `name` - Display name
+- `minutesRequired` - Minutes of playtime required
+- `repeatable` - If true, triggers every X minutes; if false, one-time
+- `enabled` - Enable/disable this reward
+- `message` - Message sent when reward is granted
+- `commands` - Commands to execute (supports `{player}` placeholder)
+
+### Location Object
+
+All location objects share the same structure:
+
+```json
+{
+  "world": "default",
+  "x": 100.5,
+  "y": 64.0,
+  "z": -200.5,
+  "yaw": 0.0,
+  "pitch": 0.0
+}
+```
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `world` | string | World/dimension name |
+| `x` | double | X coordinate |
+| `y` | double | Y coordinate (height) |
+| `z` | double | Z coordinate |
+| `yaw` | float | Horizontal rotation (0-360) |
+| `pitch` | float | Vertical rotation (-90 to 90) |
 
 ## Data Persistence
 
 ### When Data is Saved
 
-- **Homes** - Saved immediately after each `/sethome` or `/delhome`
-- **Warps** - Saved immediately after each `/setwarp` or `/delwarp`
-- **Back** - Saved periodically and on server shutdown
-- **MOTD** - Loaded on startup and when `/ee reload` is used
-- **Rules** - Loaded on startup and when `/ee reload` is used
-- **Discord** - Loaded on startup and when `/ee reload` is used
-- **Auto Broadcast** - Loaded on startup and when `/ee reload` is used
-- **First Join** - Saved immediately when a new player joins
+- **Player Data** - Saved immediately after changes (homes, kit claims, mail)
+- **Warps** - Saved immediately after each create/delete
+- **Spawn** - Saved immediately after `/setspawn`
+- **Config Files** - Loaded on startup and when `/ee reload` is used
 - **All Data** - Saved on server shutdown
 
 ### Automatic Saving
 
 EliteEssentials automatically saves all data when:
 - The server shuts down gracefully
-- A home or warp is created/deleted
+- A home, warp, or other data is created/deleted
 - The `/eliteessentials reload` command is run
 
 ### Data Safety
@@ -430,6 +446,19 @@ EliteEssentials automatically saves all data when:
 - Data files use atomic writes to prevent corruption
 - Existing data is preserved during mod updates
 - Invalid JSON entries are logged and skipped (not deleted)
+- Thread-safe file operations using synchronized blocks
+
+## Legacy Data Migration
+
+EliteEssentials automatically migrates data from older formats:
+
+- `homes.json` (legacy) -> `players/<uuid>.json`
+- `back.json` (legacy) -> `players/<uuid>.json`
+- `kit_claims.json` (legacy) -> `players/<uuid>.json`
+- `first_join.json` (legacy) -> `players/<uuid>.json`
+- `players.json` (legacy) -> `players/<uuid>.json`
+
+Migration happens automatically on first startup after updating.
 
 ## Backup Recommendations
 
@@ -465,14 +494,16 @@ Player UUIDs can be found:
 - Using online UUID lookup tools with player names
 - In the existing data files
 
-## Data Migration
+## Data Migration from Other Plugins
 
-When updating EliteEssentials:
-- Existing data files are preserved
-- New fields are added with default values
-- Deprecated fields are ignored (not deleted)
+EliteEssentials supports migration from other essentials plugins:
 
-No manual migration is required when updating.
+- **EssentialsCore** - Use `/eemigration essentialscore`
+- **EssentialsPlus** - Use `/eemigration essentialsplus`
+- **HomesPlus** - Use `/eemigration homesplus`
+- **Hyssentials** - Use `/eemigration hyssentials`
+
+Migration imports homes, warps, and player data where applicable.
 
 ## Troubleshooting
 
@@ -497,9 +528,11 @@ If a data file becomes corrupted:
 1. Check if the data folder location changed
 2. Look for data in both old and new locations
 3. Manually copy data files if needed
+4. Check for migration logs in server console
 
 ## Performance Considerations
 
-- Data files are loaded into memory on server start
-- Large numbers of homes/warps may increase memory usage
-- Consider periodic cleanup of unused data for very large servers
+- Per-player data files reduce memory usage for large servers
+- Data files are loaded on-demand when players join
+- Consider periodic cleanup of inactive player data for very large servers
+- Use the debug mode to monitor file I/O if experiencing issues

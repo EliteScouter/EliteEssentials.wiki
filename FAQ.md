@@ -4,7 +4,7 @@
 
 ### What is EliteEssentials?
 
-EliteEssentials is a server-side essentials mod for Hytale that provides teleportation commands (homes, warps, TPA, RTP, back, spawn) and utility features (sleep percentage, death messages) for survival multiplayer servers.
+EliteEssentials is a server-side essentials mod for Hytale that provides teleportation commands (homes, warps, TPA, RTP, back, spawn), utility features (kits, economy, mail), and server management tools for survival multiplayer servers.
 
 ### What Hytale version is required?
 
@@ -16,7 +16,7 @@ EliteEssentials is entirely server-side. Players do not need to install anything
 
 ### Does EliteEssentials work with other mods?
 
-Yes, EliteEssentials is designed to work alongside other server mods. It uses standard Hytale APIs and does not modify core game behavior.
+Yes, EliteEssentials is designed to work alongside other server mods. It uses standard Hytale APIs and does not modify core game behavior. It also integrates with VaultUnlocked for cross-plugin economy support.
 
 ## Installation
 
@@ -38,7 +38,7 @@ EliteEssentials started successfully!
 1. Verify the JAR file is in the correct `mods` folder
 2. Check that your Hytale server version meets the requirements
 3. Look for error messages in the server logs
-4. Ensure the JAR file is not corrupted (re-download from [CurseForge](https://www.curseforge.com/hytale/mods/eliteessentials) if needed)
+4. Ensure the JAR file is not corrupted (re-download if needed)
 
 ## Commands
 
@@ -116,19 +116,20 @@ No, home names are stored and matched case-insensitively. "Base", "BASE", and "b
 ### How do I create a warp for everyone?
 
 ```
-/setwarp shopname all
+/warpadmin create shopname
 ```
-Or simply `/setwarp shopname` (defaults to ALL).
+Warps default to ALL permission.
 
 ### How do I create an admin-only warp?
 
 ```
-/setwarp adminarea op
+/warpadmin create adminarea
+/warpsetperm adminarea op
 ```
 
 ### Can I change a warp's permission after creating it?
 
-Yes, use `/setwarp <name> <newpermission>` to update it, or use the `/warpadmin` panel.
+Yes, use `/warpsetperm <name> <all|op>` to update it.
 
 ## Teleport Requests (TPA)
 
@@ -138,7 +139,7 @@ By default, 30 seconds. Configure with `tpa.timeoutSeconds` in config.json.
 
 ### Can I have multiple pending requests?
 
-Yes, you can receive multiple TPA requests from different players. `/tpaccept` accepts the most recent one.
+Yes, you can receive multiple TPA requests from different players. `/tpaccept` accepts the most recent one, or you can open the TPA GUI to choose.
 
 ### What happens if I log out with a pending request?
 
@@ -155,9 +156,19 @@ Possible causes:
 
 Try increasing `maxRange` or decreasing `minSurfaceY` in config.json.
 
-### Can I limit RTP to certain areas?
+### Can I set different RTP ranges per world?
 
-Currently, RTP teleports within a radius of the world center. You can adjust `minRange` and `maxRange` to control the area.
+Yes! Use the `worldRanges` option:
+```json
+"rtp": {
+  "minRange": 100,
+  "maxRange": 5000,
+  "worldRanges": {
+    "explore": {"minRange": 500, "maxRange": 10000},
+    "hub": {"minRange": 50, "maxRange": 500}
+  }
+}
+```
 
 ### Why do I take fall damage after RTP?
 
@@ -244,66 +255,7 @@ Run `/eliteessentials reload` as an admin.
 
 ### Can I translate all messages?
 
-Yes, all 60+ player-facing messages are configurable in the `messages` section of config.json. See the [Placeholders](Placeholders) page for details.
-
-## Data and Storage
-
-### Where is player data stored?
-
-In `mods/EliteEssentials/`:
-- `homes.json` - Player homes
-- `warps.json` - Server warps
-- `back.json` - Back locations
-
-### How do I backup player data?
-
-Copy the entire `mods/EliteEssentials/` folder to a safe location.
-
-### Can I edit data files manually?
-
-Yes, but:
-1. Stop the server first
-2. Validate JSON syntax before saving
-3. Start the server to load changes
-
-### Will updating the mod delete my data?
-
-No, data files are preserved during updates.
-
-## Troubleshooting
-
-### Commands are not registering
-
-Check server logs for registration errors. Common causes:
-- Conflicting command names with other mods
-- Missing dependencies
-- Corrupted JAR file
-
-### Players cannot use commands but admins can
-
-This usually means:
-- The command is disabled (admins bypass this)
-- In Advanced Mode, players lack the permission node
-
-### Server crashes on startup
-
-1. Check for full error stack trace in logs
-2. Verify Hytale server version compatibility
-3. Try removing other mods to isolate the issue
-4. Re-download EliteEssentials from [CurseForge](https://www.curseforge.com/hytale/mods/eliteessentials) in case of corruption
-
-### High memory usage
-
-For servers with many players:
-- Consider reducing `back.maxHistory`
-- Periodically clean up unused homes/warps
-- Monitor the size of data files
-
-## Feature Requests
-
-### How do I request a new feature?
-
-Open an issue on the [GitHub repository](https://github.com/EliteScouter/EliteEssentials/issues) with the "feature request" label.
+Yes, all 100+ player-facing messages are configurable in `messages.json`. See the [Placeholders](Placeholders) page for details.
 
 ## Economy
 
@@ -336,6 +288,14 @@ Or for specific commands:
 /lp group vip permission set eliteessentials.bypass.cost.rtp true
 ```
 
+### Can I set different costs per group?
+
+Yes! Use permission-based costs:
+```
+/lp group default permission set eliteessentials.cost.rtp.50 true
+/lp group vip permission set eliteessentials.cost.rtp.10 true
+```
+
 ### Can other mods use the economy?
 
 Yes! Use the public API at `com.eliteessentials.api.EconomyAPI`:
@@ -344,6 +304,46 @@ EconomyAPI.getBalance(playerUUID);
 EconomyAPI.withdraw(playerUUID, amount);
 EconomyAPI.deposit(playerUUID, amount);
 ```
+
+### How do I use an external economy plugin?
+
+Set `useExternalEconomy: true` in the economy config. This requires VaultUnlocked and another economy plugin (like Ecotale) to be installed.
+
+## Mail System
+
+### How does the mail system work?
+
+Players can send mail to each other even when offline:
+- `/mail send <player> <message>` - Send mail
+- `/mail` or `/mail list` - View your mail
+- `/mail read [number]` - Read a specific message
+- `/mail clear` - Delete all mail
+
+### Is there spam protection?
+
+Yes, there's a configurable cooldown between sending mail to the same player (default: 30 seconds).
+
+### What's the mailbox limit?
+
+Default is 50 messages per player. Configure with `mail.maxMailPerPlayer`.
+
+## PlayTime Rewards
+
+### How do I set up playtime rewards?
+
+1. Enable in config: `"playTimeRewards": { "enabled": true }`
+2. Edit `playtime_rewards.json` to define rewards
+3. Reload with `/ee reload`
+
+### Can rewards run LuckPerms commands?
+
+Yes! Rewards can execute LuckPerms commands like:
+- `lp user {player} group set vip`
+- `lp user {player} promote ranks`
+
+### Will existing players get catch-up rewards?
+
+By default, no. The `onlyCountNewPlaytime` option prevents a flood of rewards when enabling the system on an existing server.
 
 ## Aliases
 
@@ -369,13 +369,83 @@ Edit `aliases.json` and add `"silent": true`:
 }
 ```
 
-### Why does my alias show "no permission" even though it's silent?
-
-Silent mode only suppresses success messages. Error messages (no permission, warp not found, etc.) always show so players know why nothing happened.
-
 ### Can I chain multiple commands in an alias?
 
 Yes, use `;` to separate commands:
 ```
 /alias create prep warp spawn; heal; fly
 ```
+
+## Vanish
+
+### How does vanish work?
+
+`/vanish` hides you from other players:
+- Hidden from player list
+- Hidden from world map
+- Fake leave message sent
+- Persists across reconnects (configurable)
+
+### Do vanished players show join/quit messages?
+
+By default, no. Real join/quit messages are suppressed for vanished players, and fake messages are sent when toggling vanish.
+
+## Chat Formatting
+
+### How do I customize chat formats per group?
+
+Edit the `chatFormat` section in config.json:
+```json
+"chatFormat": {
+  "enabled": true,
+  "groupFormats": {
+    "Admin": "&c[Admin] {player}&r: {message}",
+    "VIP": "&6[VIP] {player}&r: {message}"
+  }
+}
+```
+
+### Can players use colors in chat?
+
+By default, no. Enable with `allowPlayerColors: true` in the chatFormat config, or give players the `eliteessentials.chat.color` permission.
+
+### What color codes are supported?
+
+- Standard: `&0-9`, `&a-f`
+- Formatting: `&l` (bold), `&o` (italic), `&r` (reset)
+- Hex colors: `&#RRGGBB` (e.g., `&#FF5500`)
+
+## Troubleshooting
+
+### Commands are not registering
+
+Check server logs for registration errors. Common causes:
+- Conflicting command names with other mods
+- Missing dependencies
+- Corrupted JAR file
+
+### Players cannot use commands but admins can
+
+This usually means:
+- The command is disabled (admins bypass this)
+- In Advanced Mode, players lack the permission node
+
+### Server crashes on startup
+
+1. Check for full error stack trace in logs
+2. Verify Hytale server version compatibility
+3. Try removing other mods to isolate the issue
+4. Re-download EliteEssentials in case of corruption
+
+### High memory usage
+
+For servers with many players:
+- Per-player data files help reduce memory usage
+- Consider reducing `back.maxHistory`
+- Periodically clean up inactive player data
+
+## Feature Requests
+
+### How do I request a new feature?
+
+Open an issue on the [GitHub repository](https://github.com/EliteScouter/EliteEssentials/issues) with the "feature request" label.
