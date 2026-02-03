@@ -20,7 +20,9 @@ Use `&#RRGGBB` for precise colors. Example: `&#FF5500` for orange.
 - Mix with standard codes: `&#FF0000Red &aGreen &#0000FFBlue`
 
 **Formatting:**
-`&l` Bold, `&o` Italic, `&r` Reset (back to normal)
+`&l` Bold, `&r` Reset (back to normal)
+
+> **Note:** Only `&l` (bold) works in Hytale chat. Other formatting codes like `&o` (italic), `&m` (strikethrough), and `&n` (underline) are not supported by Hytale's chat system.
 
 **Examples:**
 - `&cRed text` - Red text
@@ -104,8 +106,9 @@ Use `&` followed by a code for colors and formatting:
 | `&e` | Yellow | `#FFFF55` | `&eYellow text` |
 | `&f` | White | `#FFFFFF` | `&fWhite text` |
 | `&l` | Bold | - | `&lBold text` |
-| `&o` | Italic | - | `&oItalic text` |
 | `&r` | Reset | - | `&cRed&r Normal` |
+
+> **Note:** Only `&l` (bold) and `&r` (reset) work for formatting. Italic (`&o`), strikethrough (`&m`), and underline (`&n`) are not supported by Hytale's chat system.
 | `&#RRGGBB` | Hex Color | Any | `&#FF5500Orange text` |
 
 **Hex Color Support (NEW!):**
@@ -273,7 +276,7 @@ By default, only admins can use color codes and formatting in their chat message
 ```
 
 - `allowPlayerColors` - When `true`, all players can use color codes (`&a`, `&c`, etc.) in chat
-- `allowPlayerFormatting` - When `true`, all players can use formatting codes (`&l`, `&o`) in chat
+- `allowPlayerFormatting` - When `true`, all players can use formatting codes (`&l` bold) in chat
 
 **Permission-Based Control (Advanced Mode):**
 In advanced permission mode, you can grant these permissions to specific players or groups:
