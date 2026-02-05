@@ -230,6 +230,39 @@ When LuckPerms is installed, the chat formatting system automatically:
 3. Selects the highest priority group that has a format defined
 4. Falls back to simple permission system if no LuckPerms groups match
 
+### LuckPerms Placeholders
+
+EliteEssentials supports LuckPerms placeholders in chat formats, allowing you to display prefixes, suffixes, and group names set in LuckPerms:
+
+| Placeholder | Alias | Description |
+|-------------|-------|-------------|
+| `%luckperms_prefix%` | `{prefix}` | Player's LuckPerms prefix |
+| `%luckperms_suffix%` | `{suffix}` | Player's LuckPerms suffix |
+| `%luckperms_primary_group%` | `{group}` | Player's primary group name |
+
+**Setting Prefixes/Suffixes in LuckPerms:**
+```
+/lp group admin meta setprefix 100 "&c[Admin] "
+/lp group vip meta setprefix 50 "&6[VIP] "
+/lp group admin meta setsuffix 100 " &7(Staff)"
+```
+
+**Using Placeholders in Chat Format:**
+```json
+"groupFormats": {
+  "admin": "{prefix}{player}{suffix}&r: {message}",
+  "vip": "{prefix}&e{player}&r: {message}",
+  "default": "&7{player}&r: {message}"
+}
+```
+
+**Result Examples:**
+- Admin player: `[Admin] Steve (Staff): Hello!`
+- VIP player: `[VIP] Steve: Hello!`
+- Default player: `Steve: Hello!`
+
+This approach lets you manage all your prefixes/suffixes in LuckPerms while EliteEssentials handles the chat formatting. Changes to LuckPerms prefixes take effect immediately without needing to edit EliteEssentials config.
+
 ### Example LuckPerms Setup
 
 If you have these LuckPerms groups:

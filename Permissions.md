@@ -95,6 +95,8 @@ eliteessentials
 │   │   ├── limit
 │   │   │   ├── <number>            # Max homes (e.g., limit.5)
 │   │   │   └── unlimited           # Unlimited homes
+│   │   ├── warmup
+│   │   │   └── <seconds>           # Custom warmup (e.g., warmup.5)
 │   │   └── bypass
 │   │       ├── cooldown            # Bypass home cooldown
 │   │       └── warmup              # Bypass home warmup
@@ -115,6 +117,8 @@ eliteessentials
 │   │   ├── tphere                  # /tphere command (Admin)
 │   │   ├── cooldown
 │   │   │   └── <cmd>.<seconds>     # Custom cooldown per command
+│   │   ├── warmup
+│   │   │   └── <cmd>.<seconds>     # Custom warmup per command
 │   │   └── bypass
 │   │       ├── cooldown            # Bypass all tp cooldowns
 │   │       │   ├── rtp             # Bypass RTP cooldown
@@ -135,6 +139,8 @@ eliteessentials
 │   │   ├── limit
 │   │   │   ├── <number>            # Max warps player can create
 │   │   │   └── unlimited           # Unlimited warp creation
+│   │   ├── warmup
+│   │   │   └── <seconds>           # Custom warmup (e.g., warmup.3)
 │   │   └── bypass
 │   │       ├── cooldown            # Bypass warp cooldown
 │   │       └── warmup              # Bypass warp warmup
@@ -144,6 +150,8 @@ eliteessentials
 │   │   ├── set                     # /setspawn command (Admin)
 │   │   ├── protection
 │   │   │   └── bypass              # Bypass spawn protection
+│   │   ├── warmup
+│   │   │   └── <seconds>           # Custom warmup (e.g., warmup.3)
 │   │   └── bypass
 │   │       ├── cooldown            # Bypass spawn cooldown
 │   │       └── warmup              # Bypass spawn warmup
@@ -260,6 +268,7 @@ eliteessentials
 | `eliteessentials.command.home.limit.unlimited` | Unlimited homes |
 | `eliteessentials.command.home.bypass.cooldown` | Bypass home command cooldown |
 | `eliteessentials.command.home.bypass.warmup` | Bypass home command warmup |
+| `eliteessentials.command.home.warmup.<seconds>` | Set custom home warmup |
 
 Home Limits: Common values are 1, 3, 5, 10, 20, unlimited
 
@@ -285,6 +294,7 @@ Home Limits: Common values are 1, 3, 5, 10, 20, unlimited
 | `eliteessentials.command.tp.bypass.warmup` | Bypass all teleport warmups |
 | `eliteessentials.command.tp.bypass.warmup.rtp` | Bypass RTP warmup specifically |
 | `eliteessentials.command.tp.cooldown.<cmd>.<seconds>` | Set custom cooldown per command |
+| `eliteessentials.command.tp.warmup.<cmd>.<seconds>` | Set custom warmup per command |
 
 ### Warp Commands
 
@@ -302,6 +312,7 @@ Home Limits: Common values are 1, 3, 5, 10, 20, unlimited
 | `eliteessentials.command.warp.limit.unlimited` | Unlimited warp creation |
 | `eliteessentials.command.warp.bypass.cooldown` | Bypass warp cooldown |
 | `eliteessentials.command.warp.bypass.warmup` | Bypass warp warmup |
+| `eliteessentials.command.warp.warmup.<seconds>` | Set custom warp warmup |
 
 Warp Permission System:
 - `warp.list` - Can see the warp list/GUI
@@ -317,6 +328,7 @@ Warp Permission System:
 | `eliteessentials.command.spawn.protection.bypass` | Bypass spawn protection |
 | `eliteessentials.command.spawn.bypass.cooldown` | Bypass spawn cooldown |
 | `eliteessentials.command.spawn.bypass.warmup` | Bypass spawn warmup |
+| `eliteessentials.command.spawn.warmup.<seconds>` | Set custom spawn warmup |
 
 ### Kit Commands
 
@@ -357,6 +369,7 @@ Warp Permission System:
 | `eliteessentials.command.misc.clearinv` | Use /clearinv to clear inventory (Admin) |
 | `eliteessentials.command.misc.clearinv.bypass.cooldown` | Bypass clearinv cooldown |
 | `eliteessentials.command.misc.clearinv.cooldown.<seconds>` | Set custom clearinv cooldown |
+| `eliteessentials.command.misc.clearchat` | Use /clearchat to clear chat (Admin) |
 | `eliteessentials.command.misc.repair` | Use /repair to repair items (Admin) |
 | `eliteessentials.command.misc.repair.all` | Use /repair all to repair all items |
 | `eliteessentials.command.misc.repair.bypass.cooldown` | Bypass repair cooldown |
@@ -439,6 +452,30 @@ eliteessentials.cost.rtp.100      # /rtp costs 100
 eliteessentials.cost.warp.0       # /warp is free
 eliteessentials.cost.spawn.10     # /spawn costs 10
 ```
+
+### Permission-Based Warmups
+
+Set different warmup times per group using permissions. The lowest matching warmup wins.
+
+| Permission | Description |
+|------------|-------------|
+| `eliteessentials.command.home.warmup.<seconds>` | Set /home warmup |
+| `eliteessentials.command.spawn.warmup.<seconds>` | Set /spawn warmup |
+| `eliteessentials.command.warp.warmup.<seconds>` | Set /warp warmup |
+| `eliteessentials.command.tp.warmup.rtp.<seconds>` | Set /rtp warmup |
+| `eliteessentials.command.tp.warmup.back.<seconds>` | Set /back warmup |
+| `eliteessentials.command.tp.warmup.tpa.<seconds>` | Set /tpa warmup |
+| `eliteessentials.command.tp.warmup.tpahere.<seconds>` | Set /tpahere warmup |
+
+Examples:
+```
+eliteessentials.command.home.warmup.0        # VIPs get instant /home
+eliteessentials.command.home.warmup.5        # Regular players wait 5s
+eliteessentials.command.tp.warmup.rtp.10     # /rtp has 10s warmup
+eliteessentials.command.spawn.warmup.0       # Instant /spawn
+```
+
+Note: Warmup permissions require LuckPerms. The lowest value found wins (most favorable to player).
 
 ## Recommended Permission Sets
 

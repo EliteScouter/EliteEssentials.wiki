@@ -45,6 +45,7 @@ This page documents all commands available in EliteEssentials.
 | `/eehelp` | Show available commands | Everyone |
 | `/seen <player>` | View player info | Everyone |
 | `/broadcast <message>` | Broadcast to all players | Admin |
+| `/clearchat` | Clear chat for all players | Admin |
 | `/clearinv` | Clear all inventory items | Admin |
 | `/top` | Teleport to highest block | Admin |
 | `/god` | Toggle invincibility | Admin |
@@ -453,6 +454,7 @@ Send a message to a private chat channel.
 - `/gc Hello team!` - Send to your primary chat (or only chat)
 - `/gc admin Need help with a griefer` - Send to a specific chat you have access to
 - `/g trade WTS Diamond Sword 500g` - Send to trade chat using the /g alias
+- `/gc local Anyone nearby?` - Send to a range-limited local chat
 
 **Aliases:** `/groupchat`, `/gchat`, `/g`
 
@@ -460,6 +462,7 @@ Send a message to a private chat channel.
 - Messages are only visible to players who have access to the same chat channel
 - If you have access to multiple chats, you can specify which chat to use
 - If you only have access to one chat, you don't need to specify it
+- Range-limited chats only send to players within the specified block distance
 
 **Chat Channel Types:**
 
@@ -474,6 +477,13 @@ Send a message to a private chat channel.
    - Useful for cross-group chats like "Trade" or "Help"
    - Example: Trade chat accessible to anyone with `eliteessentials.chat.trade`
 
+3. Range-limited chats (`range: <blocks>`)
+   - Only players within the specified block range can see messages
+   - Perfect for RP servers with local/say chat channels
+   - Players must be in the same world to receive messages
+   - Range is calculated in 3D (includes vertical distance)
+   - Example: Local chat with 50 block range for nearby players only
+
 ### /chats
 
 List all chat channels you have access to.
@@ -483,15 +493,16 @@ List all chat channels you have access to.
 
 **Behavior:**
 - Shows all chats you can use (both group-based and permission-based)
-- Displays chat name, display name, prefix, and type
+- Displays chat name, display name, prefix, type, and range (if limited)
 - Helpful for seeing which chats are available to you
 
 **Example Output:**
 ```
-=== Your Chat Channels (3) ===
+=== Your Chat Channels (4) ===
 [ADMIN] admin - Admin Chat [group]
 [STAFF] staff - Staff Chat [group]
 [TRADE] trade - Trade Chat [permission]
+[LOCAL] local - Local Chat [permission] (50 blocks)
 Use /gc [chat] <message> or /g [chat] <message> to chat.
 ```
 
@@ -503,6 +514,7 @@ Chat channels are configured in `groupchat.json`. Each chat can have:
 - `color` - Hex color for the prefix (e.g., "#f85149")
 - `enabled` - Whether this chat is active
 - `requiresGroup` - `true` for group-based, `false` for permission-based
+- `range` - Block range limit (null or 0 = unlimited, positive = limited)
 
 **Example groupchat.json:**
 ```json
@@ -522,9 +534,26 @@ Chat channels are configured in `groupchat.json`. Each chat can have:
     "color": "#f0c674",
     "enabled": true,
     "requiresGroup": false
+  },
+  {
+    "groupName": "local",
+    "displayName": "Local Chat",
+    "prefix": "[LOCAL]",
+    "color": "#8b949e",
+    "enabled": true,
+    "requiresGroup": false,
+    "range": 50
   }
 ]
 ```
+
+**Range-Limited Chat Setup (for RP servers):**
+To create a local/say chat where only nearby players can see messages:
+
+1. Add the chat to `groupchat.json` with `"range": 50` (or your desired block distance)
+2. Set `"requiresGroup": false` and grant `eliteessentials.chat.local` permission
+3. Players within 50 blocks of the sender will see the message
+4. Players in different worlds or outside the range won't see it
 
 **Permission-Based Chat Setup:**
 To create a chat like "Trade" that anyone can access with a permission:
@@ -716,6 +745,23 @@ Clear all items from your inventory.
 - Shows count of items cleared
 - Cannot be undone - use with caution!
 - Admin only
+
+### /clearchat
+
+Clear chat for all online players.
+
+**Usage:**
+- `/clearchat` - Clear chat for everyone
+
+**Aliases:** `/cc`
+
+**Behavior:**
+- Sends blank lines to clear the chat window for all players
+- Displays a configurable message after clearing (default: "Chat has been cleared by an administrator.")
+- Useful for clearing inappropriate content or starting fresh
+- Admin only
+
+**Permission:** `eliteessentials.command.misc.clearchat`
 
 ## Utility Commands
 

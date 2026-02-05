@@ -51,11 +51,14 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 
 ### Chat & Communication
 - **Group-Based Chat Formatting** - Customize chat appearance by player group with priority system
-- **Group Chat Channels** - Private chat channels for groups or permission-based access
+- **LuckPerms Prefix/Suffix** - Display LuckPerms prefixes and suffixes in chat with `{prefix}`, `{suffix}`, `{group}` placeholders
+- **PlaceholderAPI Integration** - Use placeholders from other plugins, and provide EE placeholders to other plugins
+- **Group Chat Channels** - Private chat channels for groups, permission-based access, or range-limited proximity chat
 - **Join Messages** - Customizable join messages with first-join tracking
 - **Quit Messages** - Customizable leave messages
-- **Death Messages** - Customizable death messages with killer and cause information
+- **Death Messages** - Customizable death messages with killer and cause information (fully configurable in messages.json)
 - **Player Colors** - Optional color code support in player chat
+- **Clear Chat** - Admin command to clear chat for all players (`/clearchat`)
 
 ### Economy System (Optional)
 - **Wallet** - View and manage player balances

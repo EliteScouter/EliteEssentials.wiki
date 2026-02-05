@@ -278,6 +278,36 @@ Set different costs per group (lowest value wins):
 
 Supported commands: home, sethome, spawn, warp, back, rtp, tpa, tpahere
 
+### Permission-Based Warmups
+
+Set different warmup times per group (lowest value wins):
+
+```
+# Default players: 5 second home warmup
+/lp group default permission set eliteessentials.command.home.warmup.5 true
+
+# VIP players: instant home teleport
+/lp group vip permission set eliteessentials.command.home.warmup.0 true
+
+# Default players: 10 second RTP warmup
+/lp group default permission set eliteessentials.command.tp.warmup.rtp.10 true
+
+# VIP players: 3 second RTP warmup
+/lp group vip permission set eliteessentials.command.tp.warmup.rtp.3 true
+
+# Premium players: bypass all warmups
+/lp group premium permission set eliteessentials.command.tp.bypass.warmup true
+```
+
+Supported warmup permissions:
+- `eliteessentials.command.home.warmup.<seconds>` - /home warmup
+- `eliteessentials.command.spawn.warmup.<seconds>` - /spawn warmup
+- `eliteessentials.command.warp.warmup.<seconds>` - /warp warmup
+- `eliteessentials.command.tp.warmup.rtp.<seconds>` - /rtp warmup
+- `eliteessentials.command.tp.warmup.back.<seconds>` - /back warmup
+- `eliteessentials.command.tp.warmup.tpa.<seconds>` - /tpa warmup
+- `eliteessentials.command.tp.warmup.tpahere.<seconds>` - /tpahere warmup
+
 ## Chat Channel Permissions
 
 For permission-based chat channels (not group-based):
@@ -303,6 +333,7 @@ eliteessentials.command.home.sethome       # /sethome
 eliteessentials.command.home.delhome       # /delhome
 eliteessentials.command.home.homes         # /homes (GUI)
 eliteessentials.command.home.limit.<n>     # Max homes (1, 3, 5, 10, 20, unlimited)
+eliteessentials.command.home.warmup.<seconds>  # Custom warmup
 eliteessentials.command.home.bypass.cooldown
 eliteessentials.command.home.bypass.warmup
 ```
@@ -326,6 +357,7 @@ eliteessentials.command.tp.bypass.cooldown.back
 eliteessentials.command.tp.bypass.cooldown.tpa
 eliteessentials.command.tp.bypass.warmup.rtp
 eliteessentials.command.tp.cooldown.<cmd>.<seconds>
+eliteessentials.command.tp.warmup.<cmd>.<seconds>
 ```
 
 ### Warp Commands
@@ -341,6 +373,7 @@ eliteessentials.command.warp.setperm       # /warpsetperm (Admin)
 eliteessentials.command.warp.setdesc       # /warpsetdesc (Admin)
 eliteessentials.command.warp.limit.<n>     # Max warps player can create
 eliteessentials.command.warp.limit.unlimited
+eliteessentials.command.warp.warmup.<seconds>  # Custom warmup
 eliteessentials.command.warp.bypass.cooldown
 eliteessentials.command.warp.bypass.warmup
 ```
@@ -351,6 +384,7 @@ eliteessentials.command.warp.bypass.warmup
 eliteessentials.command.spawn.use          # /spawn
 eliteessentials.command.spawn.set          # /setspawn (Admin)
 eliteessentials.command.spawn.protection.bypass  # Build in spawn area
+eliteessentials.command.spawn.warmup.<seconds>   # Custom warmup
 eliteessentials.command.spawn.bypass.cooldown
 eliteessentials.command.spawn.bypass.warmup
 ```

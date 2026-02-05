@@ -318,6 +318,15 @@ Stores group chat channel configurations.
     "color": "#f0c674",
     "enabled": true,
     "requiresGroup": false
+  },
+  {
+    "groupName": "local",
+    "displayName": "Local Chat",
+    "prefix": "[LOCAL]",
+    "color": "#8b949e",
+    "enabled": true,
+    "requiresGroup": false,
+    "range": 50
   }
 ]
 ```
@@ -329,6 +338,7 @@ Stores group chat channel configurations.
 - `color` - Hex color for the prefix
 - `enabled` - Whether this chat is active
 - `requiresGroup` - `true` for LuckPerms group-based, `false` for permission-based
+- `range` - Block range limit for proximity chat (null or 0 = unlimited, positive = limited)
 
 ### autobroadcast.json
 

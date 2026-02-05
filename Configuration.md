@@ -279,7 +279,9 @@ The highest limit from the player's permissions is used.
 ```json
 "sleep": {
   "enabled": true,
-  "sleepPercentage": 50
+  "sleepPercentage": 50,
+  "nightStartHour": 19.5,
+  "morningHour": 5.5
 }
 ```
 
@@ -287,6 +289,18 @@ The highest limit from the player's permissions is used.
 |--------|------|---------|-------------|
 | `enabled` | boolean | `true` | Enable/disable sleep percentage feature |
 | `sleepPercentage` | int | `50` | Percentage of players needed to skip night (0-100) |
+| `nightStartHour` | double | `19.5` | Hour when players can start sleeping (19.5 = 7:30 PM) |
+| `morningHour` | double | `5.5` | Hour when players wake up (5.5 = 5:30 AM) |
+
+**Custom Sleep Times:**
+
+The `nightStartHour` and `morningHour` options use 24-hour format with decimal support for minutes:
+- `19.5` = 7:30 PM (default night start, matches Hytale)
+- `20.0` = 8:00 PM
+- `5.5` = 5:30 AM (default morning)
+- `6.0` = 6:00 AM
+
+Note: The client-side message "You may sleep starting at X" is controlled by Hytale based on the game's world config and cannot be changed by plugins. The actual sleep functionality will use your configured times.
 
 ### Death Messages
 

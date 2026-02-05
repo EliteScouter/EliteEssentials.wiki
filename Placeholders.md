@@ -2,6 +2,43 @@
 
 EliteEssentials supports placeholders in all configurable messages. This allows for dynamic, context-aware messages and full localization support.
 
+## PlaceholderAPI Integration
+
+EliteEssentials integrates with PlaceholderAPI (PAPI) for Hytale, allowing cross-plugin placeholder support.
+
+### Using External Placeholders
+
+When PlaceholderAPI is installed, you can use placeholders from other plugins in your chat format:
+
+```json
+"groupFormats": {
+  "default": "{prefix}{player}{suffix}&r: {message} &7[%vault_eco_balance%]"
+}
+```
+
+Config option: `chatFormat.placeholderapi` (default: true) - Toggle PAPI processing
+
+### EliteEssentials Placeholders for Other Plugins
+
+Other plugins can use these EliteEssentials placeholders:
+
+| Placeholder | Description |
+|-------------|-------------|
+| `%eliteessentials_balance%` | Player's wallet balance |
+| `%eliteessentials_economy_enabled%` | Whether economy is enabled |
+| `%eliteessentials_currency_name%` | Currency name |
+| `%eliteessentials_god%` | Whether player is in god mode |
+| `%eliteessentials_vanished%` | Whether player is vanished |
+| `%eliteessentials_homes_num%` | Number of homes player has |
+| `%eliteessentials_homes_max%` | Max homes player can have |
+| `%eliteessentials_homes_names%` | Comma-separated list of home names |
+| `%eliteessentials_all_kits_num%` | Total number of kits |
+| `%eliteessentials_allowed_kits_names%` | Kits player can access |
+| `%eliteessentials_kit_<id>_cooldown%` | Cooldown remaining for a kit |
+| `%eliteessentials_all_warps_num%` | Total number of warps |
+| `%eliteessentials_allowed_warps_names%` | Warps player can access |
+| `%eliteessentials_warp_<name>_coords%` | Coordinates of a warp |
+
 ## Using Placeholders
 
 Placeholders are wrapped in curly braces: `{placeholder}`
@@ -48,9 +85,35 @@ Example:
 | `{server}` | Server name | `My Server` |
 | `{playercount}` | Online players | `15` |
 | `{speed}` | Fly speed | `50` |
-| `{group}` | Group name | `Admin` |
+| `{group}` | Group name / LuckPerms primary group | `Admin` |
 | `{groups}` | Available groups | `admin, vip` |
 | `{description}` | Warp description | `Welcome!` |
+| `{prefix}` | LuckPerms prefix | `[Admin] ` |
+| `{suffix}` | LuckPerms suffix | ` (Staff)` |
+
+### LuckPerms Placeholders (Chat Format Only)
+
+These placeholders work in chat format strings and require LuckPerms:
+
+| Placeholder | Alias | Description |
+|-------------|-------|-------------|
+| `%luckperms_prefix%` | `{prefix}` | Player's LuckPerms prefix |
+| `%luckperms_suffix%` | `{suffix}` | Player's LuckPerms suffix |
+| `%luckperms_primary_group%` | `{group}` | Player's primary group |
+
+**Example chat format using LuckPerms placeholders:**
+```json
+"groupFormats": {
+  "admin": "{prefix}{player}{suffix}&r: {message}",
+  "default": "&7{player}&r: {message}"
+}
+```
+
+**Setting prefixes in LuckPerms:**
+```
+/lp group admin meta setprefix 100 "&c[Admin] "
+/lp group vip meta setsuffix 50 " &6[VIP]"
+```
 
 ## Complete Message Reference
 
