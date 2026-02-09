@@ -175,6 +175,24 @@ Stores kit definitions.
         "quantity": 16,
         "slot": "storage"
       }
+    ],
+    "commands": []
+  },
+  {
+    "id": "vip",
+    "name": "VIP Kit",
+    "cooldownSeconds": 3600,
+    "oneTime": false,
+    "items": [
+      {
+        "itemId": "hytale:diamond_sword",
+        "quantity": 1,
+        "slot": "hotbar"
+      }
+    ],
+    "commands": [
+      "eco add {player} 500",
+      "lp user {player} group add vip"
     ]
   }
 ]
@@ -187,6 +205,7 @@ Stores kit definitions.
 - `cooldownSeconds` - Time between claims (0 = no cooldown)
 - `oneTime` - If true, can only be claimed once ever
 - `items` - Array of items in the kit
+- `commands` - Array of commands to execute on claim (optional, supports `{player}` and `%player%` placeholders, runs as console)
 
 ### aliases.json
 

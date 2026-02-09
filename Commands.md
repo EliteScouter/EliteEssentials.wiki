@@ -373,6 +373,26 @@ Open the kit selection GUI or claim a specific kit directly.
 - One-time kits - Can only be claimed once per player ever
 - Starter kit - Named "Starter", auto-given to new players on first join
 
+**Kit Commands:**
+Kits can execute server commands when claimed. Add a `commands` list to any kit in `kits.json`:
+- Commands run as console with full permissions
+- Supports `{player}` and `%player%` placeholders (replaced with the claiming player's name)
+- Works with ANY registered server command, including commands from other mods
+- Commands execute from all claim paths: `/kit <name>`, the kit GUI, and starter kits on first join
+
+Example `kits.json` with commands:
+```json
+{
+  "id": "vip",
+  "displayName": "VIP Kit",
+  "commands": [
+    "eco add {player} 500",
+    "lp user {player} group add vip",
+    "broadcast {player} claimed the VIP kit!"
+  ]
+}
+```
+
 **NPC Integration:**
 The `/kit <name>` syntax is designed to work with NPCs. Assign `/kit knight` to an NPC's command and players can receive kits by interacting with the NPC. The command checks the player's permissions, not the NPC's.
 

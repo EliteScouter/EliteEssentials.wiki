@@ -32,7 +32,7 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 - **Top** - Teleport to the highest block at your position
 
 ### Server Utilities
-- **Kit System** - Configurable item kits with clickable GUI, cooldowns, and one-time restrictions
+- **Kit System** - Configurable item kits with clickable GUI, cooldowns, one-time restrictions, and command execution on claim
 - **God Mode** - Toggle invincibility for admins
 - **Heal** - Restore full health
 - **Flight** - Toggle creative flight with adjustable speed (`/fly` and `/flyspeed`)

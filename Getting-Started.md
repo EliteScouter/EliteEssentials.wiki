@@ -121,6 +121,11 @@ Hold the items you want new players to receive, then:
 
 This creates a one-time kit that new players automatically receive on first join.
 
+You can also add commands to kits by editing `kits.json` directly. Add a `"commands"` array to run server commands when the kit is claimed:
+```json
+"commands": ["eco add {player} 100", "broadcast Welcome {player}!"]
+```
+
 ### 4. Configure MOTD
 
 Edit `mods/EliteEssentials/motd.json` to customize your welcome message:
