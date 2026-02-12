@@ -683,12 +683,14 @@ Broadcasts are configured in `mods/EliteEssentials/autobroadcast.json`:
       "random": false,
       "requirePlayers": true,
       "messages": [
-        "&5&l[Discord]&7 - Join us!\n&bhttps://discord.gg/YourInvite"
+        "&5&l[Discord]&7 - Join us!\n&7Join: &b[CLICK HERE](https://discord.gg/YourInvite)"
       ]
     }
   ]
 }
 ```
+
+Messages support color codes, labeled links (`[text](url)`), and `\n` for multi-line.
 
 ### Command Aliases
 

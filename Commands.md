@@ -597,6 +597,7 @@ Display the Message of the Day.
 - Shows the MOTD configured in `motd.json`
 - Supports color codes (`&a`, `&c`, `&l`, `&o`, `&r`)
 - Automatically detects and makes URLs clickable
+- Supports labeled links: `[display text](https://url)` for clickable text
 - Supports placeholders: `{player}`, `{server}`, `{world}`, `{playercount}`
 - Can be configured to auto-display on player join
 
@@ -632,6 +633,7 @@ Display the server rules.
 **Behavior:**
 - Shows the rules configured in `rules.json`
 - Supports color codes for attractive formatting
+- Supports labeled links: `[display text](https://url)` for clickable text
 - Fully customizable content
 
 **Configuration:**
@@ -668,6 +670,7 @@ Display the server's discord information with clickable invite link.
 - Shows the discord info configured in `discord.json`
 - Supports color codes for attractive formatting
 - URLs are automatically made clickable
+- Supports labeled links: `[display text](https://url)` for clickable text
 - Fully customizable content
 
 **Configuration:**
@@ -687,6 +690,7 @@ Broadcast a message to all online players.
 **Behavior:**
 - Message is sent to all online players
 - Supports color codes (`&a`, `&c`, `&l`, `&o`, `&r`)
+- Supports labeled links: `[display text](https://url)` for clickable text
 - Displayed with `[BROADCAST]` prefix (customizable in config)
 - Admin only
 

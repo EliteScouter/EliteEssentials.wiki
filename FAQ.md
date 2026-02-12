@@ -414,6 +414,17 @@ By default, no. Enable with `allowPlayerColors: true` in the chatFormat config, 
 - Standard: `&0-9`, `&a-f`
 - Formatting: `&l` (bold), `&o` (italic), `&r` (reset)
 - Hex colors: `&#RRGGBB` (e.g., `&#FF5500`)
+- Labeled links: `[display text](https://url)` (e.g., `[DISCORD](https://discord.gg/invite)`)
+
+### How do I make clickable text that opens a URL?
+
+Use the labeled link syntax: `[display text](url)`
+
+For example, in your `discord.json`, `motd.json`, `rules.json`, `autobroadcast.json`, or `/broadcast` command:
+```
+&7Join our Discord: &b[CLICK HERE](https://discord.gg/yourlink)
+```
+This shows "CLICK HERE" in aqua as clickable text. When clicked, it opens the URL. Color codes work both outside and inside the brackets. Plain URLs like `https://discord.gg/xyz` are still auto-detected and clickable too.
 
 ## Troubleshooting
 

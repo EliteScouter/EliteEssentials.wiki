@@ -24,10 +24,19 @@ Use `&#RRGGBB` for precise colors. Example: `&#FF5500` for orange.
 
 > **Note:** Only `&l` (bold) works in Hytale chat. Other formatting codes like `&o` (italic), `&m` (strikethrough), and `&n` (underline) are not supported by Hytale's chat system.
 
+**Labeled Links (NEW!):**
+Use `[display text](url)` to create clickable text that opens a URL when clicked:
+- `[DISCORD](https://discord.gg/yourlink)` - Shows "DISCORD" as a clickable link
+- `&b[Click Here](https://example.com)` - Colored clickable text
+- `[&b&lClick Here](https://example.com)` - Color codes inside the display text work too
+
+This works everywhere color codes work: MOTD, rules, discord, autobroadcasts, broadcast command, join messages, and more. Plain URLs like `https://discord.gg/xyz` are still auto-detected and made clickable as before.
+
 **Examples:**
 - `&cRed text` - Red text
 - `&l&6Bold gold text` - Bold gold text
 - `&a[&lVIP&r&a] {player}` - Green VIP tag with bold VIP text
+- `&7Join us: &b[DISCORD](https://discord.gg/invite)` - Gray text with clickable aqua "DISCORD" link
 
 **Note:** Unicode symbols (★, ✦, →, etc.) are NOT supported in Hytale chat. Use only alphanumeric characters and basic punctuation.
 
@@ -399,9 +408,9 @@ Result: Bold dark red/red OWNER tag, dark red name, white message
 - [Permissions](Permissions) - Permission system documentation
 - [Placeholders](Placeholders) - All available placeholders
 
-## Where Else Can I Use Colors?
+## Where Else Can I Use Colors and Links?
 
-Color codes work in many places throughout EliteEssentials:
+Color codes and labeled links work in many places throughout EliteEssentials:
 
 ### MOTD (Message of the Day)
 Edit `mods/EliteEssentials/motd.json`:
@@ -411,6 +420,7 @@ Edit `mods/EliteEssentials/motd.json`:
   "&a&lWelcome to &c&lMyServer",
   "&7&l=====================================",
   "&fWe're glad you're here, &e{player}&f!",
+  "&7Check out our website: &b[WEBSITE](https://example.com)",
   "&aHave fun!"
 ]
 ```
@@ -423,15 +433,39 @@ Edit `mods/EliteEssentials/rules.json`:
   "&e1. &fBe respectful to all players",
   "&e2. &fNo cheating or hacking",
   "&e3. &fNo griefing or stealing",
-  "&e4. &fHave fun!"
+  "&e4. &fHave fun!",
+  "&7Full rules: &b[READ HERE](https://example.com/rules)"
 ]
 ```
 
+### Discord
+Edit `mods/EliteEssentials/discord.json`:
+```json
+[
+  "&b&l========================================",
+  "&e&l         JOIN OUR DISCORD!",
+  "&b&l========================================",
+  "&7Join our community: &b[CLICK HERE](https://discord.gg/yourlink)",
+  "&7Or use the link: &bhttps://discord.gg/yourlink"
+]
+```
+
+### Auto Broadcasts
+Edit `mods/EliteEssentials/autobroadcast.json`:
+```json
+{
+  "messages": [
+    "&5&l[Discord]&7 - Join our community!\n&7Join: &b[CLICK HERE](https://discord.gg/yourlink)",
+    "&6&l[Tip]&7 - Need help? Type &e/help"
+  ]
+}
+```
+
 ### Broadcast Messages
-Use color codes directly in the command:
+Use color codes and labeled links directly in the command:
 ```
 /broadcast &l&6Server restart in 5 minutes!
-/bc &cImportant: &fMaintenance tonight at 10 PM
+/bc &cImportant: &fCheck &b[OUR SITE](https://example.com) &ffor details
 ```
 
 ### Join Messages
