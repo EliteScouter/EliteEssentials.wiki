@@ -58,6 +58,8 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/list` | Everyone |
 | `/eehelp` | Everyone |
 | `/seen <player>` | Everyone |
+| `/joindate [player]` | Everyone |
+| `/playtime [player]` | Everyone |
 | `/broadcast <message>` | Admin |
 | `/clearinv` | Admin |
 | `/top` | Admin |
@@ -77,6 +79,12 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/sendmessage` | Admin |
 | `/mail` | Everyone |
 | `/mail send` | Everyone |
+| `/ignore <player>` | Everyone |
+| `/ignore list` | Everyone |
+| `/unignore <player>` | Everyone |
+| `/unignore all` | Everyone |
+| `/mute <player> [reason]` | Admin |
+| `/unmute <player>` | Admin |
 | `/alias` | Admin |
 | `/eliteessentials reload` | Admin |
 
@@ -176,6 +184,10 @@ eliteessentials
 │   │   ├── list                    # /list command
 │   │   ├── eehelp                  # /eehelp command
 │   │   ├── seen                    # /seen command
+│   │   ├── joindate                # /joindate command
+│   │   │   └── others              # View other players' join date
+│   │   ├── playtime                # /playtime command
+│   │   │   └── others              # View other players' playtime
 │   │   ├── god                     # /god command (Admin)
 │   │   │   ├── bypass
 │   │   │   │   └── cooldown        # Bypass god cooldown
@@ -206,6 +218,9 @@ eliteessentials
 │   │   │       └── <seconds>       # Custom repair cooldown
 │   │   ├── vanish                  # /vanish command (Admin)
 │   │   └── sleeppercent            # /sleeppercent command (Admin)
+│   │
+│   ├── ignore                      # Ignore commands
+│   │   └── ignore                  # /ignore and /unignore commands
 │   │
 │   ├── economy                     # Economy commands
 │   │   ├── wallet                  # /wallet (own balance)
@@ -251,7 +266,9 @@ eliteessentials
     ├── reload                      # /eliteessentials reload
     ├── alias                       # /alias commands
     ├── sendmessage                 # /sendmessage command
-    └── rtp                         # /rtp <player> [world] (admin/console)
+    ├── rtp                         # /rtp <player> [world] (admin/console)
+    ├── mute                        # /mute command
+    └── unmute                      # /unmute command
 ```
 
 ## Complete Permission Reference (Advanced Mode)
@@ -355,6 +372,10 @@ Warp Permission System:
 | `eliteessentials.command.misc.list` | Use /list to see online players |
 | `eliteessentials.command.misc.eehelp` | Use /eehelp to see available commands |
 | `eliteessentials.command.misc.seen` | Use /seen to check player info |
+| `eliteessentials.command.misc.joindate` | Use /joindate to view own join date |
+| `eliteessentials.command.misc.joindate.others` | Use /joindate to view other players' join date |
+| `eliteessentials.command.misc.playtime` | Use /playtime to view own playtime |
+| `eliteessentials.command.misc.playtime.others` | Use /playtime to view other players' playtime |
 | `eliteessentials.command.misc.god` | Use /god to toggle invincibility (Admin) |
 | `eliteessentials.command.misc.god.bypass.cooldown` | Bypass god command cooldown |
 | `eliteessentials.command.misc.god.cooldown.<seconds>` | Set custom god cooldown |
@@ -376,6 +397,12 @@ Warp Permission System:
 | `eliteessentials.command.misc.repair.cooldown.<seconds>` | Set custom repair cooldown |
 | `eliteessentials.command.misc.sleeppercent` | Use /sleeppercent command (Admin) |
 | `eliteessentials.command.misc.vanish` | Use /vanish to toggle visibility (Admin) |
+
+### Ignore Commands
+
+| Permission | Description |
+|------------|-------------|
+| `eliteessentials.command.misc.ignore` | Use /ignore and /unignore commands |
 
 ### Chat Permissions
 
@@ -416,6 +443,8 @@ Note: The /eco command uses `eliteessentials.admin.*` permission.
 | `eliteessentials.admin.alias` | Use /alias commands |
 | `eliteessentials.admin.sendmessage` | Use /sendmessage command |
 | `eliteessentials.admin.rtp` | Use /rtp <player> [world] (admin/console) |
+| `eliteessentials.admin.mute` | Use /mute to mute players |
+| `eliteessentials.admin.unmute` | Use /unmute to unmute players |
 
 ### Cost Bypass Permissions
 
@@ -509,11 +538,14 @@ eliteessentials.command.misc.discord
 eliteessentials.command.misc.list
 eliteessentials.command.misc.eehelp
 eliteessentials.command.misc.seen
+eliteessentials.command.misc.joindate
+eliteessentials.command.misc.playtime
 eliteessentials.command.economy.wallet
 eliteessentials.command.economy.pay
 eliteessentials.command.economy.baltop
 eliteessentials.command.mail.use
 eliteessentials.command.mail.send
+eliteessentials.command.misc.ignore
 ```
 
 ### VIP Group (Add to Default)
@@ -543,7 +575,11 @@ eliteessentials.command.tp.bypass.cooldown
 eliteessentials.command.tp.bypass.warmup
 eliteessentials.command.warp.use
 eliteessentials.command.economy.wallet.others
+eliteessentials.command.misc.joindate.others
+eliteessentials.command.misc.playtime.others
 eliteessentials.command.home.limit.20
+eliteessentials.admin.mute
+eliteessentials.admin.unmute
 ```
 
 ### Admin Group

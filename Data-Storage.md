@@ -9,6 +9,7 @@ mods/
   EliteEssentials/
     config.json           - Configuration settings
     messages.json         - Customizable messages (localization)
+    mutes.json            - Server-wide mute data
     warps.json            - Server warp locations
     spawn.json            - Per-world spawn locations
     kits.json             - Kit definitions
@@ -74,7 +75,10 @@ Each player has their own data file stored by UUID. This contains all player-spe
       "read": false
     }
   ],
-  "playTimeRewardsClaimed": ["hourly_bonus", "100h_vip"]
+  "playTimeRewardsClaimed": ["hourly_bonus", "100h_vip"],
+  "ignoredPlayers": [
+    "6ba7b810-9dad-11d1-80b4-00c04fd430c8"
+  ]
 }
 ```
 
@@ -90,6 +94,7 @@ Each player has their own data file stored by UUID. This contains all player-spe
 - `kitClaims` - Map of kit ID to last claim timestamp
 - `mail` - Array of mail messages
 - `playTimeRewardsClaimed` - Array of claimed one-time reward IDs
+- `ignoredPlayers` - Array of UUIDs of players being ignored
 
 ### warps.json
 
@@ -231,6 +236,28 @@ Stores custom command aliases.
 - `command` is the command to execute (without leading /)
 - `permission` is `"everyone"`, `"op"`, or a custom permission node
 - `silent` when true, suppresses teleport confirmation messages
+
+### mutes.json
+
+Stores server-wide mute data. Managed by the `/mute` and `/unmute` commands.
+
+```json
+{
+  "550e8400-e29b-41d4-a716-446655440000": {
+    "playerName": "Steve",
+    "reason": "Spamming in chat",
+    "mutedBy": "EliteScouter",
+    "mutedAt": 1704067200000
+  }
+}
+```
+
+**Structure:**
+- Top-level keys are player UUIDs (the muted player)
+- `playerName` - The muted player's username
+- `reason` - Optional reason for the mute (may be null)
+- `mutedBy` - The admin who issued the mute
+- `mutedAt` - Unix timestamp when the mute was applied
 
 ### messages.json
 

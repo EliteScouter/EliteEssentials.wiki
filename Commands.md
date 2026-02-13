@@ -44,6 +44,14 @@ This page documents all commands available in EliteEssentials.
 | `/discord` | Display server discord info | Everyone |
 | `/eehelp` | Show available commands | Everyone |
 | `/seen <player>` | View player info | Everyone |
+| `/joindate [player]` | View first join date | Everyone |
+| `/playtime [player]` | View total play time | Everyone |
+| `/ignore <player>` | Ignore a player's messages | Everyone |
+| `/ignore list` | List ignored players | Everyone |
+| `/unignore <player>` | Stop ignoring a player | Everyone |
+| `/unignore all` | Stop ignoring all players | Everyone |
+| `/mute <player> [reason]` | Mute a player server-wide | Admin |
+| `/unmute <player>` | Unmute a player | Admin |
 | `/broadcast <message>` | Broadcast to all players | Admin |
 | `/clearchat` | Clear chat for all players | Admin |
 | `/clearinv` | Clear all inventory items | Admin |
@@ -755,6 +763,49 @@ Last Seen: Online now
 Play Time: 5h 23m
 ```
 
+### /joindate [player]
+
+View when a player first joined the server.
+
+**Usage:**
+- `/joindate` - View your own join date
+- `/joindate Steve` - View Steve's join date
+
+**Behavior:**
+- Without a player name, shows your own first join date
+- With a player name, shows that player's first join date (requires `.others` permission)
+- Displays formatted date (e.g., "Jan 15, 2026 at 14:30")
+- Works for both online and offline players
+- Everyone can use (viewing others requires separate permission)
+
+**Permissions:**
+- `eliteessentials.command.misc.joindate` - View your own join date
+- `eliteessentials.command.misc.joindate.others` - View other players' join date
+
+**Use Case:** Great for rank perks on non-pay-to-win servers. Grant `.joindate.others` to higher ranks so they can look up player info.
+
+### /playtime [player]
+
+View total play time on the server.
+
+**Usage:**
+- `/playtime` - View your own playtime
+- `/playtime Steve` - View Steve's playtime
+
+**Behavior:**
+- Without a player name, shows your own total playtime
+- With a player name, shows that player's total playtime (requires `.others` permission)
+- Includes current session time for accurate live totals
+- Formatted output (e.g., "2d 3h", "45m", "12s")
+- Works for both online and offline players
+- Everyone can use (viewing others requires separate permission)
+
+**Permissions:**
+- `eliteessentials.command.misc.playtime` - View your own playtime
+- `eliteessentials.command.misc.playtime.others` - View other players' playtime
+
+**Use Case:** Pairs well with `/joindate` and `/seen` for server rank perks. Grant `.playtime.others` to staff or higher ranks.
+
 ### /clearinv
 
 Clear all items from your inventory.
@@ -1133,6 +1184,77 @@ Send and receive mail from other players, even when they're offline.
   "maxMailPerPlayer": 50
 }
 ```
+
+## Ignore Commands
+
+### /ignore <player>
+
+Block a player's public and private messages.
+
+**Usage:**
+- `/ignore Steve` - Ignore Steve's messages
+- `/ignore list` - View all players you are currently ignoring
+
+**Behavior:**
+- Ignored players' public chat messages are hidden only for you (other players still see them)
+- Private messages (`/msg`) from ignored players are silently blocked (the sender sees it as "sent" but you don't receive it)
+- You cannot ignore yourself
+- Ignore data is stored in your player file and persists across server restarts
+- Everyone can use
+
+**Permissions:**
+- `eliteessentials.command.misc.ignore` - Use /ignore and /unignore commands
+
+### /unignore <player>
+
+Stop ignoring a player.
+
+**Usage:**
+- `/unignore Steve` - Stop ignoring Steve
+- `/unignore all` - Stop ignoring all players (reset your ignore list)
+
+**Behavior:**
+- Removes a player from your ignore list so you can see their messages again
+- `/unignore all` clears your entire ignore list and shows how many players were removed
+- Shows an error if you weren't ignoring the specified player
+- Everyone can use
+
+## Mute Commands (Admin)
+
+### /mute <player> [reason]
+
+Mute a player server-wide, preventing them from sending any messages.
+
+**Usage:**
+- `/mute Steve` - Mute Steve
+- `/mute Steve Spamming in chat` - Mute Steve with a reason
+
+**Behavior:**
+- Muted players cannot send public chat messages or private messages (`/msg`, `/reply`)
+- The muted player is notified that they have been muted
+- If a reason is provided, it is shown to the muted player
+- Mute data is stored in `mutes.json` and persists across server restarts
+- You cannot mute yourself
+- Admin only
+
+**Permissions:**
+- `eliteessentials.admin.mute` - Use /mute command
+
+### /unmute <player>
+
+Unmute a previously muted player.
+
+**Usage:**
+- `/unmute Steve` - Unmute Steve
+
+**Behavior:**
+- Removes the mute from the player, allowing them to send messages again
+- The unmuted player is notified that they have been unmuted (if online)
+- Shows an error if the player is not currently muted
+- Admin only
+
+**Permissions:**
+- `eliteessentials.admin.unmute` - Use /unmute command
 
 ## See Also
 

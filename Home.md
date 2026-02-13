@@ -47,7 +47,7 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 - **Auto Broadcast** - Automatic scheduled announcements with multi-line support
 - **Clear Inventory** - Clear all items from inventory (admin)
 - **Help Command** - `/eehelp` shows commands based on player permissions
-- **Player Info** - `/seen` shows player join date, last seen, and play time
+- **Player Info** - `/seen` shows player join date, last seen, and play time; `/joindate` and `/playtime` with separate self/others permissions
 
 ### Chat & Communication
 - **Group-Based Chat Formatting** - Customize chat appearance by player group with priority system

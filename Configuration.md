@@ -480,6 +480,70 @@ if (EconomyAPI.isEnabled()) {
 | `notifyOnLogin` | boolean | `true` | Show notification on login if player has unread mail |
 | `notifyDelaySeconds` | int | `3` | Delay before showing mail notification on login |
 
+### AFK
+
+```json
+"afk": {
+  "enabled": true,
+  "inactivityTimeoutMinutes": 5,
+  "broadcastAfk": true,
+  "showInTabList": true,
+  "excludeFromRewards": true
+}
+```
+
+### Join Date
+
+```json
+"joindate": {
+  "enabled": true
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the /joindate command |
+
+### Playtime
+
+```json
+"playtime": {
+  "enabled": true
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the /playtime command |
+
+### Ignore
+
+```json
+"ignore": {
+  "enabled": true
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the /ignore and /unignore commands |
+
+When enabled, players can use `/ignore <player>` to block public and private messages from specific players. Ignore data is stored per-player in `players/<uuid>.json`.
+
+### Mute
+
+```json
+"mute": {
+  "enabled": true
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the /mute and /unmute commands |
+
+When enabled, admins can use `/mute <player> [reason]` to prevent players from sending any messages (public chat and private messages). Mute data is stored server-wide in `mutes.json` and persists across restarts.
+
 ### PlayTime Rewards
 
 ```json
