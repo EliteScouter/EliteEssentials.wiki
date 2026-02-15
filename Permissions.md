@@ -62,6 +62,7 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/playtime [player]` | Everyone |
 | `/broadcast <message>` | Admin |
 | `/clearinv` | Admin |
+| `/trash` | Everyone |
 | `/top` | Admin |
 | `/god` | Admin |
 | `/heal` | Admin |
@@ -210,6 +211,11 @@ eliteessentials
 │   │   │   │   └── cooldown        # Bypass clearinv cooldown
 │   │   │   └── cooldown
 │   │   │       └── <seconds>       # Custom clearinv cooldown
+│   │   ├── trash                   # /trash command (Everyone)
+│   │   │   ├── bypass
+│   │   │   │   └── cooldown        # Bypass trash cooldown
+│   │   │   └── cooldown
+│   │   │       └── <seconds>       # Custom trash cooldown
 │   │   ├── repair                  # /repair command (Admin)
 │   │   │   ├── all                 # /repair all permission
 │   │   │   ├── bypass
@@ -390,6 +396,9 @@ Warp Permission System:
 | `eliteessentials.command.misc.clearinv` | Use /clearinv to clear inventory (Admin) |
 | `eliteessentials.command.misc.clearinv.bypass.cooldown` | Bypass clearinv cooldown |
 | `eliteessentials.command.misc.clearinv.cooldown.<seconds>` | Set custom clearinv cooldown |
+| `eliteessentials.command.misc.trash` | Use /trash to open disposal window (Everyone) |
+| `eliteessentials.command.misc.trash.bypass.cooldown` | Bypass trash cooldown |
+| `eliteessentials.command.misc.trash.cooldown.<seconds>` | Set custom trash cooldown |
 | `eliteessentials.command.misc.clearchat` | Use /clearchat to clear chat (Admin) |
 | `eliteessentials.command.misc.repair` | Use /repair to repair items (Admin) |
 | `eliteessentials.command.misc.repair.all` | Use /repair all to repair all items |
@@ -546,6 +555,7 @@ eliteessentials.command.economy.baltop
 eliteessentials.command.mail.use
 eliteessentials.command.mail.send
 eliteessentials.command.misc.ignore
+eliteessentials.command.misc.trash
 ```
 
 ### VIP Group (Add to Default)

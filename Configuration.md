@@ -392,6 +392,26 @@ These commands are admin-only and support optional cooldowns that can be configu
 }
 ```
 
+#### Trash
+
+```json
+"trash": {
+  "enabled": true,
+  "cooldownSeconds": 0,
+  "defaultSize": 27,
+  "maxSize": 45
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the /trash command |
+| `cooldownSeconds` | int | `0` | Cooldown between uses (0 = no cooldown) |
+| `defaultSize` | int | `27` | Default number of slots when no size argument given |
+| `maxSize` | int | `45` | Maximum allowed slots (caps the size argument) |
+
+The trash command opens an inventory window where players can drag in unwanted items. All items placed in the window are permanently deleted when the window is closed. Players can optionally specify a custom size with `/trash <size>`, capped by `maxSize`.
+
 #### Top
 
 ```json

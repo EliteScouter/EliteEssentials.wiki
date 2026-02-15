@@ -53,9 +53,16 @@ This page documents all commands available in EliteEssentials.
 | `/unignore all` | Stop ignoring all players | Everyone |
 | `/mute <player> [reason]` | Mute a player server-wide | Admin |
 | `/unmute <player>` | Unmute a player | Admin |
+| `/ban <player> [reason]` | Permanently ban a player | Admin |
+| `/tempban <player> <time> [reason]` | Temporarily ban a player | Admin |
+| `/ipban <player> [reason]` | Ban a player's IP address | Admin |
+| `/unban <player>` | Unban a player | Admin |
+| `/unipban <player>` | Remove an IP ban | Admin |
+| `/freeze <player>` | Toggle freeze on a player | Admin |
 | `/broadcast <message>` | Broadcast to all players | Admin |
 | `/clearchat` | Clear chat for all players | Admin |
 | `/clearinv` | Clear all inventory items | Admin |
+| `/trash` | Open disposal window to trash items | Everyone |
 | `/top` | Teleport to highest block | Admin |
 | `/god` | Toggle invincibility | Admin |
 | `/heal` | Restore full health | Admin |
@@ -877,6 +884,47 @@ Clear chat for all online players.
 
 **Permission:** `eliteessentials.command.misc.clearchat`
 
+### /trash [size]
+
+Open a disposal window to trash unwanted items.
+
+**Usage:**
+- `/trash` - Open trash window with default size (27 slots)
+- `/trash 45` - Open trash window with 45 slots
+- `/trash 9` - Open a smaller trash window
+
+**Aliases:** `/dispose`, `/disposal`
+
+**Behavior:**
+- Opens an inventory window where you can drag in items to delete
+- All items placed in the window are permanently deleted when the window is closed
+- Uses Hytale's native ContainerWindow system for a familiar inventory feel
+- Optional size argument lets you choose how many slots (1-45, capped by `maxSize` config)
+- Supports cooldowns with permission-based overrides
+- Everyone can use
+
+**Permissions:**
+- `eliteessentials.command.misc.trash` - Use /trash (Everyone)
+- `eliteessentials.command.misc.trash.bypass.cooldown` - Bypass trash cooldown
+- `eliteessentials.command.misc.trash.cooldown.<seconds>` - Set custom cooldown per group
+
+**Configuration:**
+```json
+"trash": {
+  "enabled": true,
+  "cooldownSeconds": 0,
+  "defaultSize": 27,
+  "maxSize": 45
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the /trash command |
+| `cooldownSeconds` | int | `0` | Cooldown between uses (0 = no cooldown) |
+| `defaultSize` | int | `27` | Default number of slots when no size argument given |
+| `maxSize` | int | `45` | Maximum allowed slots (caps the size argument) |
+
 ## Utility Commands
 
 ### /top
@@ -1302,3 +1350,173 @@ Unmute a previously muted player.
 - [LuckPerms Setup](LuckPerms-Setup) - Advanced permission configuration
 - [Chat Formatting](Chat-Formatting) - Color codes and formatting
 - [Placeholders](Placeholders) - Available message placeholders
+
+
+## Moderation Commands
+
+### /mute <player> [reason]
+
+Mute a player server-wide, preventing them from sending chat messages.
+
+**Usage:**
+- `/mute Steve` - Mute Steve with no reason
+- `/mute Steve Spamming chat` - Mute Steve with a reason
+
+**Behavior:**
+- Muted players cannot send public chat messages
+- Muted players cannot send private messages
+- Muted player is notified when muted
+- Optional reason is displayed to the muted player
+- Mute persists across restarts (stored in `mutes.json`)
+- Admin only
+
+**Permission:** `eliteessentials.admin.mute`
+
+### /unmute <player>
+
+Remove a mute from a player.
+
+**Usage:**
+- `/unmute Steve` - Unmute Steve
+
+**Behavior:**
+- Removes the mute from the player
+- Player is notified they have been unmuted
+- Admin only
+
+**Permission:** `eliteessentials.admin.unmute`
+
+### /ban <player> [reason]
+
+Permanently ban a player from the server.
+
+**Usage:**
+- `/ban Steve` - Ban Steve with no reason
+- `/ban Steve Griefing` - Ban Steve with a reason
+
+**Behavior:**
+- Player is immediately kicked from the server
+- Player cannot rejoin until unbanned
+- Ban persists across restarts (stored in `bans.json`)
+- Optional reason is displayed to the banned player
+- Admin only
+
+**Permission:** `eliteessentials.admin.ban`
+
+**Kick Message:**
+- Without reason: "You have been permanently banned by {admin}."
+- With reason: "You have been permanently banned by {admin}. Reason: {reason}"
+
+### /tempban <player> <time> [reason]
+
+Temporarily ban a player for a specified duration.
+
+**Usage:**
+- `/tempban Steve 1d` - Ban Steve for 1 day
+- `/tempban Steve 2h30m` - Ban Steve for 2 hours 30 minutes
+- `/tempban Steve 1d12h Griefing` - Ban Steve for 1 day 12 hours with reason
+
+**Time Format:**
+- `d` - Days (e.g., `1d` = 1 day)
+- `h` - Hours (e.g., `2h` = 2 hours)
+- `m` - Minutes (e.g., `30m` = 30 minutes)
+- `s` - Seconds (e.g., `45s` = 45 seconds)
+- Combine units: `1d12h30m` = 1 day, 12 hours, 30 minutes
+
+**Behavior:**
+- Player is immediately kicked from the server
+- Player cannot rejoin until the ban expires
+- Ban automatically expires after the specified duration
+- Expired bans are cleaned up on server start
+- Ban persists across restarts (stored in `tempbans.json`)
+- Optional reason is displayed to the banned player
+- Admin only
+
+**Permission:** `eliteessentials.admin.tempban`
+
+**Kick Message:**
+- Without reason: "You have been temporarily banned by {admin} for {time}."
+- With reason: "You have been temporarily banned by {admin} for {time}. Reason: {reason}"
+
+### /ipban <player> [reason]
+
+Ban a player's IP address to prevent them from rejoining with alt accounts.
+
+**Usage:**
+- `/ipban Steve` - IP ban Steve with no reason
+- `/ipban Steve Ban evasion` - IP ban Steve with a reason
+
+**Behavior:**
+- Player is immediately kicked from the server
+- Player's IP address is banned
+- Any player connecting from that IP address will be denied
+- Works with both TCP and QUIC connections
+- Ban persists across restarts (stored in `ipbans.json`)
+- Optional reason is displayed to the banned player
+- Admin only
+
+**Permission:** `eliteessentials.admin.ipban`
+
+**Kick Message:**
+- Without reason: "Your IP address has been banned by {admin}."
+- With reason: "Your IP address has been banned by {admin}. Reason: {reason}"
+
+**Note:** IP bans are more restrictive than regular bans. Use them for ban evasion or severe rule violations.
+
+### /unban <player>
+
+Remove a permanent or temporary ban from a player.
+
+**Usage:**
+- `/unban Steve` - Unban Steve
+
+**Behavior:**
+- Removes both permanent and temporary bans
+- Works for offline players (searches by name)
+- Player can rejoin the server immediately
+- Admin only
+
+**Permission:** `eliteessentials.admin.unban`
+
+### /unipban <player>
+
+Remove an IP ban from a player.
+
+**Usage:**
+- `/unipban Steve` - Remove IP ban for Steve
+
+**Behavior:**
+- Removes the IP ban associated with the player
+- Searches by player name to find the IP ban
+- Player can rejoin from that IP address immediately
+- Admin only
+
+**Permission:** `eliteessentials.admin.unipban`
+
+### /freeze <player>
+
+Toggle freeze on a player, preventing all movement.
+
+**Usage:**
+- `/freeze Steve` - Toggle freeze on Steve
+
+**Behavior:**
+- Frozen players cannot move, jump, or fly
+- Works by setting all movement speeds to 0
+- Freeze state persists across restarts (stored in `freezes.json`)
+- Frozen player is notified when frozen/unfrozen
+- Perfect for moderating rule-breakers or conducting investigations
+- Admin only
+
+**Permission:** `eliteessentials.admin.freeze`
+
+**Messages:**
+- When frozen: "You have been frozen by an administrator."
+- When unfrozen: "You have been unfrozen."
+
+**Use Cases:**
+- Investigating suspected rule violations
+- Preventing a player from escaping during moderation
+- Temporarily restraining a player without kicking them
+
+**Note:** Freeze is a toggle command. Use it once to freeze, use it again on the same player to unfreeze.
