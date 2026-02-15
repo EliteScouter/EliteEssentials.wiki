@@ -605,10 +605,40 @@ Rewards are configured in `mods/EliteEssentials/playtime_rewards.json`:
 
 ```json
 "groupChat": {
-  "enabled": true
+  "enabled": true,
+  "useChatFormatting": false,
+  "formattedMessageFormat": "{channel_color}{channel_prefix} {chat_format}",
+  "allowSpy": true,
+  "spyFormat": "&8[GC-SPY] &7[{channel}] {player}: {message}"
 }
 ```
 
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the group chat feature |
+| `useChatFormatting` | boolean | `false` | When true, player names use the same prefix/color formatting as regular chat |
+| `formattedMessageFormat` | string | `{channel_color}{channel_prefix} {chat_format}` | Format template for messages when useChatFormatting is enabled |
+| `allowSpy` | boolean | `true` | Enable/disable admin spy mode |
+| `spyFormat` | string | `&8[GC-SPY] &7[{channel}] {player}: {message}` | Format for spy messages |
+
+**Chat Formatting Integration:**
+When `useChatFormatting` is enabled, player names in group chat use the same LuckPerms prefixes/suffixes and group priorities as regular chat. The `formattedMessageFormat` template supports these placeholders:
+- `{channel_prefix}` - The chat channel prefix (e.g., "[ADMIN]")
+- `{channel_color}` - The chat channel color code
+- `{chat_format}` - The player's full chat format from chatFormat config
+- `{player}` - Player's username
+- `{message}` - The chat message
+
+**Example with LuckPerms prefix:**
+If a player has prefix "&c[Admin]" in LuckPerms and uses the admin chat:
+```
+&c[ADMIN] &c[Admin] Steve: Hello team!
+```
+
+**Spy Mode:**
+Admins can use `/gcspy` to toggle spy mode and see all group chat messages, even from channels they don't belong to. This is useful for monitoring multiple channels without needing to be in each group.
+
+**Chat Channel Configuration:**
 Chat channels are configured in `mods/EliteEssentials/groupchat.json`:
 
 ```json

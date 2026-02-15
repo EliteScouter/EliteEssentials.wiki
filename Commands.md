@@ -39,6 +39,7 @@ This page documents all commands available in EliteEssentials.
 | `/gc [chat] <message>` | Send message to chat channel | Everyone |
 | `/g [chat] <message>` | Alias for /gc | Everyone |
 | `/chats` | List available chat channels | Everyone |
+| `/gcspy` | Toggle group chat spy mode | Admin |
 | `/motd` | Display Message of the Day | Everyone |
 | `/rules` | Display server rules | Everyone |
 | `/discord` | Display server discord info | Everyone |
@@ -533,6 +534,44 @@ List all chat channels you have access to.
 [LOCAL] local - Local Chat [permission] (50 blocks)
 Use /gc [chat] <message> or /g [chat] <message> to chat.
 ```
+
+### /gcspy
+
+Toggle group chat spy mode to see all group chat messages.
+
+**Usage:**
+- `/gcspy` - Toggle spy mode on/off
+
+**Behavior:**
+- When enabled, shows all group chat messages from all channels
+- Messages from channels you're not in appear with a dimmed `[GC-SPY]` prefix
+- Perfect for monitoring multiple channels as an admin
+- Spy state persists until toggled off or server restart
+
+**Spy Format:**
+The spy message format is configurable in `config.json`:
+```json
+"groupChat": {
+  "spyFormat": "&8[GC-SPY] &7[{channel}] {player}: {message}"
+}
+```
+
+**Permissions:**
+- `eliteessentials.command.misc.groupchat.spy` - Use /gcspy (Admin only)
+
+**Configuration:**
+- `groupChat.allowSpy` - Enable/disable the spy feature (default: true)
+- `groupChat.spyFormat` - Customize the spy message format
+
+**Example:**
+```
+[GC-SPY] [admin] Steve: Need help with a griefer
+[GC-SPY] [trade] Jane: WTS Diamond Sword 500g
+```
+
+**Note:** You can still use `/gc [chat] <message>` normally while spy mode is enabled. Spy mode only affects what you see, not what you can send.
+
+## Communication Commands
 
 **Configuration:**
 Chat channels are configured in `groupchat.json`. Each chat can have:
