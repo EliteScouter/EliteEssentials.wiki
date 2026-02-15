@@ -195,7 +195,8 @@ The highest limit from the player's permissions is used.
   "mainWorld": "default",
   "cost": 0.0,
   "teleportOnFirstJoin": true,
-  "teleportOnEveryLogin": false
+  "teleportOnEveryLogin": false,
+  "teleportDelaySeconds": 2
 }
 ```
 
@@ -209,6 +210,7 @@ The highest limit from the player's permissions is used.
 | `cost` | double | `0.0` | Cost to use this command (requires economy enabled) |
 | `teleportOnFirstJoin` | boolean | `true` | Teleport new players to spawn on first join |
 | `teleportOnEveryLogin` | boolean | `false` | Teleport ALL players to spawn on every login |
+| `teleportDelaySeconds` | int | `2` | Delay in seconds before teleporting to spawn on join (increase if players experience client crashes) |
 
 ### Spawn Protection
 
