@@ -444,7 +444,9 @@ Common cooldown values: 30, 60, 120, 180, 300, 600, 900, 1800, 3600 seconds
   "minPayment": 1.0,
   "baltopLimit": 10,
   "vaultUnlockedProvider": true,
-  "useExternalEconomy": false
+  "useExternalEconomy": false,
+  "playerBalanceChangeNotify": "none",
+  "playerBalanceChangeNotifyGlobal": false
 }
 ```
 
@@ -459,6 +461,30 @@ Common cooldown values: 30, 60, 120, 180, 300, 600, 900, 1800, 3600 seconds
 | `baltopLimit` | int | `10` | Number of players shown in /baltop |
 | `vaultUnlockedProvider` | boolean | `true` | Register as VaultUnlocked economy provider |
 | `useExternalEconomy` | boolean | `false` | Use external economy via VaultUnlocked |
+| `playerBalanceChangeNotify` | string | `"none"` | Notification mode for balance changes (see below) |
+| `playerBalanceChangeNotifyGlobal` | boolean | `false` | When true, broadcast balance changes to all players |
+
+**Balance Change Notifications:**
+
+When enabled, players receive notifications when their wallet balance changes (via /pay, /eco, /wallet, command costs, etc.).
+
+| Value | Description |
+|-------|-------------|
+| `"none"` | No notifications (default) |
+| `"chat"` | Show notification in chat to the affected player only |
+| `"chat_global"` | Broadcast notification to ALL players on server |
+| `"tooltip"` | Show notification in HUD tooltip (when hovering over wallet icon) |
+
+**How playerBalanceChangeNotifyGlobal works:**
+- When `false` (default): Notifications show "your wallet" and are sent only to the affected player
+- When `true`: Notifications show the player's name (e.g., "Steve's wallet") and are broadcast to all online players
+
+**Example notification message:**
+```
+Server added $10.00 to Steve's wallet. Balance: $100.00 -> $110.00
+```
+
+**Configurable message format:** `balanceChangeNotify` with placeholders `{sender}`, `{target}`, `{oldBalance}`, `{newBalance}`, `{amount}`, `{changeType}`, `{currency}`
 
 **VaultUnlocked Integration:**
 
