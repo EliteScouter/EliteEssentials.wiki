@@ -473,7 +473,7 @@ When enabled, players receive notifications when their wallet balance changes (v
 | `"none"` | No notifications (default) |
 | `"chat"` | Show notification in chat to the affected player only |
 | `"chat_global"` | Broadcast notification to ALL players on server |
-| `"tooltip"` | Show notification in HUD tooltip (when hovering over wallet icon) |
+| `"tooltip"` | Store balance change data in player data for a custom UI to read and display (requires a separate UI mod — does nothing on its own) |
 
 **How playerBalanceChangeNotifyGlobal works:**
 - When `false` (default): Notifications show "your wallet" and are sent only to the affected player
