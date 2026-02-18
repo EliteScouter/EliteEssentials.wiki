@@ -274,7 +274,13 @@ eliteessentials
     ├── sendmessage                 # /sendmessage command
     ├── rtp                         # /rtp <player> [world] (admin/console)
     ├── mute                        # /mute command
-    └── unmute                      # /unmute command
+    ├── unmute                      # /unmute command
+    ├── ban                         # /ban command
+    ├── tempban                     # /tempban command
+    ├── ipban                       # /ipban command
+    ├── unban                       # /unban command
+    ├── unipban                     # /unipban command
+    └── freeze                      # /freeze command
 ```
 
 ## Complete Permission Reference (Advanced Mode)
@@ -454,6 +460,12 @@ Note: The /eco command uses `eliteessentials.admin.*` permission.
 | `eliteessentials.admin.rtp` | Use /rtp <player> [world] (admin/console) |
 | `eliteessentials.admin.mute` | Use /mute to mute players |
 | `eliteessentials.admin.unmute` | Use /unmute to unmute players |
+| `eliteessentials.admin.ban` | Use /ban to permanently ban players |
+| `eliteessentials.admin.tempban` | Use /tempban to temporarily ban players |
+| `eliteessentials.admin.ipban` | Use /ipban to ban player IP addresses |
+| `eliteessentials.admin.unban` | Use /unban to remove player bans |
+| `eliteessentials.admin.unipban` | Use /unipban to remove IP bans |
+| `eliteessentials.admin.freeze` | Use /freeze to freeze players |
 
 ### Cost Bypass Permissions
 

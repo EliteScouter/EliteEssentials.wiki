@@ -15,6 +15,7 @@
 - [Placeholders](Placeholders)
 - [Data Storage](Data-Storage)
 - [Chat Formatting](Chat-Formatting)
+- [Migration](Migration)
 
 ### Help
 - [FAQ](FAQ)
