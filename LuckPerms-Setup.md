@@ -111,6 +111,8 @@ Option B: Individual Permissions (Granular Control)
 /lp group admin permission set eliteessentials.command.misc.fly true
 /lp group admin permission set eliteessentials.command.misc.flyspeed true
 /lp group admin permission set eliteessentials.command.misc.vanish true
+/lp group admin permission set eliteessentials.command.misc.invsee true
+/lp group admin permission set eliteessentials.command.misc.invsee.modify true
 /lp group admin permission set eliteessentials.command.misc.repair true
 /lp group admin permission set eliteessentials.command.misc.broadcast true
 /lp group admin permission set eliteessentials.command.misc.clearinv true
@@ -424,6 +426,8 @@ eliteessentials.command.misc.fly.bypass.cooldown
 eliteessentials.command.misc.fly.cooldown.<seconds>
 eliteessentials.command.misc.flyspeed      # /flyspeed (Admin)
 eliteessentials.command.misc.vanish        # /vanish (Admin)
+eliteessentials.command.misc.invsee        # /invsee (Admin, read-only)
+eliteessentials.command.misc.invsee.modify # /invsee with item modification
 eliteessentials.command.misc.repair        # /repair (Admin)
 eliteessentials.command.misc.repair.all    # /repair all
 eliteessentials.command.misc.repair.bypass.cooldown

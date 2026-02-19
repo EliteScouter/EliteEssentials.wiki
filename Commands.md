@@ -69,6 +69,7 @@ This page documents all commands available in EliteEssentials.
 | `/fly` | Toggle flight mode | Admin |
 | `/flyspeed <speed>` | Set fly speed (1-100 or reset) | Admin |
 | `/vanish` | Toggle invisibility to other players | Admin |
+| `/invsee <player>` | View another player's inventory | Admin |
 | `/repair` | Repair item in hand | Admin |
 | `/repair all` | Repair all items in inventory | Admin |
 | `/sleeppercent [%]` | Set sleep percentage | Admin |
@@ -1011,6 +1012,26 @@ Toggle invisibility to other players.
 - Useful for monitoring players or investigating issues
 - Persists until toggled off or server restart
 - Admin only
+
+### /invsee <player>
+
+View another player's inventory.
+
+**Usage:**
+- `/invsee <player>` - Open the target player's inventory
+- `/invsee` - Show usage help and permission info
+
+**Behavior:**
+- Opens the target player's live inventory on the Bench page
+- Read-only by default (items cannot be moved)
+- With the `invsee.modify` permission, you can move items in and out of the target's inventory
+- Works cross-world (runs on the target player's world thread)
+- Uses the same approach as Hytale's built-in `/inv see` command
+- Admin only
+
+**Permissions:**
+- `eliteessentials.command.misc.invsee` - View player inventories (read-only)
+- `eliteessentials.command.misc.invsee.modify` - Move items in/out of viewed inventory
 
 ### /repair
 

@@ -86,6 +86,7 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/unignore all` | Everyone |
 | `/mute <player> [reason]` | Admin |
 | `/unmute <player>` | Admin |
+| `/invsee <player>` | Admin |
 | `/alias` | Admin |
 | `/eliteessentials reload` | Admin |
 
@@ -223,6 +224,8 @@ eliteessentials
 │   │   │   └── cooldown
 │   │   │       └── <seconds>       # Custom repair cooldown
 │   │   ├── vanish                  # /vanish command (Admin)
+│   │   ├── invsee                  # /invsee command (Admin)
+│   │   │   └── modify              # Move items in/out of target inventory
 │   │   └── sleeppercent            # /sleeppercent command (Admin)
 │   │
 │   ├── ignore                      # Ignore commands
@@ -412,6 +415,8 @@ Warp Permission System:
 | `eliteessentials.command.misc.repair.cooldown.<seconds>` | Set custom repair cooldown |
 | `eliteessentials.command.misc.sleeppercent` | Use /sleeppercent command (Admin) |
 | `eliteessentials.command.misc.vanish` | Use /vanish to toggle visibility (Admin) |
+| `eliteessentials.command.misc.invsee` | Use /invsee to view player inventories (Admin) |
+| `eliteessentials.command.misc.invsee.modify` | Move items in/out of viewed inventory (Admin) |
 
 ### Ignore Commands
 
@@ -590,6 +595,8 @@ eliteessentials.command.misc.heal
 eliteessentials.command.misc.god
 eliteessentials.command.misc.broadcast
 eliteessentials.command.misc.vanish
+eliteessentials.command.misc.invsee
+eliteessentials.command.misc.invsee.modify
 eliteessentials.command.tp.top
 eliteessentials.command.tp.tphere
 eliteessentials.command.spawn.protection.bypass
