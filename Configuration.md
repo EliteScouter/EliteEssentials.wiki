@@ -194,9 +194,7 @@ The highest limit from the player's permissions is used.
   "perWorld": false,
   "mainWorld": "default",
   "cost": 0.0,
-  "teleportOnFirstJoin": true,
-  "teleportOnEveryLogin": false,
-  "teleportDelaySeconds": 2
+  "teleportOnEveryLogin": false
 }
 ```
 
@@ -208,9 +206,14 @@ The highest limit from the player's permissions is used.
 | `perWorld` | boolean | `false` | If false, always teleport to main world spawn; if true, teleport to current world's spawn |
 | `mainWorld` | string | `"default"` | Which world is the main world (used when perWorld=false) |
 | `cost` | double | `0.0` | Cost to use this command (requires economy enabled) |
-| `teleportOnFirstJoin` | boolean | `true` | Teleport new players to spawn on first join |
-| `teleportOnEveryLogin` | boolean | `false` | Teleport ALL players to spawn on every login |
-| `teleportDelaySeconds` | int | `2` | Delay in seconds before teleporting to spawn on join (increase if players experience client crashes) |
+| `teleportOnEveryLogin` | boolean | `false` | When true, players load directly at spawn on every login (no teleport flash) |
+
+**Spawn-on-Login Behavior (1.1.13+):**
+- When `teleportOnEveryLogin` is enabled, players' save files are rewritten on disconnect to load them directly at spawn
+- This eliminates the visible teleport flash that occurred with the old teleport-after-join approach
+- Players load directly at spawn with no screen flash, no delay, and no client-side issues
+- Works correctly with both per-world spawns and the mainWorld setting
+- New players land at the correct `/setspawn` location via Hytale's native spawn provider
 
 ### Spawn Protection
 
@@ -446,7 +449,8 @@ Common cooldown values: 30, 60, 120, 180, 300, 600, 900, 1800, 3600 seconds
   "vaultUnlockedProvider": true,
   "useExternalEconomy": false,
   "playerBalanceChangeNotify": "none",
-  "playerBalanceChangeNotifyGlobal": false
+  "playerBalanceChangeNotifyGlobal": false,
+  "serverSenderName": "Server"
 }
 ```
 
@@ -463,6 +467,7 @@ Common cooldown values: 30, 60, 120, 180, 300, 600, 900, 1800, 3600 seconds
 | `useExternalEconomy` | boolean | `false` | Use external economy via VaultUnlocked |
 | `playerBalanceChangeNotify` | string | `"none"` | Notification mode for balance changes (see below) |
 | `playerBalanceChangeNotifyGlobal` | boolean | `false` | When true, broadcast balance changes to all players |
+| `serverSenderName` | string | `"Server"` | Name shown for server-initiated economy changes |
 
 **Balance Change Notifications:**
 
@@ -564,6 +569,20 @@ if (EconomyAPI.isEnabled()) {
 |--------|------|---------|-------------|
 | `enabled` | boolean | `true` | Enable/disable the /playtime command |
 
+### Tab List
+
+```json
+"tabList": {
+  "showLuckPermsPrefix": false
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `showLuckPermsPrefix` | boolean | `false` | Show LuckPerms prefix in the player tab list |
+
+When enabled, players' LuckPerms prefixes appear before their names in the server's player list. The AFK `[AFK]` prefix (if applicable) appears first, followed by the LuckPerms prefix. Color codes are automatically stripped since the Hytale tab list only supports plain text.
+
 ### Ignore
 
 ```json
@@ -657,7 +676,8 @@ Rewards are configured in `mods/EliteEssentials/playtime_rewards.json`:
   "useChatFormatting": false,
   "formattedMessageFormat": "{channel_color}{channel_prefix} {chat_format}",
   "allowSpy": true,
-  "spyFormat": "&8[GC-SPY] &7[{channel}] {player}: {message}"
+  "spyFormat": "&8[GC-SPY] &7[{channel}] {player}: {message}",
+  "broadcastToConsole": false
 }
 ```
 
@@ -668,6 +688,7 @@ Rewards are configured in `mods/EliteEssentials/playtime_rewards.json`:
 | `formattedMessageFormat` | string | `{channel_color}{channel_prefix} {chat_format}` | Format template for messages when useChatFormatting is enabled |
 | `allowSpy` | boolean | `true` | Enable/disable admin spy mode |
 | `spyFormat` | string | `&8[GC-SPY] &7[{channel}] {player}: {message}` | Format for spy messages |
+| `broadcastToConsole` | boolean | `false` | Log all group chat messages to console as `[GC]` |
 
 **Chat Formatting Integration:**
 When `useChatFormatting` is enabled, player names in group chat use the same LuckPerms prefixes/suffixes and group priorities as regular chat. The `formattedMessageFormat` template supports these placeholders:
@@ -713,6 +734,18 @@ Chat channels are configured in `mods/EliteEssentials/groupchat.json`:
 - `requiresGroup: true` - Requires LuckPerms group membership
 - `requiresGroup: false` - Requires `eliteessentials.chat.<chatname>` permission
 
+### Private Messages
+
+```json
+"msg": {
+  "broadcastToConsole": false
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `broadcastToConsole` | boolean | `false` | Log all private messages (/msg, /reply) to console as `[MSG]` |
+
 ### Chat Format
 
 ```json
@@ -720,6 +753,7 @@ Chat channels are configured in `mods/EliteEssentials/groupchat.json`:
   "enabled": true,
   "allowPlayerColors": false,
   "allowPlayerFormatting": false,
+  "broadcastToConsole": false,
   "groupFormats": {
     "Owner": "&4[Owner] {player}&r: {message}",
     "Admin": "&c[Admin] {player}&r: {message}",
@@ -741,6 +775,7 @@ Chat channels are configured in `mods/EliteEssentials/groupchat.json`:
 | `enabled` | boolean | `true` | Enable/disable group-based chat formatting |
 | `allowPlayerColors` | boolean | `false` | Allow regular players to use color codes in chat |
 | `allowPlayerFormatting` | boolean | `false` | Allow regular players to use formatting codes |
+| `broadcastToConsole` | boolean | `false` | Log all player chat to console as `[CHAT]` |
 | `groupFormats` | object | see above | Chat format per group |
 | `groupPriorities` | object | see above | Priority order (highest wins) |
 | `defaultFormat` | string | see above | Default format if no group matches |
@@ -855,6 +890,52 @@ Aliases are stored in `mods/EliteEssentials/aliases.json`:
 ```
 
 - `silent: true` - Suppresses teleport confirmation messages
+
+**Two-Gate Permission Model (1.1.13+):**
+Aliases use a two-layer security model to prevent privilege escalation:
+
+- **Gate 1:** The alias's own permission controls who can use the alias
+- **Gate 2:** Validates that the player has the target command's actual permission before dispatch
+
+This prevents scenarios where an alias with "everyone" permission could invoke admin-only commands. Gate 2 covers all known EliteEssentials commands via a permission map. Unknown commands (from other plugins) pass through to the target command's own permission check via `CommandManager`.
+
+Debug logging shows when Gate 2 blocks a command attempt.
+
+### Custom Help Entries
+
+```json
+"customHelp": {
+  "enabled": true
+}
+```
+
+Custom help entries are stored in `mods/EliteEssentials/custom_help.json`. This allows server admins to add help text for commands from other plugins to `/eehelp`:
+
+```json
+[
+  {
+    "command": "/lp user {player} info",
+    "description": "View a player's LuckPerms info",
+    "permission": "op",
+    "enabled": true
+  },
+  {
+    "command": "/shop",
+    "description": "Open the server shop",
+    "permission": "everyone",
+    "enabled": true
+  }
+]
+```
+
+| Field | Description |
+|-------|-------------|
+| `command` | The command to display (supports placeholders like `{player}`) |
+| `description` | Help text shown for the command |
+| `permission` | Visibility: `everyone`, `op`, or a custom permission node |
+| `enabled` | Whether to show this entry in `/eehelp` |
+
+Each entry respects its config enabled flag and permission checks. Entries reload with `/ee reload`.
 
 ## Command Costs
 

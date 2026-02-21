@@ -461,6 +461,10 @@ Note: The /eco command uses `eliteessentials.admin.*` permission.
 | `eliteessentials.admin` | Also works as admin wildcard |
 | `eliteessentials.admin.reload` | Use /eliteessentials reload |
 | `eliteessentials.admin.alias` | Use /alias commands |
+| `eliteessentials.admin.alias.create` | Create new aliases |
+| `eliteessentials.admin.alias.delete` | Delete existing aliases |
+| `eliteessentials.admin.alias.list` | List all aliases |
+| `eliteessentials.admin.alias.info` | View alias details |
 | `eliteessentials.admin.sendmessage` | Use /sendmessage command |
 | `eliteessentials.admin.rtp` | Use /rtp <player> [world] (admin/console) |
 | `eliteessentials.admin.mute` | Use /mute to mute players |
@@ -471,6 +475,13 @@ Note: The /eco command uses `eliteessentials.admin.*` permission.
 | `eliteessentials.admin.unban` | Use /unban to remove player bans |
 | `eliteessentials.admin.unipban` | Use /unipban to remove IP bans |
 | `eliteessentials.admin.freeze` | Use /freeze to freeze players |
+
+**Alias Permission Bypass (1.1.13+):**
+The alias system uses two-gate permission enforcement:
+- Gate 1: Alias permission controls who can use the alias
+- Gate 2: Validates target command permission to prevent privilege escalation
+
+This prevents an alias with "everyone" permission from invoking admin-only commands. The permission `eliteessentials.admin.alias.bypass.gate2` allows bypassing Gate 2 validation (for trusted admins only).
 
 ### Cost Bypass Permissions
 

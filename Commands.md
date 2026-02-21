@@ -855,6 +855,44 @@ View total play time on the server.
 
 **Use Case:** Pairs well with `/joindate` and `/seen` for server rank perks. Grant `.playtime.others` to staff or higher ranks.
 
+### /afk
+
+Toggle your AFK (Away From Keyboard) status.
+
+**Usage:**
+- `/afk` - Toggle AFK status on/off
+
+**Behavior:**
+- When you go AFK, other players see an `[AFK]` prefix before your name in the tab player list
+- Movement automatically removes AFK status (walking, jumping, flying)
+- Optional chat broadcast when players go AFK or return (configurable)
+- AFK status persists until toggled off or player disconnects
+
+**Tab List Display:**
+When AFK, your name appears as `[AFK] YourName` in the player list. If `tabList.showLuckPermsPrefix` is enabled, it shows `[AFK] [LuckPermsPrefix] YourName`.
+
+**Permissions:**
+- `eliteessentials.command.misc.afk` - Use /afk (Everyone)
+
+**Configuration:**
+```json
+"afk": {
+  "enabled": true,
+  "inactivityTimeoutMinutes": 5,
+  "broadcastAfk": true,
+  "showInTabList": true,
+  "excludeFromRewards": true
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the /afk command |
+| `inactivityTimeoutMinutes` | int | `5` | Minutes of inactivity before auto-AFK |
+| `broadcastAfk` | boolean | `true` | Broadcast when player goes AFK/returns |
+| `showInTabList` | boolean | `true` | Show `[AFK]` prefix in tab list |
+| `excludeFromRewards` | boolean | `true` | Exclude AFK players from PlayTime Rewards |
+
 ### /clearinv
 
 Clear all items from your inventory.
