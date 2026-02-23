@@ -87,6 +87,10 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/mute <player> [reason]` | Admin |
 | `/unmute <player>` | Admin |
 | `/invsee <player>` | Admin |
+| `/nick <nickname>` | Admin |
+| `/nick off` | Admin |
+| `/nick <player> <nickname\|off>` | Admin+ |
+| `/realname <name>` | Admin |
 | `/alias` | Admin |
 | `/eliteessentials reload` | Admin |
 
@@ -226,7 +230,13 @@ eliteessentials
 │   │   ├── vanish                  # /vanish command (Admin)
 │   │   ├── invsee                  # /invsee command (Admin)
 │   │   │   └── modify              # Move items in/out of target inventory
-│   │   └── sleeppercent            # /sleeppercent command (Admin)
+│   │   ├── sleeppercent            # /sleeppercent command (Admin)
+│   │   ├── nick                    # /nick command (Admin)
+│   │   │   ├── color               # Use color codes in nicknames
+│   │   │   └── nickname
+│   │   │       ├── others          # Set/clear other players' nicknames
+│   │   │       └── lookup          # /realname lookup
+│   │   └── afk                     # /afk command (Everyone)
 │   │
 │   ├── ignore                      # Ignore commands
 │   │   └── ignore                  # /ignore and /unignore commands
@@ -417,6 +427,10 @@ Warp Permission System:
 | `eliteessentials.command.misc.vanish` | Use /vanish to toggle visibility (Admin) |
 | `eliteessentials.command.misc.invsee` | Use /invsee to view player inventories (Admin) |
 | `eliteessentials.command.misc.invsee.modify` | Move items in/out of viewed inventory (Admin) |
+| `eliteessentials.command.misc.nick` | Use /nick to set own nickname (Admin) |
+| `eliteessentials.command.misc.nick.color` | Use color codes in nicknames |
+| `eliteessentials.command.misc.nickname.others` | Set/clear other players' nicknames |
+| `eliteessentials.command.misc.nickname.lookup` | Use /realname to look up real names (Admin) |
 
 ### Ignore Commands
 

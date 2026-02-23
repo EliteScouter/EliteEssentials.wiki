@@ -80,6 +80,10 @@ This page documents all commands available in EliteEssentials.
 | `/eco` | Economy admin commands | Admin |
 | `/sendmessage` | Send formatted message to player/group/all | Admin |
 | `/mail` | Send and receive mail | Everyone |
+| `/nick <nickname>` | Set your display nickname | Admin |
+| `/nick off` | Clear your nickname | Admin |
+| `/nick <player> <nickname\|off>` | Set/clear another player's nickname | Admin+ |
+| `/realname <name>` | Look up real username behind a nickname | Admin |
 | `/alias` | Manage command aliases | Admin |
 | `/eliteessentials reload` | Reload configuration | Admin |
 | `/afk` | Toggle AFK status | Everyone |
@@ -640,6 +644,57 @@ To create a chat like "Trade" that anyone can access with a permission:
 3. Players with that permission can now use `/gc trade <message>` or `/g trade <message>`
 
 **Note:** Group-based chats require LuckPerms to be installed. Permission-based chats work with any permission system.
+
+## Nickname Commands
+
+### /nick [player] [nickname|off]
+
+Set or clear a player's display nickname.
+
+**Usage:**
+- `/nick <nickname>` - Set your own nickname
+- `/nick off` - Clear your own nickname
+- `/nick <player> <nickname>` - Set another player's nickname (requires `nickname.others`)
+- `/nick <player> off` - Clear another player's nickname (requires `nickname.others`)
+
+**Behavior:**
+- Nicknames replace the display name shown in chat and the tab list
+- Color codes (`&a`, `&c`, etc.) are supported if the sender has the `nick.color` permission
+- Without color permission, color codes are stripped from the input
+- Setting a nick for another player also notifies that player
+- Nicknames persist across sessions (stored in `players.json`)
+- Admin only in simple mode
+
+**Nickname Rules:**
+- Maximum 32 characters (after stripping color codes)
+- Must contain only valid characters (letters, numbers, basic punctuation)
+
+**Permissions:**
+- `eliteessentials.command.misc.nick` - Set your own nickname (Admin in simple mode)
+- `eliteessentials.command.misc.nick.color` - Use color codes in nicknames
+- `eliteessentials.command.misc.nickname.others` - Set/clear other players' nicknames
+
+**Configuration:**
+```json
+"nick": {
+  "enabled": false
+}
+```
+
+### /realname <name>
+
+Look up the real username of a player who is using a nickname.
+
+**Usage:**
+- `/realname CoolPlayer` - Find who is using the nickname "CoolPlayer"
+
+**Behavior:**
+- Searches all online players by both real name and nickname
+- If the player has no nickname, reports that they are using their real name
+- If no match is found, reports not found
+- Admin only
+
+**Permission:** `eliteessentials.command.misc.nickname.lookup` (Admin)
 
 ## Communication Commands
 
