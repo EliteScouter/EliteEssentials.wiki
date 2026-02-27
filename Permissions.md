@@ -58,6 +58,8 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/list` | Everyone |
 | `/eehelp` | Everyone |
 | `/seen <player>` | Everyone |
+| `/playerinfo` | Everyone |
+| `/playerinfo <name>` | Everyone* |
 | `/joindate [player]` | Everyone |
 | `/playtime [player]` | Everyone |
 | `/broadcast <message>` | Admin |
@@ -190,6 +192,8 @@ eliteessentials
 │   │   ├── list                    # /list command
 │   │   ├── eehelp                  # /eehelp command
 │   │   ├── seen                    # /seen command
+│   │   ├── playerinfo              # /playerinfo command
+│   │   │   └── others              # View other players' player info
 │   │   ├── joindate                # /joindate command
 │   │   │   └── others              # View other players' join date
 │   │   ├── playtime                # /playtime command
@@ -397,6 +401,8 @@ Warp Permission System:
 | `eliteessentials.command.misc.list` | Use /list to see online players |
 | `eliteessentials.command.misc.eehelp` | Use /eehelp to see available commands |
 | `eliteessentials.command.misc.seen` | Use /seen to check player info |
+| `eliteessentials.command.misc.playerinfo` | Use /playerinfo to view your own player info |
+| `eliteessentials.command.misc.playerinfo.others` | Use /playerinfo to view other players' player info |
 | `eliteessentials.command.misc.joindate` | Use /joindate to view own join date |
 | `eliteessentials.command.misc.joindate.others` | Use /joindate to view other players' join date |
 | `eliteessentials.command.misc.playtime` | Use /playtime to view own playtime |
@@ -589,6 +595,8 @@ eliteessentials.command.misc.discord
 eliteessentials.command.misc.list
 eliteessentials.command.misc.eehelp
 eliteessentials.command.misc.seen
+eliteessentials.command.misc.playerinfo
+eliteessentials.command.misc.playerinfo.others
 eliteessentials.command.misc.joindate
 eliteessentials.command.misc.playtime
 eliteessentials.command.economy.wallet
@@ -629,6 +637,7 @@ eliteessentials.command.tp.bypass.cooldown
 eliteessentials.command.tp.bypass.warmup
 eliteessentials.command.warp.use
 eliteessentials.command.economy.wallet.others
+eliteessentials.command.misc.playerinfo.others
 eliteessentials.command.misc.joindate.others
 eliteessentials.command.misc.playtime.others
 eliteessentials.command.home.limit.20

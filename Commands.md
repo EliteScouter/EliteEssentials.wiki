@@ -44,7 +44,9 @@ This page documents all commands available in EliteEssentials.
 | `/rules` | Display server rules | Everyone |
 | `/discord` | Display server discord info | Everyone |
 | `/eehelp` | Show available commands | Everyone |
-| `/seen <player>` | View player info | Everyone |
+| `/seen <player>` | View when player was last online | Everyone |
+| `/playerinfo` | View your detailed player info | Everyone |
+| `/playerinfo <name>` | View another player's detailed info | Everyone* |
 | `/joindate [player]` | View first join date | Everyone |
 | `/playtime [player]` | View total play time | Everyone |
 | `/ignore <player>` | Ignore a player's messages | Everyone |
@@ -909,6 +911,33 @@ View total play time on the server.
 - `eliteessentials.command.misc.playtime.others` - View other players' playtime
 
 **Use Case:** Pairs well with `/joindate` and `/seen` for server rank perks. Grant `.playtime.others` to staff or higher ranks.
+
+### /playerinfo [player]
+
+View detailed player information (UUID, nickname, first join, last seen, wallet, playtime, kit claims, milestones, and more).
+
+**Usage:**
+- `/playerinfo` - View your own player info
+- `/playerinfo <name>` - View another player's info (requires `playerinfo.others` permission)
+
+**Behavior:**
+- Displays a formatted block with: UUID (clickable link to [HytaleID](https://hytaleid.com) for lookup/copy), Username, Nickname (if set), First join, Last seen (or "Online now"), Wallet, Playtime, Kit claims, Claimed milestones, Homes count, Default group chat
+- UUID is a clickable link that opens `https://hytaleid.com/?q=<uuid>` in the browser so players can copy it or use the lookup tool
+- All labels and headers are translatable via `messages.json` (e.g. `playerinfoHeaderSelf`, `playerinfoLabelUuid`, `playerinfoOnlineNow`)
+- Works for both online and offline players (offline players are looked up by name from the player index)
+- Listed in `/eehelp`
+
+**Permissions:**
+- `eliteessentials.command.misc.playerinfo` - View your own player info
+- `eliteessentials.command.misc.playerinfo.others` - View other players' player info
+
+**Message keys (messages.json):**
+- `playerinfoHeaderSelf` - Header when viewing your own info (e.g. "=== Your player info ===")
+- `playerinfoHeaderOther` - Header when viewing another player (e.g. "=== Player: {player} ===")
+- `playerinfoLabelUuid`, `playerinfoLabelUsername`, `playerinfoLabelNickname`, `playerinfoLabelFirstJoin`, `playerinfoLabelLastSeen`, `playerinfoOnlineNow`, `playerinfoLabelWallet`, `playerinfoLabelPlaytime`, `playerinfoLabelKitClaims`, `playerinfoLabelClaimedMilestones`, `playerinfoLabelHomes`, `playerinfoLabelDefaultGroupChat`
+- `playerinfoNoData`, `playerinfoNoDataFor` - Error messages
+
+**Use Case:** Replaces or supplements Hytale's built-in `/whoami`. Useful for staff to look up player UUIDs (e.g. for finding player data files) and for players to see their own stats. Grant `playerinfo.others` to staff or support roles.
 
 ### /afk
 
