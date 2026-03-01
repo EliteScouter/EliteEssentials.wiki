@@ -1099,6 +1099,7 @@ Toggle creative flight mode.
 - Enables creative-style flight without being in creative mode
 - Double-tap jump to start flying
 - Admin only
+- **Cost-per-minute (optional):** If `fly.costPerMinute` is set in config, each use charges that amount (when economy is enabled), enables flight, and automatically disables flight after `fly.costPerMinuteDurationSeconds` (default 60 seconds). Use this to give players limited paid flight. Cost bypass: `eliteessentials.bypass.cost.fly`
 
 ### /flyspeed <speed>
 
@@ -1171,12 +1172,18 @@ Repair items in your inventory.
 - Only repairs items that have durability (tools, weapons, armor)
 - Shows count of items repaired when using "all"
 - Admin only
+- Cost and cooldown can be set separately for single repair vs repair all (see config)
+
+**Config (repair):** `enabled`, `cooldownSeconds`, `cooldownAllSeconds`, `cost`, `costAll` (0 = free)
 
 **Permissions:**
-- `eliteessentials.command.misc.repair` - Use /repair command
+- `eliteessentials.command.misc.repair` - Use /repair (single item)
 - `eliteessentials.command.misc.repair.all` - Use /repair all
-- `eliteessentials.command.misc.repair.bypass.cooldown` - Skip cooldown
-- `eliteessentials.command.misc.repair.cooldown.<seconds>` - Set specific cooldown
+- `eliteessentials.command.misc.repair.bypass.cooldown` - Skip cooldown (both single and all)
+- `eliteessentials.command.misc.repair.cooldown.<seconds>` - Cooldown for single repair
+- `eliteessentials.command.misc.repair.all.cooldown.<seconds>` - Cooldown for /repair all
+- `eliteessentials.bypass.cost.repair` - Bypass cost for single repair
+- `eliteessentials.bypass.cost.repair.all` - Bypass cost for repair all
 
 ## Admin Commands
 

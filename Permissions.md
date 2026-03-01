@@ -227,16 +227,19 @@ eliteessentials
 │   │   │       └── <seconds>       # Custom trash cooldown
 │   │   ├── repair                  # /repair command (Admin)
 │   │   │   ├── all                 # /repair all permission
+│   │   │   │   └── cooldown
+│   │   │   │       └── <seconds>   # Custom repair-all cooldown
 │   │   │   ├── bypass
 │   │   │   │   └── cooldown        # Bypass repair cooldown
 │   │   │   └── cooldown
-│   │   │       └── <seconds>       # Custom repair cooldown
+│   │   │       └── <seconds>       # Custom single-repair cooldown
 │   │   ├── vanish                  # /vanish command (Admin)
 │   │   ├── invsee                  # /invsee command (Admin)
 │   │   │   └── modify              # Move items in/out of target inventory
 │   │   ├── sleeppercent            # /sleeppercent command (Admin)
 │   │   ├── nick                    # /nick command (Admin)
-│   │   │   ├── color               # Use color codes in nicknames
+│   │   │   ├── color               # Use color codes in nicknames (when requireColorPermission)
+│   │   │   ├── formatting          # Use formatting codes in nicknames (when requireFormattingPermission)
 │   │   │   └── nickname
 │   │   │       ├── others          # Set/clear other players' nicknames
 │   │   │       └── lookup          # /realname lookup
@@ -272,7 +275,9 @@ eliteessentials
 │       ├── tpa                     # Bypass TPA cost
 │       ├── tpahere                 # Bypass TPAHere cost
 │       ├── heal                    # Bypass heal cost
-│       └── top                     # Bypass top cost
+│       ├── top                     # Bypass top cost
+│       ├── repair                  # Bypass /repair cost
+│       └── repair.all              # Bypass /repair all cost
 │
 ├── cost                            # Permission-based command costs
 │   ├── home.<amount>               # Set /home cost
@@ -427,14 +432,18 @@ Warp Permission System:
 | `eliteessentials.command.misc.clearchat` | Use /clearchat to clear chat (Admin) |
 | `eliteessentials.command.misc.repair` | Use /repair to repair items (Admin) |
 | `eliteessentials.command.misc.repair.all` | Use /repair all to repair all items |
-| `eliteessentials.command.misc.repair.bypass.cooldown` | Bypass repair cooldown |
-| `eliteessentials.command.misc.repair.cooldown.<seconds>` | Set custom repair cooldown |
+| `eliteessentials.command.misc.repair.bypass.cooldown` | Bypass repair cooldown (single and all) |
+| `eliteessentials.command.misc.repair.cooldown.<seconds>` | Cooldown for single repair |
+| `eliteessentials.command.misc.repair.all.cooldown.<seconds>` | Cooldown for /repair all |
+| `eliteessentials.bypass.cost.repair` | Bypass cost for /repair |
+| `eliteessentials.bypass.cost.repair.all` | Bypass cost for /repair all |
 | `eliteessentials.command.misc.sleeppercent` | Use /sleeppercent command (Admin) |
 | `eliteessentials.command.misc.vanish` | Use /vanish to toggle visibility (Admin) |
 | `eliteessentials.command.misc.invsee` | Use /invsee to view player inventories (Admin) |
 | `eliteessentials.command.misc.invsee.modify` | Move items in/out of viewed inventory (Admin) |
 | `eliteessentials.command.misc.nick` | Use /nick to set own nickname (Admin) |
-| `eliteessentials.command.misc.nick.color` | Use color codes in nicknames |
+| `eliteessentials.command.misc.nick.color` | Use color codes in nicknames (when nick.requireColorPermission is true) |
+| `eliteessentials.command.misc.nick.formatting` | Use formatting codes (bold, italic) in nicknames (when nick.requireFormattingPermission is true) |
 | `eliteessentials.command.misc.nickname.others` | Set/clear other players' nicknames |
 | `eliteessentials.command.misc.nickname.lookup` | Use /realname to look up real names (Admin) |
 
@@ -516,6 +525,7 @@ This prevents an alias with "everyone" permission from invoking admin-only comma
 | `eliteessentials.bypass.cost.rtp` | Bypass RTP cost |
 | `eliteessentials.bypass.cost.tpa` | Bypass TPA cost |
 | `eliteessentials.bypass.cost.tpahere` | Bypass TPAHere cost |
+| `eliteessentials.bypass.cost.fly` | Bypass fly cost-per-minute (when cost per minute is enabled) |
 | `eliteessentials.bypass.cost.heal` | Bypass heal cost |
 | `eliteessentials.bypass.cost.top` | Bypass top cost |
 
