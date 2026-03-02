@@ -39,6 +39,7 @@ This page documents all commands available in EliteEssentials.
 | `/gc [chat] <message>` | Send message to chat channel | Everyone |
 | `/g [chat] <message>` | Alias for /gc | Everyone |
 | `/chats` | List available chat channels | Everyone |
+| `/gcset [chat]` | Set default group chat | Everyone |
 | `/gcspy` | Toggle group chat spy mode | Admin |
 | `/motd` | Display Message of the Day | Everyone |
 | `/rules` | Display server rules | Everyone |
@@ -550,6 +551,24 @@ List all chat channels you have access to.
 [LOCAL] local - Local Chat [permission] (50 blocks)
 Use /gc [chat] <message> or /g [chat] <message> to chat.
 ```
+
+### /gcset [chat]
+
+Set your default group chat channel for the `/gc` command.
+
+**Usage:**
+- `/gcset` - Show your current default chat
+- `/gcset trade` - Set "trade" as your default chat
+
+**Behavior:**
+- When you have access to multiple chat channels, this sets which one `/gc <message>` sends to by default
+- Without an argument, shows your current default chat
+- If you only have access to one chat, that chat is used automatically
+- Default chat persists until changed or server restart
+- Everyone can use (requires group chat permission)
+
+**Permissions:**
+- `eliteessentials.command.misc.groupchat` - Use /gcset (same as /gc)
 
 ### /gcspy
 
@@ -1494,6 +1513,112 @@ Unmute a previously muted player.
 
 **Permissions:**
 - `eliteessentials.admin.unmute` - Use /unmute command
+
+## Ban Commands (Admin)
+
+### /ban <player> [reason]
+
+Permanently ban a player from the server.
+
+**Usage:**
+- `/ban Steve` - Ban Steve
+- `/ban Steve Griefing the spawn area` - Ban Steve with a reason
+
+**Behavior:**
+- Banned players are kicked immediately and cannot rejoin
+- If a reason is provided, it is shown to the banned player on kick and on future join attempts
+- Ban data persists across server restarts
+- You cannot ban yourself
+- Admin only
+
+**Permission:** `eliteessentials.admin.ban`
+
+### /tempban <player> <time> [reason]
+
+Temporarily ban a player for a specified duration.
+
+**Usage:**
+- `/tempban Steve 1h` - Ban Steve for 1 hour
+- `/tempban Steve 7d Repeated rule violations` - Ban Steve for 7 days with a reason
+
+**Time Format:**
+- `s` = seconds (e.g., `30s`)
+- `m` = minutes (e.g., `15m`)
+- `h` = hours (e.g., `2h`)
+- `d` = days (e.g., `7d`)
+
+**Behavior:**
+- Player is kicked immediately and cannot rejoin until the ban expires
+- Ban automatically expires after the specified duration
+- If a reason is provided, it is shown to the banned player
+- Admin only
+
+**Permission:** `eliteessentials.admin.tempban`
+
+### /ipban <player> [reason]
+
+Ban a player's IP address, preventing them from joining with any account.
+
+**Usage:**
+- `/ipban Steve` - Ban Steve's IP address
+- `/ipban Steve Alt account abuse` - Ban Steve's IP with a reason
+
+**Behavior:**
+- Bans the player's IP address, not just their username
+- Any account connecting from the banned IP will be rejected
+- Useful for preventing ban evasion with alt accounts
+- Admin only
+
+**Permission:** `eliteessentials.admin.ipban`
+
+### /unban <player>
+
+Remove a ban from a player.
+
+**Usage:**
+- `/unban Steve` - Unban Steve
+
+**Behavior:**
+- Removes both permanent and temporary bans
+- The player can rejoin the server after being unbanned
+- Shows an error if the player is not currently banned
+- Admin only
+
+**Permission:** `eliteessentials.admin.unban`
+
+### /unipban <player>
+
+Remove an IP ban from a player.
+
+**Usage:**
+- `/unipban Steve` - Remove the IP ban for Steve
+
+**Behavior:**
+- Removes the IP ban associated with the player
+- Any account from that IP can connect again
+- Shows an error if the player does not have an active IP ban
+- Admin only
+
+**Permission:** `eliteessentials.admin.unipban`
+
+## Freeze Command (Admin)
+
+### /freeze <player>
+
+Toggle freeze on a player, preventing them from moving.
+
+**Usage:**
+- `/freeze Steve` - Toggle freeze on Steve
+
+**Behavior:**
+- Frozen players cannot move, jump, or fly
+- Useful for moderation situations (e.g., investigating a player)
+- Toggle command: run again to unfreeze
+- The frozen player is notified when frozen/unfrozen
+- Freeze state persists until toggled off or player disconnects
+- Admin only
+
+**Permission:** `eliteessentials.admin.freeze`
 
 ## See Also
 

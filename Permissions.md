@@ -89,11 +89,22 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/mute <player> [reason]` | Admin |
 | `/unmute <player>` | Admin |
 | `/invsee <player>` | Admin |
+| `/afk` | Everyone |
 | `/nick <nickname>` | Admin |
 | `/nick off` | Admin |
 | `/nick <player> <nickname\|off>` | Admin+ |
 | `/realname <name>` | Admin |
+| `/clearchat` | Admin |
+| `/gcspy` | Admin |
+| `/gcset [chat]` | Everyone |
+| `/ban <player> [reason]` | Admin |
+| `/tempban <player> <time> [reason]` | Admin |
+| `/ipban <player> [reason]` | Admin |
+| `/unban <player>` | Admin |
+| `/unipban <player>` | Admin |
+| `/freeze <player>` | Admin |
 | `/alias` | Admin |
+| `/eemigration <source>` | Admin |
 | `/eliteessentials reload` | Admin |
 
 In Simple Mode, "Admin" means players with OP status or the `eliteessentials.admin.*` permission.
@@ -109,10 +120,12 @@ eliteessentials
 │   │   ├── delhome                 # /delhome command
 │   │   ├── homes                   # /homes command (GUI)
 │   │   ├── limit
-│   │   │   ├── <number>            # Max homes (e.g., limit.5)
+│   │   │   ├── <number>            # Max homes (any number, e.g., limit.5)
 │   │   │   └── unlimited           # Unlimited homes
+│   │   ├── cooldown
+│   │   │   └── <seconds>           # Custom cooldown (any number, e.g., cooldown.30)
 │   │   ├── warmup
-│   │   │   └── <seconds>           # Custom warmup (e.g., warmup.5)
+│   │   │   └── <seconds>           # Custom warmup (any number, e.g., warmup.5)
 │   │   └── bypass
 │   │       ├── cooldown            # Bypass home cooldown
 │   │       └── warmup              # Bypass home warmup
@@ -149,14 +162,15 @@ eliteessentials
 │   │   ├── set                     # /warpadmin create (Admin)
 │   │   ├── delete                  # /warpadmin delete (Admin)
 │   │   ├── admin                   # /warpadmin command (Admin)
-│   │   ├── setperm                 # /warpsetperm (Admin)
-│   │   ├── setdesc                 # /warpsetdesc (Admin)
+│   │   │                           # Also covers /warpsetperm and /warpsetdesc
 │   │   ├── <warpname>              # Access specific warp
 │   │   ├── limit
-│   │   │   ├── <number>            # Max warps player can create
+│   │   │   ├── <number>            # Max warps player can create (any number)
 │   │   │   └── unlimited           # Unlimited warp creation
+│   │   ├── cooldown
+│   │   │   └── <seconds>           # Custom cooldown (any number, e.g., cooldown.30)
 │   │   ├── warmup
-│   │   │   └── <seconds>           # Custom warmup (e.g., warmup.3)
+│   │   │   └── <seconds>           # Custom warmup (any number, e.g., warmup.3)
 │   │   └── bypass
 │   │       ├── cooldown            # Bypass warp cooldown
 │   │       └── warmup              # Bypass warp warmup
@@ -166,8 +180,10 @@ eliteessentials
 │   │   ├── set                     # /setspawn command (Admin)
 │   │   ├── protection
 │   │   │   └── bypass              # Bypass spawn protection
+│   │   ├── cooldown
+│   │   │   └── <seconds>           # Custom cooldown (any number, e.g., cooldown.30)
 │   │   ├── warmup
-│   │   │   └── <seconds>           # Custom warmup (e.g., warmup.3)
+│   │   │   └── <seconds>           # Custom warmup (any number, e.g., warmup.3)
 │   │   └── bypass
 │   │       ├── cooldown            # Bypass spawn cooldown
 │   │       └── warmup              # Bypass spawn warmup
@@ -183,8 +199,9 @@ eliteessentials
 │   │
 │   ├── misc                        # Utility commands
 │   │   ├── msg                     # /msg command
-│   │   ├── reply                   # /reply command (alias: /r)
+│   │   ├── reply                   # /reply command (alias: /r) - uses msg permission
 │   │   ├── groupchat               # /gc command (group chat)
+│   │   │   └── spy                 # /gcspy command (Admin)
 │   │   ├── chats                   # /chats command (list chats)
 │   │   ├── motd                    # /motd command
 │   │   ├── rules                   # /rules command
@@ -198,41 +215,43 @@ eliteessentials
 │   │   │   └── others              # View other players' join date
 │   │   ├── playtime                # /playtime command
 │   │   │   └── others              # View other players' playtime
+│   │   ├── afk                     # /afk command (Everyone)
 │   │   ├── god                     # /god command (Admin)
 │   │   │   ├── bypass
 │   │   │   │   └── cooldown        # Bypass god cooldown
 │   │   │   └── cooldown
-│   │   │       └── <seconds>       # Custom god cooldown
+│   │   │       └── <seconds>       # Custom god cooldown (any number)
 │   │   ├── heal                    # /heal command (Admin)
 │   │   │   ├── bypass
 │   │   │   │   └── cooldown        # Bypass heal cooldown
 │   │   │   └── cooldown
-│   │   │       └── <seconds>       # Custom heal cooldown
+│   │   │       └── <seconds>       # Custom heal cooldown (any number)
 │   │   ├── fly                     # /fly command (Admin)
 │   │   │   ├── bypass
 │   │   │   │   └── cooldown        # Bypass fly cooldown
 │   │   │   └── cooldown
-│   │   │       └── <seconds>       # Custom fly cooldown
+│   │   │       └── <seconds>       # Custom fly cooldown (any number)
 │   │   ├── flyspeed                # /flyspeed command (Admin)
 │   │   ├── broadcast               # /broadcast command (Admin)
+│   │   ├── clearchat               # /clearchat command (Admin)
 │   │   ├── clearinv                # /clearinv command (Admin)
 │   │   │   ├── bypass
 │   │   │   │   └── cooldown        # Bypass clearinv cooldown
 │   │   │   └── cooldown
-│   │   │       └── <seconds>       # Custom clearinv cooldown
+│   │   │       └── <seconds>       # Custom clearinv cooldown (any number)
 │   │   ├── trash                   # /trash command (Everyone)
 │   │   │   ├── bypass
 │   │   │   │   └── cooldown        # Bypass trash cooldown
 │   │   │   └── cooldown
-│   │   │       └── <seconds>       # Custom trash cooldown
+│   │   │       └── <seconds>       # Custom trash cooldown (any number)
 │   │   ├── repair                  # /repair command (Admin)
 │   │   │   ├── all                 # /repair all permission
 │   │   │   │   └── cooldown
-│   │   │   │       └── <seconds>   # Custom repair-all cooldown
+│   │   │   │       └── <seconds>   # Custom repair-all cooldown (any number)
 │   │   │   ├── bypass
 │   │   │   │   └── cooldown        # Bypass repair cooldown
 │   │   │   └── cooldown
-│   │   │       └── <seconds>       # Custom single-repair cooldown
+│   │   │       └── <seconds>       # Custom single-repair cooldown (any number)
 │   │   ├── vanish                  # /vanish command (Admin)
 │   │   ├── invsee                  # /invsee command (Admin)
 │   │   │   └── modify              # Move items in/out of target inventory
@@ -243,9 +262,6 @@ eliteessentials
 │   │   │   └── nickname
 │   │   │       ├── others          # Set/clear other players' nicknames
 │   │   │       └── lookup          # /realname lookup
-│   │   └── afk                     # /afk command (Everyone)
-│   │
-│   ├── ignore                      # Ignore commands
 │   │   └── ignore                  # /ignore and /unignore commands
 │   │
 │   ├── economy                     # Economy commands
@@ -319,9 +335,10 @@ eliteessentials
 | `eliteessentials.command.home.limit.unlimited` | Unlimited homes |
 | `eliteessentials.command.home.bypass.cooldown` | Bypass home command cooldown |
 | `eliteessentials.command.home.bypass.warmup` | Bypass home command warmup |
-| `eliteessentials.command.home.warmup.<seconds>` | Set custom home warmup |
+| `eliteessentials.command.home.cooldown.<seconds>` | Set custom home cooldown (any number) |
+| `eliteessentials.command.home.warmup.<seconds>` | Set custom home warmup (any number) |
 
-Home Limits: Common values are 1, 3, 5, 10, 20, unlimited
+Home Limits: Use any number (e.g., 1, 3, 5, 10, 20) or `unlimited`
 
 ### Teleport Commands
 
@@ -356,14 +373,13 @@ Home Limits: Common values are 1, 3, 5, 10, 20, unlimited
 | `eliteessentials.command.warp.<name>` | Teleport to a specific warp |
 | `eliteessentials.command.warp.set` | Use /warpadmin create (Admin) |
 | `eliteessentials.command.warp.delete` | Use /warpadmin delete (Admin) |
-| `eliteessentials.command.warp.admin` | Use /warpadmin for administration (Admin) |
-| `eliteessentials.command.warp.setperm` | Use /warpsetperm (Admin) |
-| `eliteessentials.command.warp.setdesc` | Use /warpsetdesc (Admin) |
-| `eliteessentials.command.warp.limit.<n>` | Set max warps player can create |
+| `eliteessentials.command.warp.admin` | Use /warpadmin, /warpsetperm, /warpsetdesc (Admin) |
+| `eliteessentials.command.warp.limit.<n>` | Set max warps player can create (any number) |
 | `eliteessentials.command.warp.limit.unlimited` | Unlimited warp creation |
 | `eliteessentials.command.warp.bypass.cooldown` | Bypass warp cooldown |
 | `eliteessentials.command.warp.bypass.warmup` | Bypass warp warmup |
-| `eliteessentials.command.warp.warmup.<seconds>` | Set custom warp warmup |
+| `eliteessentials.command.warp.cooldown.<seconds>` | Set custom warp cooldown (any number) |
+| `eliteessentials.command.warp.warmup.<seconds>` | Set custom warp warmup (any number) |
 
 Warp Permission System:
 - `warp.list` - Can see the warp list/GUI
@@ -379,7 +395,8 @@ Warp Permission System:
 | `eliteessentials.command.spawn.protection.bypass` | Bypass spawn protection |
 | `eliteessentials.command.spawn.bypass.cooldown` | Bypass spawn cooldown |
 | `eliteessentials.command.spawn.bypass.warmup` | Bypass spawn warmup |
-| `eliteessentials.command.spawn.warmup.<seconds>` | Set custom spawn warmup |
+| `eliteessentials.command.spawn.cooldown.<seconds>` | Set custom spawn cooldown (any number) |
+| `eliteessentials.command.spawn.warmup.<seconds>` | Set custom spawn warmup (any number) |
 
 ### Kit Commands
 
@@ -397,8 +414,9 @@ Warp Permission System:
 | Permission | Description |
 |------------|-------------|
 | `eliteessentials.command.misc.msg` | Use /msg for private messaging |
-| `eliteessentials.command.misc.reply` | Use /reply to reply to messages |
-| `eliteessentials.command.misc.groupchat` | Use /gc for group chat |
+| `eliteessentials.command.misc.reply` | Use /reply to reply to messages (uses same permission as /msg) |
+| `eliteessentials.command.misc.groupchat` | Use /gc for group chat and /gcset for default chat |
+| `eliteessentials.command.misc.groupchat.spy` | Use /gcspy to spy on all group chats (Admin) |
 | `eliteessentials.command.misc.chats` | Use /chats to list available chat channels |
 | `eliteessentials.command.misc.motd` | Use /motd to view message of the day |
 | `eliteessentials.command.misc.rules` | Use /rules to view server rules |
@@ -414,27 +432,28 @@ Warp Permission System:
 | `eliteessentials.command.misc.playtime.others` | Use /playtime to view other players' playtime |
 | `eliteessentials.command.misc.god` | Use /god to toggle invincibility (Admin) |
 | `eliteessentials.command.misc.god.bypass.cooldown` | Bypass god command cooldown |
-| `eliteessentials.command.misc.god.cooldown.<seconds>` | Set custom god cooldown |
+| `eliteessentials.command.misc.god.cooldown.<seconds>` | Set custom god cooldown (any number) |
 | `eliteessentials.command.misc.heal` | Use /heal to restore health (Admin) |
 | `eliteessentials.command.misc.heal.bypass.cooldown` | Bypass heal command cooldown |
-| `eliteessentials.command.misc.heal.cooldown.<seconds>` | Set custom heal cooldown |
+| `eliteessentials.command.misc.heal.cooldown.<seconds>` | Set custom heal cooldown (any number) |
 | `eliteessentials.command.misc.fly` | Use /fly to toggle flight (Admin) |
 | `eliteessentials.command.misc.fly.bypass.cooldown` | Bypass fly command cooldown |
-| `eliteessentials.command.misc.fly.cooldown.<seconds>` | Set custom fly cooldown |
+| `eliteessentials.command.misc.fly.cooldown.<seconds>` | Set custom fly cooldown (any number) |
 | `eliteessentials.command.misc.flyspeed` | Use /flyspeed to set fly speed (Admin) |
 | `eliteessentials.command.misc.broadcast` | Use /broadcast to send announcements (Admin) |
+| `eliteessentials.command.misc.clearchat` | Use /clearchat to clear chat (Admin) |
 | `eliteessentials.command.misc.clearinv` | Use /clearinv to clear inventory (Admin) |
 | `eliteessentials.command.misc.clearinv.bypass.cooldown` | Bypass clearinv cooldown |
-| `eliteessentials.command.misc.clearinv.cooldown.<seconds>` | Set custom clearinv cooldown |
+| `eliteessentials.command.misc.clearinv.cooldown.<seconds>` | Set custom clearinv cooldown (any number) |
 | `eliteessentials.command.misc.trash` | Use /trash to open disposal window (Everyone) |
 | `eliteessentials.command.misc.trash.bypass.cooldown` | Bypass trash cooldown |
-| `eliteessentials.command.misc.trash.cooldown.<seconds>` | Set custom trash cooldown |
-| `eliteessentials.command.misc.clearchat` | Use /clearchat to clear chat (Admin) |
+| `eliteessentials.command.misc.trash.cooldown.<seconds>` | Set custom trash cooldown (any number) |
+| `eliteessentials.command.misc.afk` | Use /afk to toggle AFK status (Everyone) |
 | `eliteessentials.command.misc.repair` | Use /repair to repair items (Admin) |
 | `eliteessentials.command.misc.repair.all` | Use /repair all to repair all items |
 | `eliteessentials.command.misc.repair.bypass.cooldown` | Bypass repair cooldown (single and all) |
-| `eliteessentials.command.misc.repair.cooldown.<seconds>` | Cooldown for single repair |
-| `eliteessentials.command.misc.repair.all.cooldown.<seconds>` | Cooldown for /repair all |
+| `eliteessentials.command.misc.repair.cooldown.<seconds>` | Cooldown for single repair (any number) |
+| `eliteessentials.command.misc.repair.all.cooldown.<seconds>` | Cooldown for /repair all (any number) |
 | `eliteessentials.bypass.cost.repair` | Bypass cost for /repair |
 | `eliteessentials.bypass.cost.repair.all` | Bypass cost for /repair all |
 | `eliteessentials.command.misc.sleeppercent` | Use /sleeppercent command (Admin) |
@@ -451,7 +470,7 @@ Warp Permission System:
 
 | Permission | Description |
 |------------|-------------|
-| `eliteessentials.command.misc.ignore` | Use /ignore and /unignore commands |
+| `eliteessentials.command.misc.ignore` | Use /ignore, /unignore, /ignore list, /unignore all commands |
 
 ### Chat Permissions
 
@@ -539,7 +558,7 @@ Set different costs per group using permissions. The lowest matching cost wins.
 
 Supported commands: `home`, `sethome`, `spawn`, `warp`, `back`, `rtp`, `tpa`, `tpahere`
 
-Common cost values: 0, 1, 2, 5, 10, 15, 20, 25, 50, 100, 250, 500, 1000
+Common cost values: Any whole number (e.g., 0, 5, 10, 25, 50, 100, 500, 1000)
 
 Examples:
 ```
@@ -548,6 +567,38 @@ eliteessentials.cost.rtp.100      # /rtp costs 100
 eliteessentials.cost.warp.0       # /warp is free
 eliteessentials.cost.spawn.10     # /spawn costs 10
 ```
+
+### Permission-Based Cooldowns
+
+Set different cooldown times per group using permissions. The lowest matching cooldown wins.
+
+| Permission | Description |
+|------------|-------------|
+| `eliteessentials.command.home.cooldown.<seconds>` | Set /home cooldown |
+| `eliteessentials.command.spawn.cooldown.<seconds>` | Set /spawn cooldown |
+| `eliteessentials.command.warp.cooldown.<seconds>` | Set /warp cooldown |
+| `eliteessentials.command.tp.cooldown.rtp.<seconds>` | Set /rtp cooldown |
+| `eliteessentials.command.tp.cooldown.back.<seconds>` | Set /back cooldown |
+| `eliteessentials.command.tp.cooldown.tpa.<seconds>` | Set /tpa cooldown |
+| `eliteessentials.command.tp.cooldown.tpahere.<seconds>` | Set /tpahere cooldown |
+| `eliteessentials.command.misc.god.cooldown.<seconds>` | Set /god cooldown |
+| `eliteessentials.command.misc.heal.cooldown.<seconds>` | Set /heal cooldown |
+| `eliteessentials.command.misc.fly.cooldown.<seconds>` | Set /fly cooldown |
+| `eliteessentials.command.misc.clearinv.cooldown.<seconds>` | Set /clearinv cooldown |
+| `eliteessentials.command.misc.trash.cooldown.<seconds>` | Set /trash cooldown |
+| `eliteessentials.command.misc.repair.cooldown.<seconds>` | Set /repair cooldown |
+| `eliteessentials.command.misc.repair.all.cooldown.<seconds>` | Set /repair all cooldown |
+| `eliteessentials.command.tp.top.cooldown.<seconds>` | Set /top cooldown |
+
+Examples:
+```
+eliteessentials.command.home.cooldown.30     # 30 second /home cooldown
+eliteessentials.command.tp.cooldown.rtp.60   # 60 second /rtp cooldown
+eliteessentials.command.misc.heal.cooldown.120  # 2 minute /heal cooldown
+eliteessentials.command.spawn.cooldown.0     # No /spawn cooldown
+```
+
+Note: Cooldown permissions require LuckPerms. The lowest value found wins (most favorable to player). Use any number of seconds you want.
 
 ### Permission-Based Warmups
 
@@ -571,7 +622,7 @@ eliteessentials.command.tp.warmup.rtp.10     # /rtp has 10s warmup
 eliteessentials.command.spawn.warmup.0       # Instant /spawn
 ```
 
-Note: Warmup permissions require LuckPerms. The lowest value found wins (most favorable to player).
+Note: Warmup permissions require LuckPerms. The lowest value found wins (most favorable to player). Use any number of seconds you want.
 
 ## Recommended Permission Sets
 
@@ -616,6 +667,7 @@ eliteessentials.command.mail.use
 eliteessentials.command.mail.send
 eliteessentials.command.misc.ignore
 eliteessentials.command.misc.trash
+eliteessentials.command.misc.afk
 ```
 
 ### VIP Group (Add to Default)
@@ -637,9 +689,13 @@ eliteessentials.command.misc.fly
 eliteessentials.command.misc.heal
 eliteessentials.command.misc.god
 eliteessentials.command.misc.broadcast
+eliteessentials.command.misc.clearchat
 eliteessentials.command.misc.vanish
 eliteessentials.command.misc.invsee
 eliteessentials.command.misc.invsee.modify
+eliteessentials.command.misc.repair
+eliteessentials.command.misc.repair.all
+eliteessentials.command.misc.groupchat.spy
 eliteessentials.command.tp.top
 eliteessentials.command.tp.tphere
 eliteessentials.command.spawn.protection.bypass
@@ -653,6 +709,10 @@ eliteessentials.command.misc.playtime.others
 eliteessentials.command.home.limit.20
 eliteessentials.admin.mute
 eliteessentials.admin.unmute
+eliteessentials.admin.ban
+eliteessentials.admin.tempban
+eliteessentials.admin.unban
+eliteessentials.admin.freeze
 ```
 
 ### Admin Group

@@ -90,6 +90,22 @@ This setting controls how command access is determined:
 | `invulnerabilitySeconds` | int | `5` | Seconds of invulnerability after RTP (0 = disabled) |
 | `cost` | double | `0.0` | Cost to use this command (requires economy enabled) |
 
+**Force World:**
+
+The `forceWorldEnabled` and `forceWorld` options allow you to force all RTP teleports to a specific world, regardless of the player's current world. This is useful if you want a dedicated exploration world.
+
+```json
+"rtp": {
+  "forceWorldEnabled": true,
+  "forceWorld": "explore"
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `forceWorldEnabled` | boolean | `false` | When true, RTP always teleports to the world specified in `forceWorld` |
+| `forceWorld` | string | `""` | The world name to force RTP to (case-sensitive, must match exact world name) |
+
 **Per-World RTP Ranges:**
 
 The `worldRanges` option allows you to set different min/max ranges for specific worlds. If a world is not listed, it uses the default `minRange` and `maxRange` values.
@@ -351,9 +367,25 @@ These commands are admin-only and support optional cooldowns that can be configu
 ```json
 "fly": {
   "enabled": true,
-  "cooldownSeconds": 0
+  "cooldownSeconds": 0,
+  "costPerMinute": 0.0,
+  "costPerMinuteDurationSeconds": 60,
+  "expiryWarningSeconds": [30, 10, 5]
 }
 ```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the /fly command |
+| `cooldownSeconds` | int | `0` | Cooldown between uses (0 = no cooldown) |
+| `costPerMinute` | double | `0.0` | Cost per use of /fly (0 = free/unlimited). When > 0, flight auto-disables after the duration |
+| `costPerMinuteDurationSeconds` | int | `60` | Duration in seconds of paid flight per use (default 60) |
+| `expiryWarningSeconds` | list | `[30, 10, 5]` | Seconds before expiry to send warnings. Empty list = no warnings |
+
+**Cost-Per-Minute Flight:**
+When `costPerMinute` is set to a value greater than 0 (requires economy enabled), each `/fly` use charges the player and enables flight for `costPerMinuteDurationSeconds` seconds. When the time runs out, flight is automatically disabled. Warning messages are sent at the configured intervals before expiry.
+
+**Bypass:** `eliteessentials.bypass.cost.fly` bypasses the cost-per-minute charge.
 
 #### Vanish
 
@@ -384,9 +416,20 @@ These commands are admin-only and support optional cooldowns that can be configu
 ```json
 "repair": {
   "enabled": true,
-  "cooldownSeconds": 0
+  "cooldownSeconds": 0,
+  "cooldownAllSeconds": 0,
+  "cost": 0.0,
+  "costAll": 0.0
 }
 ```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the /repair command |
+| `cooldownSeconds` | int | `0` | Cooldown for single item repair (0 = no cooldown) |
+| `cooldownAllSeconds` | int | `0` | Cooldown for /repair all (0 = no cooldown) |
+| `cost` | double | `0.0` | Cost for single item repair (requires economy enabled) |
+| `costAll` | double | `0.0` | Cost for /repair all (requires economy enabled) |
 
 #### Clear Inventory
 
@@ -433,7 +476,7 @@ In advanced permissions mode, you can set different cooldowns per group:
 - `eliteessentials.command.misc.<cmd>.bypass.cooldown` - Bypass cooldown entirely
 - `eliteessentials.command.misc.<cmd>.cooldown.<seconds>` - Set specific cooldown
 
-Common cooldown values: 30, 60, 120, 180, 300, 600, 900, 1800, 3600 seconds
+Common cooldown values: Any number of seconds (e.g., 30, 60, 120, 300, 600, 3600)
 
 ### Economy
 
@@ -610,6 +653,104 @@ When enabled, players can use `/ignore <player>` to block public and private mes
 | `enabled` | boolean | `true` | Enable/disable the /mute and /unmute commands |
 
 When enabled, admins can use `/mute <player> [reason]` to prevent players from sending any messages (public chat and private messages). Mute data is stored server-wide in `mutes.json` and persists across restarts.
+
+### Ban
+
+```json
+"ban": {
+  "enabled": true
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable ban commands (/ban, /unban, /tempban, /ipban, /unipban) |
+
+### Freeze
+
+```json
+"freeze": {
+  "enabled": true
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the /freeze command |
+
+### Nickname
+
+```json
+"nick": {
+  "enabled": false,
+  "allowColors": false,
+  "requireColorPermission": false,
+  "requireFormattingPermission": false
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `false` | Enable/disable the /nick and /realname commands |
+| `allowColors` | boolean | `false` | Allow players to use color codes in nicknames (admin-only in simple mode regardless) |
+| `requireColorPermission` | boolean | `false` | When true, only players with `nick.color` permission can use colors in nicknames |
+| `requireFormattingPermission` | boolean | `false` | When true, only players with `nick.formatting` permission can use formatting codes in nicknames |
+
+### Clear Chat
+
+```json
+"clearChat": {
+  "enabled": true
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the /clearchat command |
+
+### List (Online Players)
+
+```json
+"list": {
+  "enabled": true,
+  "maxPlayers": 100
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the /list command |
+| `maxPlayers` | int | `100` | Maximum players shown (for display purposes) |
+
+### Player Info
+
+```json
+"playerinfo": {
+  "enabled": true
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the /playerinfo command |
+
+### GUI Settings
+
+```json
+"gui": {
+  "playersPerTpaPage": 6,
+  "warpsPerPage": 6,
+  "homesPerPage": 6,
+  "kitsPerPage": 6
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `playersPerTpaPage` | int | `6` | Number of entries per page in the TPA/TPAHERE GUI |
+| `warpsPerPage` | int | `6` | Number of entries per page in the Warp GUI |
+| `homesPerPage` | int | `6` | Number of entries per page in the Homes GUI |
+| `kitsPerPage` | int | `6` | Number of entries per page in the Kits GUI |
 
 ### PlayTime Rewards
 

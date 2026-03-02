@@ -10,6 +10,9 @@ mods/
     config.json           - Configuration settings
     messages.json         - Customizable messages (localization)
     mutes.json            - Server-wide mute data
+    bans.json             - Permanent ban data
+    tempbans.json         - Temporary ban data (with expiration)
+    ipbans.json           - IP-based ban data
     warps.json            - Server warp locations
     spawn.json            - Per-world spawn locations
     kits.json             - Kit definitions
@@ -78,7 +81,9 @@ Each player has their own data file stored by UUID. This contains all player-spe
   "playTimeRewardsClaimed": ["hourly_bonus", "100h_vip"],
   "ignoredPlayers": [
     "6ba7b810-9dad-11d1-80b4-00c04fd430c8"
-  ]
+  ],
+  "nickname": "CoolPlayer",
+  "defaultGroupChat": "trade"
 }
 ```
 
@@ -95,6 +100,8 @@ Each player has their own data file stored by UUID. This contains all player-spe
 - `mail` - Array of mail messages
 - `playTimeRewardsClaimed` - Array of claimed one-time reward IDs
 - `ignoredPlayers` - Array of UUIDs of players being ignored
+- `nickname` - Display nickname (null if not set)
+- `defaultGroupChat` - Preferred group chat channel name (null if not set)
 
 ### warps.json
 
@@ -258,6 +265,70 @@ Stores server-wide mute data. Managed by the `/mute` and `/unmute` commands.
 - `reason` - Optional reason for the mute (may be null)
 - `mutedBy` - The admin who issued the mute
 - `mutedAt` - Unix timestamp when the mute was applied
+
+### bans.json
+
+Stores permanent ban data. Managed by the `/ban` and `/unban` commands.
+
+```json
+{
+  "550e8400-e29b-41d4-a716-446655440000": {
+    "playerName": "Steve",
+    "reason": "Griefing",
+    "bannedBy": "EliteScouter",
+    "bannedAt": 1704067200000
+  }
+}
+```
+
+**Structure:**
+- Top-level keys are player UUIDs (the banned player)
+- `playerName` - The banned player's username
+- `reason` - Optional reason for the ban (may be null)
+- `bannedBy` - The admin who issued the ban
+- `bannedAt` - Unix timestamp when the ban was applied
+
+### tempbans.json
+
+Stores temporary ban data with expiration. Managed by the `/tempban` command. Expired bans are cleaned up automatically.
+
+```json
+{
+  "550e8400-e29b-41d4-a716-446655440000": {
+    "playerName": "Steve",
+    "reason": "Repeated rule violations",
+    "bannedBy": "EliteScouter",
+    "bannedAt": 1704067200000,
+    "expiresAt": 1704672000000
+  }
+}
+```
+
+**Structure:**
+- Same as bans.json, plus:
+- `expiresAt` - Unix timestamp when the ban expires
+
+### ipbans.json
+
+Stores IP-based ban data. Managed by the `/ipban` and `/unipban` commands.
+
+```json
+{
+  "192.168.1.100": {
+    "playerName": "Steve",
+    "reason": "Alt account abuse",
+    "bannedBy": "EliteScouter",
+    "bannedAt": 1704067200000
+  }
+}
+```
+
+**Structure:**
+- Top-level keys are IP addresses
+- `playerName` - The player whose IP was banned
+- `reason` - Optional reason for the ban
+- `bannedBy` - The admin who issued the ban
+- `bannedAt` - Unix timestamp when the ban was applied
 
 ### messages.json
 

@@ -390,6 +390,74 @@ Yes, use `;` to separate commands:
 
 By default, no. Real join/quit messages are suppressed for vanished players, and fake messages are sent when toggling vanish.
 
+## AFK
+
+### How does AFK work?
+
+`/afk` toggles your AFK status. When AFK, an `[AFK]` prefix appears before your name in the tab list. Moving automatically removes AFK status. There is also an auto-AFK feature that marks players as AFK after a configurable period of inactivity.
+
+### Can I disable the AFK broadcast?
+
+Yes, set `afk.broadcastAfk` to `false` in config.json to stop broadcasting when players go AFK or return.
+
+### Does AFK affect playtime rewards?
+
+By default, yes. When `afk.excludeFromRewards` is `true` (the default), AFK players do not accumulate reward time.
+
+## Nicknames
+
+### How do I enable nicknames?
+
+Set `nick.enabled` to `true` in config.json and reload. Nicknames are disabled by default.
+
+### Can players use colors in nicknames?
+
+By default, anyone who can use `/nick` can use color codes. To restrict this, set `nick.requireColorPermission` to `true` and grant `eliteessentials.command.misc.nick.color` only to players who should have color access.
+
+### How do I find a player's real name?
+
+Use `/realname <nickname>` to look up who is behind a nickname. This requires the `eliteessentials.command.misc.nickname.lookup` permission.
+
+## Bans
+
+### How do I ban a player?
+
+Use `/ban <player> [reason]` for a permanent ban, `/tempban <player> <time> [reason]` for a temporary ban, or `/ipban <player> [reason]` to ban their IP address.
+
+### What time formats does /tempban support?
+
+Use `s` for seconds, `m` for minutes, `h` for hours, `d` for days. Examples: `30m`, `2h`, `7d`.
+
+### How do I unban a player?
+
+Use `/unban <player>` to remove a regular ban, or `/unipban <player>` to remove an IP ban.
+
+## Freeze
+
+### How does freeze work?
+
+`/freeze <player>` prevents a player from moving. Run the command again to unfreeze them. Useful for moderation situations like investigating a player.
+
+## Group Chat
+
+### How do I set a default group chat?
+
+Use `/gcset <chat>` to set your preferred chat channel. After that, `/gc <message>` sends to that channel by default without needing to specify it each time. Use `/gcset` with no argument to see your current default.
+
+### How do I spy on group chats?
+
+Admins can use `/gcspy` to toggle spy mode. When enabled, you see all group chat messages from all channels, even ones you are not a member of.
+
+## Flight Cost-Per-Minute
+
+### How do I charge players for flight?
+
+Set `fly.costPerMinute` to a value greater than 0 in config.json (requires economy enabled). Each `/fly` use charges the player and enables flight for `fly.costPerMinuteDurationSeconds` seconds (default 60). Flight auto-disables when time runs out.
+
+### Can VIP players bypass the fly cost?
+
+Yes, grant them the `eliteessentials.bypass.cost.fly` permission.
+
 ## Chat Formatting
 
 ### How do I customize chat formats per group?

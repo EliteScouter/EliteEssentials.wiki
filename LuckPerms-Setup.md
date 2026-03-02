@@ -50,6 +50,12 @@ Copy and paste these commands into your server console:
 /lp group default permission set eliteessentials.command.economy.baltop true
 /lp group default permission set eliteessentials.command.mail.use true
 /lp group default permission set eliteessentials.command.mail.send true
+/lp group default permission set eliteessentials.command.misc.afk true
+/lp group default permission set eliteessentials.command.misc.trash true
+/lp group default permission set eliteessentials.command.misc.ignore true
+/lp group default permission set eliteessentials.command.misc.playerinfo true
+/lp group default permission set eliteessentials.command.misc.joindate true
+/lp group default permission set eliteessentials.command.misc.playtime true
 ```
 
 This gives all players:
@@ -62,6 +68,8 @@ This gives all players:
 - Help command to see available commands
 - Economy commands (wallet, pay, baltop)
 - Mail system access
+- AFK toggle, trash disposal, ignore system
+- Player info, join date, and playtime commands
 
 ### Step 2: Set Up Warp Permissions
 
@@ -102,8 +110,6 @@ Option B: Individual Permissions (Granular Control)
 /lp group admin permission set eliteessentials.command.warp.set true
 /lp group admin permission set eliteessentials.command.warp.delete true
 /lp group admin permission set eliteessentials.command.warp.admin true
-/lp group admin permission set eliteessentials.command.warp.setperm true
-/lp group admin permission set eliteessentials.command.warp.setdesc true
 /lp group admin permission set eliteessentials.command.kit.create true
 /lp group admin permission set eliteessentials.command.kit.delete true
 /lp group admin permission set eliteessentials.command.misc.god true
@@ -124,6 +130,23 @@ Option B: Individual Permissions (Granular Control)
 /lp group admin permission set eliteessentials.admin.sendmessage true
 /lp group admin permission set eliteessentials.admin.rtp true
 /lp group admin permission set eliteessentials.command.economy.wallet.admin true
+/lp group admin permission set eliteessentials.command.economy.wallet.others true
+/lp group admin permission set eliteessentials.command.misc.clearchat true
+/lp group admin permission set eliteessentials.command.misc.groupchat.spy true
+/lp group admin permission set eliteessentials.command.misc.nick true
+/lp group admin permission set eliteessentials.command.misc.nickname.others true
+/lp group admin permission set eliteessentials.command.misc.nickname.lookup true
+/lp group admin permission set eliteessentials.command.misc.playerinfo.others true
+/lp group admin permission set eliteessentials.command.misc.joindate.others true
+/lp group admin permission set eliteessentials.command.misc.playtime.others true
+/lp group admin permission set eliteessentials.admin.mute true
+/lp group admin permission set eliteessentials.admin.unmute true
+/lp group admin permission set eliteessentials.admin.ban true
+/lp group admin permission set eliteessentials.admin.tempban true
+/lp group admin permission set eliteessentials.admin.ipban true
+/lp group admin permission set eliteessentials.admin.unban true
+/lp group admin permission set eliteessentials.admin.unipban true
+/lp group admin permission set eliteessentials.admin.freeze true
 ```
 
 ### Step 4: Add Users to Groups
@@ -194,6 +217,12 @@ VIP players get:
 /lp group moderator permission set eliteessentials.command.misc.god true
 /lp group moderator permission set eliteessentials.command.misc.vanish true
 /lp group moderator permission set eliteessentials.command.misc.broadcast true
+/lp group moderator permission set eliteessentials.command.misc.clearchat true
+/lp group moderator permission set eliteessentials.command.misc.invsee true
+/lp group moderator permission set eliteessentials.command.misc.invsee.modify true
+/lp group moderator permission set eliteessentials.command.misc.repair true
+/lp group moderator permission set eliteessentials.command.misc.repair.all true
+/lp group moderator permission set eliteessentials.command.misc.groupchat.spy true
 /lp group moderator permission set eliteessentials.command.tp.top true
 /lp group moderator permission set eliteessentials.command.tp.tphere true
 /lp group moderator permission set eliteessentials.command.spawn.protection.bypass true
@@ -201,18 +230,30 @@ VIP players get:
 /lp group moderator permission set eliteessentials.command.tp.bypass.warmup true
 /lp group moderator permission set eliteessentials.command.warp.use true
 /lp group moderator permission set eliteessentials.command.economy.wallet.others true
+/lp group moderator permission set eliteessentials.command.misc.playerinfo.others true
+/lp group moderator permission set eliteessentials.command.misc.joindate.others true
+/lp group moderator permission set eliteessentials.command.misc.playtime.others true
 /lp group moderator permission set eliteessentials.command.home.limit.20 true
+/lp group moderator permission set eliteessentials.admin.mute true
+/lp group moderator permission set eliteessentials.admin.unmute true
+/lp group moderator permission set eliteessentials.admin.ban true
+/lp group moderator permission set eliteessentials.admin.tempban true
+/lp group moderator permission set eliteessentials.admin.unban true
+/lp group moderator permission set eliteessentials.admin.freeze true
 ```
 
 Moderators get:
 - Flight, heal, god mode, vanish
-- Broadcast announcements
+- Broadcast announcements, clear chat
+- Inventory viewer with modification
+- Repair items, spy on group chats
 - Teleport to top, teleport players to them
 - Bypass spawn protection for building
 - No cooldowns or warmups
 - Access to all warps
-- Can check other players' wallets
+- Can check other players' wallets, player info, join dates, playtime
 - 20 homes
+- Mute, ban, tempban, unban, freeze players
 
 ### Builder Group
 
@@ -258,7 +299,27 @@ Set different cooldowns per group (lowest value wins):
 /lp group premium permission set eliteessentials.command.misc.heal.bypass.cooldown true
 ```
 
-Supported commands: god, fly, repair, clearinv, top, heal
+Supported commands: god, fly, repair, clearinv, top, heal, trash
+
+### Permission-Based Cooldowns for Teleport Commands
+
+Set different cooldowns per group for teleport commands:
+
+```
+# Default players: 60 second home cooldown
+/lp group default permission set eliteessentials.command.home.cooldown.60 true
+
+# VIP players: 30 second home cooldown
+/lp group vip permission set eliteessentials.command.home.cooldown.30 true
+
+# Default players: 120 second spawn cooldown
+/lp group default permission set eliteessentials.command.spawn.cooldown.120 true
+
+# Default players: 60 second warp cooldown
+/lp group default permission set eliteessentials.command.warp.cooldown.60 true
+```
+
+Supported commands: home, spawn, warp (plus tp commands via `tp.cooldown.<cmd>.<seconds>`)
 
 ### Permission-Based Command Costs
 
@@ -310,6 +371,17 @@ Supported warmup permissions:
 - `eliteessentials.command.tp.warmup.tpa.<seconds>` - /tpa warmup
 - `eliteessentials.command.tp.warmup.tpahere.<seconds>` - /tpahere warmup
 
+Supported cooldown permissions (same pattern):
+- `eliteessentials.command.home.cooldown.<seconds>` - /home cooldown
+- `eliteessentials.command.spawn.cooldown.<seconds>` - /spawn cooldown
+- `eliteessentials.command.warp.cooldown.<seconds>` - /warp cooldown
+- `eliteessentials.command.tp.cooldown.rtp.<seconds>` - /rtp cooldown
+- `eliteessentials.command.tp.cooldown.back.<seconds>` - /back cooldown
+- `eliteessentials.command.tp.cooldown.tpa.<seconds>` - /tpa cooldown
+- `eliteessentials.command.tp.cooldown.tpahere.<seconds>` - /tpahere cooldown
+
+Use any number of seconds you want. The lowest value found wins (most favorable to player).
+
 ## Chat Channel Permissions
 
 For permission-based chat channels (not group-based):
@@ -334,8 +406,9 @@ eliteessentials.command.home.home          # /home
 eliteessentials.command.home.sethome       # /sethome
 eliteessentials.command.home.delhome       # /delhome
 eliteessentials.command.home.homes         # /homes (GUI)
-eliteessentials.command.home.limit.<n>     # Max homes (1, 3, 5, 10, 20, unlimited)
-eliteessentials.command.home.warmup.<seconds>  # Custom warmup
+eliteessentials.command.home.limit.<n>     # Max homes (any number, or unlimited)
+eliteessentials.command.home.cooldown.<seconds>    # Custom cooldown (any number)
+eliteessentials.command.home.warmup.<seconds>      # Custom warmup (any number)
 eliteessentials.command.home.bypass.cooldown
 eliteessentials.command.home.bypass.warmup
 ```
@@ -351,12 +424,14 @@ eliteessentials.command.tp.rtp             # /rtp
 eliteessentials.command.tp.back            # /back
 eliteessentials.command.tp.back.ondeath    # /back after death
 eliteessentials.command.tp.top             # /top (Admin)
+eliteessentials.command.tp.top.bypass.cooldown     # Bypass top cooldown
+eliteessentials.command.tp.top.cooldown.<seconds>  # Custom top cooldown (any number)
 eliteessentials.command.tp.tphere          # /tphere (Admin)
 eliteessentials.command.tp.bypass.cooldown
-eliteessentials.command.tp.bypass.warmup
 eliteessentials.command.tp.bypass.cooldown.rtp
 eliteessentials.command.tp.bypass.cooldown.back
 eliteessentials.command.tp.bypass.cooldown.tpa
+eliteessentials.command.tp.bypass.warmup
 eliteessentials.command.tp.bypass.warmup.rtp
 eliteessentials.command.tp.cooldown.<cmd>.<seconds>
 eliteessentials.command.tp.warmup.<cmd>.<seconds>
@@ -370,12 +445,11 @@ eliteessentials.command.warp.use           # Teleport to ALL public warps
 eliteessentials.command.warp.<name>        # Teleport to specific warp
 eliteessentials.command.warp.set           # /warpadmin create (Admin)
 eliteessentials.command.warp.delete        # /warpadmin delete (Admin)
-eliteessentials.command.warp.admin         # /warpadmin (Admin)
-eliteessentials.command.warp.setperm       # /warpsetperm (Admin)
-eliteessentials.command.warp.setdesc       # /warpsetdesc (Admin)
+eliteessentials.command.warp.admin         # /warpadmin, /warpsetperm, /warpsetdesc (Admin)
 eliteessentials.command.warp.limit.<n>     # Max warps player can create
 eliteessentials.command.warp.limit.unlimited
-eliteessentials.command.warp.warmup.<seconds>  # Custom warmup
+eliteessentials.command.warp.cooldown.<seconds>    # Custom cooldown (any number)
+eliteessentials.command.warp.warmup.<seconds>      # Custom warmup (any number)
 eliteessentials.command.warp.bypass.cooldown
 eliteessentials.command.warp.bypass.warmup
 ```
@@ -386,7 +460,8 @@ eliteessentials.command.warp.bypass.warmup
 eliteessentials.command.spawn.use          # /spawn
 eliteessentials.command.spawn.set          # /setspawn (Admin)
 eliteessentials.command.spawn.protection.bypass  # Build in spawn area
-eliteessentials.command.spawn.warmup.<seconds>   # Custom warmup
+eliteessentials.command.spawn.cooldown.<seconds>    # Custom cooldown (any number)
+eliteessentials.command.spawn.warmup.<seconds>      # Custom warmup (any number)
 eliteessentials.command.spawn.bypass.cooldown
 eliteessentials.command.spawn.bypass.warmup
 ```
@@ -407,7 +482,8 @@ eliteessentials.command.kit.bypass.cooldown
 ```
 eliteessentials.command.misc.msg           # /msg
 eliteessentials.command.misc.reply         # /reply
-eliteessentials.command.misc.groupchat     # /gc
+eliteessentials.command.misc.groupchat     # /gc, /gcset
+eliteessentials.command.misc.groupchat.spy # /gcspy (Admin)
 eliteessentials.command.misc.chats         # /chats
 eliteessentials.command.misc.motd          # /motd
 eliteessentials.command.misc.rules         # /rules
@@ -415,6 +491,17 @@ eliteessentials.command.misc.discord       # /discord
 eliteessentials.command.misc.list          # /list
 eliteessentials.command.misc.eehelp        # /eehelp
 eliteessentials.command.misc.seen          # /seen
+eliteessentials.command.misc.playerinfo    # /playerinfo (own info)
+eliteessentials.command.misc.playerinfo.others  # /playerinfo <player>
+eliteessentials.command.misc.joindate      # /joindate (own)
+eliteessentials.command.misc.joindate.others    # /joindate <player>
+eliteessentials.command.misc.playtime      # /playtime (own)
+eliteessentials.command.misc.playtime.others    # /playtime <player>
+eliteessentials.command.misc.afk           # /afk
+eliteessentials.command.misc.ignore        # /ignore, /unignore
+eliteessentials.command.misc.trash         # /trash
+eliteessentials.command.misc.trash.bypass.cooldown
+eliteessentials.command.misc.trash.cooldown.<seconds>
 eliteessentials.command.misc.god           # /god (Admin)
 eliteessentials.command.misc.god.bypass.cooldown
 eliteessentials.command.misc.god.cooldown.<seconds>
@@ -432,11 +519,18 @@ eliteessentials.command.misc.repair        # /repair (Admin)
 eliteessentials.command.misc.repair.all    # /repair all
 eliteessentials.command.misc.repair.bypass.cooldown
 eliteessentials.command.misc.repair.cooldown.<seconds>
+eliteessentials.command.misc.repair.all.cooldown.<seconds>
 eliteessentials.command.misc.broadcast     # /broadcast (Admin)
+eliteessentials.command.misc.clearchat     # /clearchat (Admin)
 eliteessentials.command.misc.clearinv      # /clearinv (Admin)
 eliteessentials.command.misc.clearinv.bypass.cooldown
 eliteessentials.command.misc.clearinv.cooldown.<seconds>
 eliteessentials.command.misc.sleeppercent  # /sleeppercent (Admin)
+eliteessentials.command.misc.nick          # /nick (Admin)
+eliteessentials.command.misc.nick.color    # Use colors in nicknames
+eliteessentials.command.misc.nick.formatting  # Use formatting in nicknames
+eliteessentials.command.misc.nickname.others  # Set other players' nicknames
+eliteessentials.command.misc.nickname.lookup  # /realname (Admin)
 ```
 
 ### Economy Commands
@@ -476,8 +570,11 @@ eliteessentials.bypass.cost.back           # Bypass back cost
 eliteessentials.bypass.cost.rtp            # Bypass RTP cost
 eliteessentials.bypass.cost.tpa            # Bypass TPA cost
 eliteessentials.bypass.cost.tpahere        # Bypass TPAHere cost
+eliteessentials.bypass.cost.fly            # Bypass fly cost-per-minute
 eliteessentials.bypass.cost.heal           # Bypass heal cost
 eliteessentials.bypass.cost.top            # Bypass top cost
+eliteessentials.bypass.cost.repair         # Bypass /repair cost
+eliteessentials.bypass.cost.repair.all     # Bypass /repair all cost
 ```
 
 ### Permission-Based Costs
@@ -495,6 +592,14 @@ eliteessentials.admin.reload               # /ee reload
 eliteessentials.admin.alias                # /alias commands
 eliteessentials.admin.sendmessage          # /sendmessage (console/admin)
 eliteessentials.admin.rtp                  # /rtp <player> [world] (console/admin)
+eliteessentials.admin.mute                 # /mute
+eliteessentials.admin.unmute               # /unmute
+eliteessentials.admin.ban                  # /ban
+eliteessentials.admin.tempban              # /tempban
+eliteessentials.admin.ipban                # /ipban
+eliteessentials.admin.unban                # /unban
+eliteessentials.admin.unipban              # /unipban
+eliteessentials.admin.freeze               # /freeze
 ```
 
 ## Troubleshooting

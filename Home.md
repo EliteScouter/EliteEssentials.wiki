@@ -35,9 +35,10 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 - **Kit System** - Configurable item kits with clickable GUI, cooldowns, one-time restrictions, and command execution on claim
 - **God Mode** - Toggle invincibility for admins
 - **Heal** - Restore full health
-- **Flight** - Toggle creative flight with adjustable speed (`/fly` and `/flyspeed`)
+- **Flight** - Toggle creative flight with adjustable speed (`/fly` and `/flyspeed`), optional cost-per-minute for paid flight
 - **Vanish** - Hide from other players with fake join/leave messages
 - **Repair** - Repair items in hand or all items
+- **Inventory Viewer** - View and optionally modify other players' inventories (`/invsee`)
 - **Private Messaging** - Send private messages with `/msg` and `/reply`
 - **Communication** - MOTD system with color codes, placeholders, and clickable URLs
 - **Per-World MOTDs** - Configure unique welcome messages for each world
@@ -46,19 +47,25 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 - **Broadcast** - Send server-wide announcements
 - **Auto Broadcast** - Automatic scheduled announcements with multi-line support
 - **Clear Inventory** - Clear all items from inventory (admin)
+- **Trash** - Open a disposal window to permanently delete unwanted items
 - **Help Command** - `/eehelp` shows commands based on player permissions
-- **Player Info** - `/seen` shows player join date, last seen, and play time; `/joindate` and `/playtime` with separate self/others permissions
+- **Player Info** - `/seen` shows player join date, last seen, and play time; `/joindate` and `/playtime` with separate self/others permissions; `/playerinfo` for detailed player stats
+- **AFK System** - Toggle AFK status with `/afk`, auto-AFK on inactivity, tab list prefix, broadcast notifications
+- **Nickname System** - Set display nicknames with `/nick`, look up real names with `/realname`, optional color/formatting permissions
 
 ### Chat & Communication
 - **Group-Based Chat Formatting** - Customize chat appearance by player group with priority system
 - **LuckPerms Prefix/Suffix** - Display LuckPerms prefixes and suffixes in chat with `{prefix}`, `{suffix}`, `{group}` placeholders
 - **PlaceholderAPI Integration** - Use placeholders from other plugins, and provide EE placeholders to other plugins
 - **Group Chat Channels** - Private chat channels for groups, permission-based access, or range-limited proximity chat
+- **Default Group Chat** - Set your preferred chat channel with `/gcset` so `/gc` sends there by default
+- **Group Chat Spy** - Admins can monitor all group chat channels with `/gcspy`
 - **Join Messages** - Customizable join messages with first-join tracking
 - **Quit Messages** - Customizable leave messages
 - **Death Messages** - Customizable death messages with killer and cause information (fully configurable in messages.json)
 - **Player Colors** - Optional color code support in player chat
 - **Clear Chat** - Admin command to clear chat for all players (`/clearchat`)
+- **Ignore System** - Block messages from specific players with `/ignore`
 
 ### Economy System (Optional)
 - **Wallet** - View and manage player balances
@@ -87,6 +94,9 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 ### Protection & Security
 - **Spawn Protection** - Protect spawn area from building/breaking, PvP, and all damage
 - **Per-World Spawn Protection** - Each world with `/setspawn` is protected
+- **Ban System** - Permanent bans (`/ban`), temporary bans (`/tempban`), and IP bans (`/ipban`) with reasons
+- **Freeze** - Freeze players in place for moderation (`/freeze`)
+- **Mute** - Prevent players from chatting (`/mute`)
 
 ### Permission System
 - **Simple Mode** - Commands are either available to Everyone or Admin only
