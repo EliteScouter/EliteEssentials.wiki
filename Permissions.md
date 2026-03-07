@@ -67,7 +67,8 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/trash` | Everyone |
 | `/top` | Admin |
 | `/god` | Admin |
-| `/heal` | Admin |
+| `/heal` | Everyone |
+| `/heal <player>` | Admin |
 | `/fly` | Admin |
 | `/flyspeed` | Admin |
 | `/vanish` | Admin |
@@ -195,7 +196,8 @@ eliteessentials
 │   │   ├── create                  # /kit create (Admin)
 │   │   ├── delete                  # /kit delete (Admin)
 │   │   └── bypass
-│   │       └── cooldown            # Bypass kit cooldowns
+│   │       ├── cooldown            # Bypass kit cooldowns
+│   │       └── onetime             # Bypass one-time kit restrictions (claim repeatedly)
 │   │
 │   ├── misc                        # Utility commands
 │   │   ├── msg                     # /msg command
@@ -221,7 +223,8 @@ eliteessentials
 │   │   │   │   └── cooldown        # Bypass god cooldown
 │   │   │   └── cooldown
 │   │   │       └── <seconds>       # Custom god cooldown (any number)
-│   │   ├── heal                    # /heal command (Admin)
+│   │   ├── heal                    # /heal command (self)
+│   │   │   ├── others              # Heal other players
 │   │   │   ├── bypass
 │   │   │   │   └── cooldown        # Bypass heal cooldown
 │   │   │   └── cooldown
@@ -408,6 +411,7 @@ Warp Permission System:
 | `eliteessentials.command.kit.create` | Use /kit create (Admin) |
 | `eliteessentials.command.kit.delete` | Use /kit delete (Admin) |
 | `eliteessentials.command.kit.bypass.cooldown` | Bypass kit cooldowns |
+| `eliteessentials.command.kit.bypass.onetime` | Bypass one-time kit restrictions (claim repeatedly) |
 
 ### Utility Commands
 
@@ -433,7 +437,8 @@ Warp Permission System:
 | `eliteessentials.command.misc.god` | Use /god to toggle invincibility (Admin) |
 | `eliteessentials.command.misc.god.bypass.cooldown` | Bypass god command cooldown |
 | `eliteessentials.command.misc.god.cooldown.<seconds>` | Set custom god cooldown (any number) |
-| `eliteessentials.command.misc.heal` | Use /heal to restore health (Admin) |
+| `eliteessentials.command.misc.heal` | Use /heal to restore your own health |
+| `eliteessentials.command.misc.heal.others` | Use /heal to heal other players |
 | `eliteessentials.command.misc.heal.bypass.cooldown` | Bypass heal command cooldown |
 | `eliteessentials.command.misc.heal.cooldown.<seconds>` | Set custom heal cooldown (any number) |
 | `eliteessentials.command.misc.fly` | Use /fly to toggle flight (Admin) |
@@ -704,6 +709,7 @@ eliteessentials.command.tp.bypass.warmup
 eliteessentials.command.warp.use
 eliteessentials.command.economy.wallet.others
 eliteessentials.command.misc.playerinfo.others
+eliteessentials.command.misc.heal.others
 eliteessentials.command.misc.joindate.others
 eliteessentials.command.misc.playtime.others
 eliteessentials.command.home.limit.20

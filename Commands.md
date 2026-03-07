@@ -68,7 +68,8 @@ This page documents all commands available in EliteEssentials.
 | `/trash` | Open disposal window to trash items | Everyone |
 | `/top` | Teleport to highest block | Admin |
 | `/god` | Toggle invincibility | Admin |
-| `/heal` | Restore full health | Admin |
+| `/heal` | Restore your health | Everyone |
+| `/heal <player>` | Restore another player's health | Admin |
 | `/fly` | Toggle flight mode | Admin |
 | `/flyspeed <speed>` | Set fly speed (1-100 or reset) | Admin |
 | `/vanish` | Toggle invisibility to other players | Admin |
@@ -427,6 +428,7 @@ The `/kit <name>` syntax is designed to work with NPCs. Assign `/kit knight` to 
 - `eliteessentials.command.kit.gui` - Permission to open the kit GUI
 - `eliteessentials.command.kit.<name>` - Permission to claim a specific kit
 - `eliteessentials.command.kit.bypass.cooldown` - Bypass kit cooldowns
+- `eliteessentials.command.kit.bypass.onetime` - Bypass one-time kit restrictions (claim repeatedly)
 
 ### /kit create <name> <cooldown> <onetime>
 
@@ -1096,16 +1098,30 @@ Toggle invincibility mode.
 - Persists until toggled off or server restart
 - Admin only
 
-### /heal
+### /heal [player]
 
-Fully restore your health.
+Restore health to full. Self or target player.
 
 **Usage:**
-- `/heal` - Restore to full health
+- `/heal` - Heal yourself (requires `misc.heal`)
+- `/heal <name>` - Heal another player (requires `misc.heal.others`)
 
 **Behavior:**
 - Instantly sets health to maximum
-- Admin only
+- Self-heal: simple mode = everyone when enabled; cooldown applies per config
+- Heal others: simple mode = OP only when enabled; no cooldown
+- Target receives a notification when healed by someone else
+
+**Permissions:**
+- `eliteessentials.command.misc.heal` - Heal yourself
+- `eliteessentials.command.misc.heal.others` - Heal other players
+- `eliteessentials.command.misc.heal.bypass.cooldown` - Skip cooldown
+- `eliteessentials.command.misc.heal.cooldown.<seconds>` - Custom cooldown
+
+**Message keys (messages.json):**
+- `healSuccess`, `healFailed` - Self heal messages
+- `healOthersSuccess` - "You have healed {player} to full health!"
+- `healTargetNotify` - "You have been healed by {player}!"
 
 ### /fly
 
