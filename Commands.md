@@ -11,8 +11,12 @@ This page documents all commands available in EliteEssentials.
 | `/delhome <name>` | Delete a home | Everyone |
 | `/homes` | Open homes GUI | Everyone |
 | `/back` | Return to previous location | Everyone |
-| `/spawn` | Teleport to spawn | Everyone |
-| `/setspawn` | Set server spawn location | Admin |
+| `/spawn [name]` | Teleport to spawn (nearest or named when perWorld) | Everyone |
+| `/setspawn [name]` | Set spawn (named when perWorld=true) | Admin |
+| `/delspawn <name>` | Delete a named spawn point | Admin |
+| `/spawns` | List spawn points in current world | Admin |
+| `/setfirstjoinspawn` | Set first-join spawn for new players | Admin |
+| `/delfirstjoinspawn` | Remove first-join spawn point | Admin |
 | `/rtp` | Random teleport | Everyone |
 | `/rtp <player>` | Admin: RTP player in their world | Admin |
 | `/rtp <player> <world>` | Admin: RTP player to specific world | Admin |
@@ -62,9 +66,12 @@ This page documents all commands available in EliteEssentials.
 | `/unban <player>` | Unban a player | Admin |
 | `/unipban <player>` | Remove an IP ban | Admin |
 | `/freeze <player>` | Toggle freeze on a player | Admin |
+| `/warn <player> [reason]` | Add a warning to a player | Admin |
+| `/warnings [player]` | List warnings for self or target | Admin |
+| `/clearwarnings <player>` | Clear all warnings for a player | Admin |
 | `/broadcast <message>` | Broadcast to all players | Admin |
 | `/clearchat` | Clear chat for all players | Admin |
-| `/clearinv` | Clear all inventory items | Admin |
+| `/clearinv [player]` | Clear inventory (self or target) | Admin |
 | `/trash` | Open disposal window to trash items | Everyone |
 | `/top` | Teleport to highest block | Admin |
 | `/god` | Toggle invincibility | Admin |
@@ -161,30 +168,59 @@ Return to your previous location.
 
 ## Spawn Commands
 
-### /spawn
+### /spawn [name]
 
 Teleport to the server spawn point.
 
 **Usage:**
-- `/spawn` - Teleport to spawn
+- `/spawn` - Teleport to nearest/default spawn
+- `/spawn <name>` - When `spawn.perWorld` is true, teleport to a named spawn (world name)
 
 **Behavior:**
-- Teleports to the location set by `/setspawn`
+- Teleports to the location set by `/setspawn` (or the current world's spawn when perWorld is true)
 - If no spawn is set, displays an error message
 - Supports warmup and cooldown
 
-### /setspawn
+### /setspawn [name]
 
 Set the server spawn location at your current position.
 
 **Usage:**
-- `/setspawn` - Set spawn at your current location
+- `/setspawn` - Set spawn at your current location (main world or current world)
+- `/setspawn <name>` - When `spawn.perWorld` is true, set a named spawn for the current world
 
 **Behavior:**
-- Saves your current position as the server spawn
+- Saves your current position as the spawn
 - This location is used for `/spawn` teleports
 - Also used as the center for spawn protection (if enabled)
 - Persisted to `spawn.json`
+
+**Permission:** Admin only
+
+### /delspawn <name>
+
+Delete a named spawn point (when per-world spawns are enabled).
+
+**Usage:**
+- `/delspawn explore` - Remove the spawn for world "explore"
+
+**Permission:** Admin only
+
+### /spawns
+
+List all spawn points in the current world (when per-world spawns are enabled).
+
+**Permission:** Admin only
+
+### /setfirstjoinspawn
+
+Set the location where new players (first join) spawn. When set, new players will spawn here instead of the default world spawn.
+
+**Permission:** Admin only
+
+### /delfirstjoinspawn
+
+Remove the first-join spawn point. New players will then use the default spawn.
 
 **Permission:** Admin only
 
@@ -998,12 +1034,13 @@ When AFK, your name appears as `[AFK] YourName` in the player list. If `tabList.
 | `showInTabList` | boolean | `true` | Show `[AFK]` prefix in tab list |
 | `excludeFromRewards` | boolean | `true` | Exclude AFK players from PlayTime Rewards |
 
-### /clearinv
+### /clearinv [player]
 
-Clear all items from your inventory.
+Clear all items from your inventory or another player's inventory.
 
 **Usage:**
-- `/clearinv` - Clear all inventory items
+- `/clearinv` - Clear your own inventory (in-game)
+- `/clearinv <player>` - Clear the target player's inventory (admin or console)
 
 **Aliases:** `/clearinventory`, `/ci`
 
@@ -1011,6 +1048,7 @@ Clear all items from your inventory.
 - Clears all items from hotbar, storage, armor, utility, and tool slots
 - Shows count of items cleared
 - Cannot be undone - use with caution!
+- From console, you must specify a player: `/clearinv <player>`
 - Admin only
 
 ### /clearchat
@@ -1635,6 +1673,56 @@ Toggle freeze on a player, preventing them from moving.
 - Admin only
 
 **Permission:** `eliteessentials.admin.freeze`
+
+## Warn Commands (Admin)
+
+### /warn <player> [reason]
+
+Add a warning to a player. Warnings are stored per player and can trigger automatic punishment when a threshold is reached.
+
+**Usage:**
+- `/warn Steve` - Add a warning to Steve (no reason)
+- `/warn Steve Spamming in chat` - Add a warning with a reason
+
+**Behavior:**
+- The warned player is notified (if online)
+- If `warn.autoPunishThreshold` is set in config, reaching that many warnings triggers automatic punishment (ban or tempban)
+- Optional reason is stored and shown in `/warnings`
+- Admin only
+
+**Permissions:**
+- `eliteessentials.admin.warn` - Use /warn command
+
+**Configuration:** See [Configuration](Configuration) — `warn` section (enabled, autoPunishThreshold, autoPunishAction, autoPunishTempbanMinutes, clearAfterPunishment).
+
+### /warnings [player]
+
+List warnings for yourself or another player.
+
+**Usage:**
+- `/warnings` - List your own warnings
+- `/warnings Steve` - List Steve's warnings (admin)
+
+**Behavior:**
+- Shows each warning with reason, who issued it, and when
+- Admins can view any player's warnings
+- Everyone can view their own warnings when the feature is enabled
+
+**Permission:** `eliteessentials.admin.warn` (viewing others requires admin; self may be configurable)
+
+### /clearwarnings <player>
+
+Clear all warnings for a player.
+
+**Usage:**
+- `/clearwarnings Steve` - Remove all warnings from Steve
+
+**Behavior:**
+- Permanently removes all warnings for the target player
+- Shows how many warnings were cleared
+- Admin only
+
+**Permission:** `eliteessentials.admin.clearwarnings`
 
 ## See Also
 

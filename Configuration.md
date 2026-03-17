@@ -678,6 +678,28 @@ When enabled, admins can use `/mute <player> [reason]` to prevent players from s
 |--------|------|---------|-------------|
 | `enabled` | boolean | `true` | Enable/disable the /freeze command |
 
+### Warn
+
+```json
+"warn": {
+  "enabled": true,
+  "autoPunishThreshold": 3,
+  "autoPunishAction": "tempban",
+  "autoPunishTempbanMinutes": 1440,
+  "clearAfterPunishment": true
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the /warn, /warnings, /clearwarnings commands |
+| `autoPunishThreshold` | int | `3` | Number of warnings before automatic punishment. Set to 0 to disable |
+| `autoPunishAction` | string | `"tempban"` | Action when threshold is reached: `"ban"` or `"tempban"` |
+| `autoPunishTempbanMinutes` | int | `1440` | Duration in minutes for tempban (only when autoPunishAction is tempban). 1440 = 24 hours |
+| `clearAfterPunishment` | boolean | `true` | Whether to clear all warnings after auto-punishment is applied |
+
+When a player reaches the warning threshold, the configured action runs automatically (permanent ban or tempban). The player is kicked and notified. Data is stored in `warns.json`.
+
 ### Nickname
 
 ```json

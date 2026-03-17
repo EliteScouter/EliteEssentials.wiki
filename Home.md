@@ -97,6 +97,7 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 - **Ban System** - Permanent bans (`/ban`), temporary bans (`/tempban`), and IP bans (`/ipban`) with reasons
 - **Freeze** - Freeze players in place for moderation (`/freeze`)
 - **Mute** - Prevent players from chatting (`/mute`)
+- **Warning System** - `/warn`, `/warnings`, `/clearwarnings` with optional auto-punish (ban/tempban) at configurable threshold
 
 ### Permission System
 - **Simple Mode** - Commands are either available to Everyone or Admin only

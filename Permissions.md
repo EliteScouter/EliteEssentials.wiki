@@ -30,6 +30,10 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/back` | Everyone |
 | `/spawn` | Everyone |
 | `/setspawn` | Admin |
+| `/delspawn <name>` | Admin |
+| `/spawns` | Admin |
+| `/setfirstjoinspawn` | Admin |
+| `/delfirstjoinspawn` | Admin |
 | `/rtp` | Everyone |
 | `/rtp <player>` | Admin |
 | `/rtp <player> <world>` | Admin |
@@ -104,6 +108,9 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/unban <player>` | Admin |
 | `/unipban <player>` | Admin |
 | `/freeze <player>` | Admin |
+| `/warn <player> [reason]` | Admin |
+| `/warnings [player]` | Everyone (self); Admin (others) |
+| `/clearwarnings <player>` | Admin |
 | `/alias` | Admin |
 | `/eemigration <source>` | Admin |
 | `/eliteessentials reload` | Admin |
@@ -179,6 +186,10 @@ eliteessentials
 │   ├── spawn                       # Spawn category
 │   │   ├── use                     # /spawn command
 │   │   ├── set                     # /setspawn command (Admin)
+│   │   ├── delete                  # /delspawn command (Admin)
+│   │   ├── list                    # /spawns command (Admin)
+│   │   ├── setfirstjoin            # /setfirstjoinspawn (Admin)
+│   │   ├── delfirstjoin            # /delfirstjoinspawn (Admin)
 │   │   ├── protection
 │   │   │   └── bypass              # Bypass spawn protection
 │   │   ├── cooldown
@@ -321,7 +332,9 @@ eliteessentials
     ├── ipban                       # /ipban command
     ├── unban                       # /unban command
     ├── unipban                     # /unipban command
-    └── freeze                      # /freeze command
+    ├── freeze                      # /freeze command
+    ├── warn                        # /warn, /warnings commands
+    └── clearwarnings               # /clearwarnings command
 ```
 
 ## Complete Permission Reference (Advanced Mode)
@@ -395,6 +408,10 @@ Warp Permission System:
 |------------|-------------|
 | `eliteessentials.command.spawn.use` | Use /spawn to teleport to spawn |
 | `eliteessentials.command.spawn.set` | Use /setspawn to set spawn location (Admin) |
+| `eliteessentials.command.spawn.delete` | Use /delspawn to delete a spawn point (Admin) |
+| `eliteessentials.command.spawn.list` | Use /spawns to list spawn points (Admin) |
+| `eliteessentials.command.spawn.setfirstjoin` | Use /setfirstjoinspawn (Admin) |
+| `eliteessentials.command.spawn.delfirstjoin` | Use /delfirstjoinspawn (Admin) |
 | `eliteessentials.command.spawn.protection.bypass` | Bypass spawn protection |
 | `eliteessentials.command.spawn.bypass.cooldown` | Bypass spawn cooldown |
 | `eliteessentials.command.spawn.bypass.warmup` | Bypass spawn warmup |
@@ -528,6 +545,8 @@ Note: The /eco command uses `eliteessentials.admin.*` permission.
 | `eliteessentials.admin.unban` | Use /unban to remove player bans |
 | `eliteessentials.admin.unipban` | Use /unipban to remove IP bans |
 | `eliteessentials.admin.freeze` | Use /freeze to freeze players |
+| `eliteessentials.admin.warn` | Use /warn and /warnings commands |
+| `eliteessentials.admin.clearwarnings` | Use /clearwarnings to clear a player's warnings |
 
 **Alias Permission Bypass (1.1.13+):**
 The alias system uses two-gate permission enforcement:
@@ -719,6 +738,8 @@ eliteessentials.admin.ban
 eliteessentials.admin.tempban
 eliteessentials.admin.unban
 eliteessentials.admin.freeze
+eliteessentials.admin.warn
+eliteessentials.admin.clearwarnings
 ```
 
 ### Admin Group

@@ -10,6 +10,7 @@ mods/
     config.json           - Configuration settings
     messages.json         - Customizable messages (localization)
     mutes.json            - Server-wide mute data
+    warns.json            - Player warnings (for /warn, /warnings, /clearwarnings)
     bans.json             - Permanent ban data
     tempbans.json         - Temporary ban data (with expiration)
     ipbans.json           - IP-based ban data
@@ -265,6 +266,31 @@ Stores server-wide mute data. Managed by the `/mute` and `/unmute` commands.
 - `reason` - Optional reason for the mute (may be null)
 - `mutedBy` - The admin who issued the mute
 - `mutedAt` - Unix timestamp when the mute was applied
+
+### warns.json
+
+Stores player warnings. Managed by the `/warn`, `/warnings`, and `/clearwarnings` commands.
+
+```json
+{
+  "550e8400-e29b-41d4-a716-446655440000": [
+    {
+      "reason": "Spamming in chat",
+      "warnedBy": "EliteScouter",
+      "warnedAt": 1704067200000
+    }
+  ]
+}
+```
+
+**Structure:**
+- Top-level keys are player UUIDs (the warned player)
+- Each value is an array of warning entries
+- `reason` - Optional reason for the warning (may be null)
+- `warnedBy` - The admin who issued the warning
+- `warnedAt` - Unix timestamp when the warning was applied
+
+When `warn.autoPunishThreshold` is reached, automatic punishment (ban or tempban) can be applied; see Configuration.
 
 ### bans.json
 
