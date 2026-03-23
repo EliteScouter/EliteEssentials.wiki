@@ -1,8 +1,89 @@
 # Data Storage
 
-EliteEssentials stores all persistent data in JSON files within the mod's data folder.
+EliteEssentials supports three storage backends, configurable via `config.json`. By default, all data is stored in JSON files. You can optionally switch to an embedded H2 database or an external MySQL/MariaDB server.
 
-## Data Folder Location
+## Storage Backends
+
+### JSON (Default)
+
+File-based storage in the mod's data folder. Zero setup, works out of the box. This is the original storage method and remains the default.
+
+### H2 (Embedded SQL)
+
+An embedded Java SQL database that runs in-process. No external software required. The database file is stored in the plugin data folder. Provides better performance and data integrity than JSON for larger servers.
+
+To enable, set `storage.storageType` to `"h2"` in `config.json`:
+```json
+"storage": {
+  "storageType": "h2"
+}
+```
+
+### MySQL / MariaDB (External SQL)
+
+An external SQL database for multi-server networks. Player data is shared across all connected servers. When a player joins, data is loaded fresh from the database rather than relying on stale cache.
+
+To enable, set `storage.storageType` to `"mysql"` and configure the connection:
+```json
+"storage": {
+  "storageType": "mysql",
+  "mysql": {
+    "host": "localhost",
+    "port": 3306,
+    "database": "eliteessentials",
+    "username": "root",
+    "password": "",
+    "tablePrefix": "ee_",
+    "connectionPool": {
+      "maximumPoolSize": 10,
+      "minimumIdle": 2,
+      "connectionTimeout": 30000
+    }
+  }
+}
+```
+
+### Migrating from JSON to SQL
+
+Use the `/eemigrate` command to copy all existing JSON data (players, warps, spawns, first-join spawn) into the configured SQL database. The command:
+
+- Reports progress during migration
+- Continues on individual record failures (logs the UUID/identifier)
+- Reports a summary on completion (total migrated, failed, elapsed time)
+- Refuses to run when `storageType` is `"json"`
+- Checks if target tables are empty before migrating
+
+**Steps:**
+1. Set `storage.storageType` to `"h2"` or `"mysql"` in `config.json`
+2. Restart the server (or `/ee reload`) so the SQL backend initializes
+3. Run `/eemigrate` as an admin
+4. Verify the migration summary
+
+### SQL Schema
+
+All SQL table names use the configured `tablePrefix` (default `ee_`). Tables are created automatically on first startup. Schema versioning is tracked in a `{prefix}schema_version` table for future migrations.
+
+Tables created:
+- `ee_players` — core player data (uuid, name, nickname, timestamps, wallet, etc.)
+- `ee_homes` — player home locations
+- `ee_back_history` — back location history
+- `ee_kit_claims` — one-time kit claims
+- `ee_kit_cooldowns` — kit cooldown timestamps
+- `ee_playtime_claims` — playtime reward claims
+- `ee_ignored_players` — ignore list
+- `ee_mailbox` — player mail
+- `ee_ip_history` — IP address history
+- `ee_balance_notifications` — pending balance change notifications
+- `ee_warps` — server warps
+- `ee_spawns` — per-world spawn points
+- `ee_first_join_spawn` — first-join spawn location
+- `ee_schema_version` — schema version tracking
+
+## JSON Data Folder Location
+
+## JSON Data Folder Location
+
+When using JSON storage (default), data is stored in files within the mod's data folder.
 
 ```
 mods/

@@ -528,3 +528,41 @@ For servers with many players:
 ### How do I request a new feature?
 
 Open an issue on the [GitHub repository](https://github.com/EliteScouter/EliteEssentials/issues) with the "feature request" label.
+
+## SQL Database Storage
+
+### How do I switch from JSON to SQL?
+
+1. Set `storage.storageType` to `"h2"` (embedded) or `"mysql"` (external) in `config.json`
+2. If using MySQL, configure the `mysql` connection settings (host, port, database, username, password)
+3. Restart the server
+4. Run `/eemigrate` to transfer your existing JSON data to the SQL database
+
+### What is the difference between H2 and MySQL?
+
+**H2** is an embedded database that runs inside the plugin. No external software needed. Good for single-server setups that want SQL performance.
+
+**MySQL/MariaDB** is an external database server. Required for multi-server networks where player data needs to be shared across servers.
+
+### Do I need to create the database tables manually?
+
+No. EliteEssentials creates all tables and indexes automatically on first startup. Schema versioning ensures future updates can migrate the database structure without manual intervention.
+
+### Can I switch back to JSON after using SQL?
+
+Yes. Set `storage.storageType` back to `"json"` and restart. Your original JSON files are not modified during migration, so they serve as a backup. However, any data changes made while using SQL will not be reflected in the JSON files.
+
+### What happens if the database connection fails?
+
+Read failures return safe defaults (null/empty) without crashing. Write failures are logged and retried on the next save cycle. If the database is completely unreachable on startup, the plugin falls back to JSON storage and logs an error.
+
+### Can multiple servers share the same MySQL database?
+
+Yes. Configure each server with the same MySQL connection settings. Use the same `tablePrefix` so they share tables. Player data is loaded fresh from the database on each join to avoid stale caches across servers.
+
+### How do I configure the connection pool?
+
+The `connectionPool` section under `mysql` controls HikariCP settings:
+- `maximumPoolSize` (default 10) — max concurrent connections
+- `minimumIdle` (default 2) — minimum idle connections kept open
+- `connectionTimeout` (default 30000) — milliseconds to wait for a connection before timing out

@@ -137,3 +137,43 @@ If automatic migration doesn't work, you can manually import data:
 - [Commands](Commands) - All available commands
 - [Configuration](Configuration) - Configuration options
 - [Data Storage](Data-Storage) - How data is stored
+
+## JSON to SQL Migration
+
+If you are switching from JSON file storage to SQL (H2 or MySQL), use the `/eemigrate` command to transfer all existing data.
+
+### Prerequisites
+
+1. Set `storage.storageType` to `"h2"` or `"mysql"` in `config.json`
+2. If using MySQL, configure the `mysql` connection settings
+3. Restart the server so the SQL backend initializes and creates tables
+
+### Running the Migration
+
+Run `/eemigrate` as an admin. The command will:
+
+- Read all player JSON files from `players/` and write each into the SQL database
+- Read `warps.json` and import all warps
+- Read `spawn.json` and import spawn data
+- Read `firstjoinspawn.json` and import the first-join spawn
+
+### Migration Output
+
+```
+Starting JSON to SQL migration...
+Migrating player data... 150/150
+Migrating warps... 12/12
+Migrating spawns... 3/3
+Migration complete!
+- Records migrated: 165
+- Records failed: 0
+- Time elapsed: 2.3s
+```
+
+### Important Notes
+
+- The command refuses to run if `storageType` is `"json"` (you must configure a SQL backend first)
+- If the target SQL tables already contain data, the command will warn you before proceeding
+- Individual record failures are logged with the specific UUID/identifier and do not stop the migration
+- No server restart is required after migration
+- Your original JSON files are not modified or deleted — they remain as a backup

@@ -1100,6 +1100,56 @@ Custom help entries are stored in `mods/EliteEssentials/custom_help.json`. This 
 
 Each entry respects its config enabled flag and permission checks. Entries reload with `/ee reload`.
 
+## Storage
+
+```json
+"storage": {
+  "storageType": "json",
+  "mysql": {
+    "host": "localhost",
+    "port": 3306,
+    "database": "eliteessentials",
+    "username": "root",
+    "password": "",
+    "tablePrefix": "ee_",
+    "connectionPool": {
+      "maximumPoolSize": 10,
+      "minimumIdle": 2,
+      "connectionTimeout": 30000
+    }
+  }
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `storageType` | string | `"json"` | Storage backend: `"json"`, `"h2"`, or `"mysql"` |
+| `mysql.host` | string | `"localhost"` | MySQL server hostname |
+| `mysql.port` | int | `3306` | MySQL server port |
+| `mysql.database` | string | `"eliteessentials"` | Database name |
+| `mysql.username` | string | `"root"` | Database username |
+| `mysql.password` | string | `""` | Database password |
+| `mysql.tablePrefix` | string | `"ee_"` | Prefix for all SQL table names |
+| `mysql.connectionPool.maximumPoolSize` | int | `10` | Maximum concurrent database connections |
+| `mysql.connectionPool.minimumIdle` | int | `2` | Minimum idle connections kept open |
+| `mysql.connectionPool.connectionTimeout` | long | `30000` | Milliseconds to wait for a connection |
+
+**Storage Types:**
+
+- `"json"` (default) — File-based storage. No setup required. Same behavior as previous versions.
+- `"h2"` — Embedded SQL database. Database file stored in the plugin data folder. No external software needed. The `mysql` config section is ignored.
+- `"mysql"` — External MySQL/MariaDB database. Configure the `mysql` section with your connection details. Required for multi-server setups where player data needs to be shared.
+
+**Fallback Behavior:**
+- If `storageType` is set to an unrecognized value, the plugin logs an error and falls back to `"json"`
+- If a database connection or schema migration fails on startup, the plugin falls back to `"json"` to prevent data loss
+
+**Multi-Server (MySQL):**
+When multiple servers connect to the same MySQL database, player data is loaded fresh from the database on each join rather than relying on stale cache. Data is flushed to the database and evicted from cache on disconnect.
+
+**Migration:**
+Use `/eemigrate` to transfer existing JSON data to the configured SQL database. See [Migration](Migration) for details.
+
 ## Command Costs
 
 EliteEssentials supports charging players for using commands when the economy system is enabled.

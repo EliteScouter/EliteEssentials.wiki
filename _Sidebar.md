@@ -14,6 +14,7 @@
 ### Reference
 - [Placeholders](Placeholders)
 - [Data Storage](Data-Storage)
+- [SQL Storage Setup](Data-Storage#storage-backends)
 - [Chat Formatting](Chat-Formatting)
 - [Migration](Migration)
 

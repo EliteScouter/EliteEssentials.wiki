@@ -111,6 +111,15 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 - **Command Chains** - Execute multiple commands with one alias
 - **Silent Mode** - Suppress teleport messages for cleaner experience
 
+### SQL Database Storage
+- **Three storage backends** - JSON (default), H2 (embedded), or MySQL/MariaDB (external)
+- **Zero-setup H2** - Embedded database with no external software required
+- **Multi-server MySQL** - Share player data across multiple servers
+- **`/eemigrate` command** - Migrate existing JSON data to SQL
+- **Automatic schema management** - Tables created on first startup with versioned migrations
+- **Async writes** - SQL writes on background thread, in-memory cache for online players
+- **Graceful shutdown** - Pending writes flushed before connection pool closes
+
 ### Full Localization
 - All 100+ player-facing messages are configurable
 - Color code support throughout
