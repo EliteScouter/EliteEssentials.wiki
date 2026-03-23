@@ -536,7 +536,8 @@ Open an issue on the [GitHub repository](https://github.com/EliteScouter/EliteEs
 1. Set `storage.storageType` to `"h2"` (embedded) or `"mysql"` (external) in `config.json`
 2. If using MySQL, configure the `mysql` connection settings (host, port, database, username, password)
 3. Restart the server
-4. Run `/eemigrate` to transfer your existing JSON data to the SQL database
+4. Run `/eemigration sql` to transfer your existing JSON data to the SQL database
+5. Run `/eemigration cleanup` to move old JSON files into a `backup/` folder
 
 ### What is the difference between H2 and MySQL?
 

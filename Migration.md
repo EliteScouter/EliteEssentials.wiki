@@ -15,6 +15,8 @@ Migrate data from another essentials plugin to EliteEssentials.
 - `/eemigration hyssentials` - Migrate from leclowndu93150's Hyssentials
 - `/eemigration essentialsplus` - Migrate from fof1092's EssentialsPlus
 - `/eemigration homesplus` - Migrate from HomesPlus
+- `/eemigration sql [force]` - Migrate JSON data into configured SQL database
+- `/eemigration cleanup` - Move migrated JSON files into backup/ folder
 
 **Behavior:**
 - Checks if the source plugin's data folder exists
@@ -140,7 +142,7 @@ If automatic migration doesn't work, you can manually import data:
 
 ## JSON to SQL Migration
 
-If you are switching from JSON file storage to SQL (H2 or MySQL), use the `/eemigrate` command to transfer all existing data.
+If you are switching from JSON file storage to SQL (H2 or MySQL), use `/eemigration sql [force]` to transfer all existing data. This is part of the same `/eemigration` command used for plugin migrations.
 
 ### Prerequisites
 
@@ -150,30 +152,43 @@ If you are switching from JSON file storage to SQL (H2 or MySQL), use the `/eemi
 
 ### Running the Migration
 
-Run `/eemigrate` as an admin. The command will:
+Run `/eemigration sql` as an admin. The command will:
 
 - Read all player JSON files from `players/` and write each into the SQL database
 - Read `warps.json` and import all warps
 - Read `spawn.json` and import spawn data
 - Read `firstjoinspawn.json` and import the first-join spawn
 
+If the SQL tables already contain data, the command will warn you. Use `/eemigration sql force` to overwrite existing SQL data.
+
 ### Migration Output
 
 ```
-Starting JSON to SQL migration...
-Migrating player data... 150/150
-Migrating warps... 12/12
-Migrating spawns... 3/3
+Starting JSON to SQL migration (h2)...
+  Migrating 150 player file(s)...
+  Players: 150 migrated, 0 failed.
+  Migrating 12 warp(s)...
+  Warps: 12 migrated.
+  Migrating 3 spawn point(s)...
+  Spawns: 3 migrated.
+  First-join spawn migrated.
 Migration complete!
-- Records migrated: 165
-- Records failed: 0
+- Players migrated: 150
+- Warps migrated: 12
+- Spawns migrated: 3
+- First-join spawn migrated: yes
 - Time elapsed: 2.3s
 ```
+
+### Post-Migration Cleanup
+
+After verifying the migration, run `/eemigration cleanup` to move old JSON files (`players/`, `warps.json`, `spawn.json`, `firstjoinspawn.json`, `player_index.json`) into a `backup/` subfolder. This keeps your data folder clean.
+
+You can delete the `backup/` folder once you've confirmed everything works on SQL.
 
 ### Important Notes
 
 - The command refuses to run if `storageType` is `"json"` (you must configure a SQL backend first)
-- If the target SQL tables already contain data, the command will warn you before proceeding
 - Individual record failures are logged with the specific UUID/identifier and do not stop the migration
-- No server restart is required after migration
-- Your original JSON files are not modified or deleted — they remain as a backup
+- No server restart is required after migration — in-memory caches are reloaded automatically
+- Your original JSON files are not modified or deleted by the migration itself (use `cleanup` to move them)

@@ -45,19 +45,26 @@ To enable, set `storage.storageType` to `"mysql"` and configure the connection:
 
 ### Migrating from JSON to SQL
 
-Use the `/eemigrate` command to copy all existing JSON data (players, warps, spawns, first-join spawn) into the configured SQL database. The command:
+Use `/eemigration sql [force]` to copy all existing JSON data (players, warps, spawns, first-join spawn) into the configured SQL database. The command:
 
 - Reports progress during migration
 - Continues on individual record failures (logs the UUID/identifier)
 - Reports a summary on completion (total migrated, failed, elapsed time)
 - Refuses to run when `storageType` is `"json"`
-- Checks if target tables are empty before migrating
+- Checks if target tables are empty before migrating; use `force` to overwrite
 
 **Steps:**
 1. Set `storage.storageType` to `"h2"` or `"mysql"` in `config.json`
 2. Restart the server (or `/ee reload`) so the SQL backend initializes
-3. Run `/eemigrate` as an admin
+3. Run `/eemigration sql` as an admin
 4. Verify the migration summary
+5. Run `/eemigration cleanup` to move old JSON files into `backup/`
+
+### Post-Migration Cleanup
+
+After migrating to SQL, run `/eemigration cleanup` to move the now-unused JSON files (`players/`, `warps.json`, `spawn.json`, `firstjoinspawn.json`, `player_index.json`) into a `backup/` subfolder. This keeps your data folder clean and avoids confusion about which files are active.
+
+The command only works when `storageType` is not `"json"`. You can safely delete the `backup/` folder once you've confirmed SQL is working correctly.
 
 ### SQL Schema
 
@@ -78,8 +85,6 @@ Tables created:
 - `ee_spawns` — per-world spawn points
 - `ee_first_join_spawn` — first-join spawn location
 - `ee_schema_version` — schema version tracking
-
-## JSON Data Folder Location
 
 ## JSON Data Folder Location
 
