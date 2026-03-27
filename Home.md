@@ -13,6 +13,7 @@ Welcome to the official wiki for **EliteEssentials**, a server-side essentials m
 - [Configuration](Configuration)
 - [Permissions](Permissions)
 - [LuckPerms Setup](LuckPerms-Setup)
+- [Admin UI Panel](Admin-UI)
 - [Placeholders](Placeholders)
 - [Data Storage](Data-Storage)
 - [Chat Formatting](Chat-Formatting)
@@ -105,6 +106,17 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 - **Bypass Permissions** - Allow specific players to bypass cooldowns, warmups, and costs
 - **Permission-Based Limits** - Home limits, warp limits, and cooldowns per group
 - **LuckPerms Integration** - Full support for LuckPerms permission management
+
+### Admin UI Panel
+- **Graphical Dashboard** - Full admin panel accessible via `/admin` command
+- **Player Management** - View online players, kick, heal, freeze, teleport from the UI
+- **Ban/Mute/Warn Management** - Ban, tempban, IP ban, mute, and warn players through the panel
+- **Server Stats** - Live TPS, memory, uptime, and player count
+- **Activity Log** - Audit trail of all admin actions (bans, kicks, mutes, economy changes, etc.)
+- **Economy Management** - Check, set, add, remove player balances with top balance leaderboard
+- **Teleport Management** - View, teleport to, and delete warps and spawns
+- **Player Data Viewer** - Look up player homes, back history, and kit claims with management actions
+- **Granular Permissions** - Each action in the panel checks its own permission node
 
 ### Command Aliases
 - **Custom Aliases** - Create shortcut commands (e.g., `/explore` -> `/warp explore`)

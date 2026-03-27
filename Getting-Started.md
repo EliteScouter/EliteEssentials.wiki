@@ -56,6 +56,7 @@ mods/
     autobroadcast.json    - Auto broadcast configuration
     groupchat.json        - Group chat channels
     aliases.json          - Command aliases
+    activity_log.json     - Admin action audit log
     playtime_rewards.json - PlayTime reward definitions
     players/              - Per-player data folder
       <uuid>.json         - Individual player data files

@@ -81,6 +81,7 @@ Tables created:
 - `ee_mailbox` — player mail
 - `ee_ip_history` — IP address history
 - `ee_balance_notifications` — pending balance change notifications
+- `ee_activity_log` — admin action audit log (bans, kicks, mutes, economy, etc.)
 - `ee_warps` — server warps
 - `ee_spawns` — per-world spawn points
 - `ee_first_join_spawn` — first-join spawn location
@@ -95,6 +96,7 @@ mods/
   EliteEssentials/
     config.json           - Configuration settings
     messages.json         - Customizable messages (localization)
+    activity_log.json     - Admin action audit log (bans, kicks, mutes, etc.)
     mutes.json            - Server-wide mute data
     warns.json            - Player warnings (for /warn, /warnings, /clearwarnings)
     bans.json             - Permanent ban data
@@ -599,6 +601,39 @@ Stores automatic broadcast configurations.
 - `random` - If true, picks random message; if false, cycles sequentially
 - `requirePlayers` - Only broadcast when players are online
 - `messages` - Array of messages (use `\n` for multi-line)
+
+### activity_log.json
+
+Stores the admin action audit log. Used by the Admin UI Activity tab. Maximum 200 entries are kept (oldest are removed when the limit is reached).
+
+```json
+[
+  {
+    "type": "BAN",
+    "admin": "EliteScouter",
+    "target": "Steve",
+    "detail": "Griefing",
+    "timestamp": 1704067200000
+  },
+  {
+    "type": "KICK",
+    "admin": "EliteScouter",
+    "target": "Alex",
+    "detail": "kicked from admin UI",
+    "timestamp": 1704067100000
+  }
+]
+```
+
+**Structure:**
+- Array of log entries (most recent first)
+- `type` - Action type (BAN, TEMPBAN, IPBAN, UNBAN, MUTE, UNMUTE, WARN, CLEARWARNINGS, KICK, FREEZE, UNFREEZE, ECONOMY, DELWARP, DELSPAWN, CLEARBACK, RESETKITS, DELHOME)
+- `admin` - Username of the admin who performed the action
+- `target` - Username of the affected player
+- `detail` - Additional details about the action
+- `timestamp` - Unix timestamp in milliseconds
+
+When using SQL storage, this data is stored in the `ee_activity_log` table instead.
 
 ### playtime_rewards.json
 

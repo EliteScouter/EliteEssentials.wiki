@@ -114,6 +114,7 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/alias` | Admin |
 | `/eemigration <source>` | Admin |
 | `/eliteessentials reload` | Admin |
+| `/admin` | Admin |
 
 In Simple Mode, "Admin" means players with OP status or the `eliteessentials.admin.*` permission.
 
@@ -334,7 +335,13 @@ eliteessentials
     ├── unipban                     # /unipban command
     ├── freeze                      # /freeze command
     ├── warn                        # /warn, /warnings commands
-    └── clearwarnings               # /clearwarnings command
+    ├── clearwarnings               # /clearwarnings command
+    ├── adminui                     # /admin command (open Admin UI panel)
+    ├── kick                        # Kick player (Admin UI)
+    ├── heal                        # Heal player (Admin UI)
+    ├── economy                     # Economy management (Admin UI)
+    ├── teleport                    # Teleport actions (Admin UI)
+    └── playerdata                  # Player data management (Admin UI)
 ```
 
 ## Complete Permission Reference (Advanced Mode)
@@ -547,6 +554,12 @@ Note: The /eco command uses `eliteessentials.admin.*` permission.
 | `eliteessentials.admin.freeze` | Use /freeze to freeze players |
 | `eliteessentials.admin.warn` | Use /warn and /warnings commands |
 | `eliteessentials.admin.clearwarnings` | Use /clearwarnings to clear a player's warnings |
+| `eliteessentials.admin.adminui` | Use /admin to open the Admin UI panel |
+| `eliteessentials.admin.kick` | Kick players (Admin UI) |
+| `eliteessentials.admin.heal` | Heal players (Admin UI) |
+| `eliteessentials.admin.economy` | Economy management (Admin UI) |
+| `eliteessentials.admin.teleport` | Teleport to warps/spawns, delete warps/spawns (Admin UI) |
+| `eliteessentials.admin.playerdata` | View/manage player data - homes, back history, kit claims (Admin UI) |
 
 **Alias Permission Bypass (1.1.13+):**
 The alias system uses two-gate permission enforcement:

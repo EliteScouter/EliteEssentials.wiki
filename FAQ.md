@@ -529,6 +529,24 @@ For servers with many players:
 
 Open an issue on the [GitHub repository](https://github.com/EliteScouter/EliteEssentials/issues) with the "feature request" label.
 
+## Admin UI Panel
+
+### How do I open the admin panel?
+
+Use `/admin` in-game. You need admin status (OP or `eliteessentials.admin.*`) in simple mode, or the `eliteessentials.admin.adminui` permission in advanced mode.
+
+### Can I give someone access to the admin panel without giving them full admin?
+
+Yes, in advanced mode. Grant `eliteessentials.admin.adminui` to open the panel, then grant only the specific action permissions they need (e.g., `eliteessentials.admin.kick` for kick, `eliteessentials.admin.ban` for bans). They can browse the panel but will see "No Permission" for actions they lack permission for.
+
+### Does the admin panel check the same permissions as chat commands?
+
+Yes, each action in the panel checks its own permission node. For example, clicking "Ban" in the panel checks `eliteessentials.admin.ban`, the same permission required for the `/ban` chat command. One difference: the admin UI does not check the config "enabled" flag for features, so a ban action works even if `ban.enabled` is false in config.
+
+### What is the Activity Log?
+
+The Activity tab in the admin panel shows an audit trail of all admin actions (bans, kicks, mutes, warns, economy changes, etc.) performed through both the UI and chat commands. It stores up to 200 entries in `activity_log.json` or the `ee_activity_log` SQL table.
+
 ## SQL Database Storage
 
 ### How do I switch from JSON to SQL?

@@ -96,6 +96,7 @@ This page documents all commands available in EliteEssentials.
 | `/nick <player> <nickname\|off>` | Set/clear another player's nickname | Admin+ |
 | `/realname <name>` | Look up real username behind a nickname | Admin |
 | `/alias` | Manage command aliases | Admin |
+| `/admin` | Open the Admin UI panel | Admin |
 | `/eliteessentials reload` | Reload configuration | Admin |
 | `/afk` | Toggle AFK status | Everyone |
 | `/eemigration <source>` | Migrate data from other plugins | Admin |
@@ -1723,6 +1724,25 @@ Clear all warnings for a player.
 - Admin only
 
 **Permission:** `eliteessentials.admin.clearwarnings`
+
+## Admin UI
+
+### /admin
+
+Open the Admin UI dashboard panel. Provides a graphical interface for server management.
+
+**Usage:**
+- `/admin` - Open the admin dashboard
+
+**Behavior:**
+- Opens a full-screen panel with sidebar navigation
+- Tabs: Dashboard, Players, Bans, Mutes, Warnings, Stats, Activity, Economy, Teleports, Player Data
+- Each action within the panel checks its own permission (see [Admin UI Panel](Admin-UI) for details)
+- Admin only
+
+**Permission:** `eliteessentials.admin.adminui`
+
+**See:** [Admin UI Panel](Admin-UI) for full documentation of all tabs and features.
 
 ## See Also
 

@@ -147,6 +147,13 @@ Option B: Individual Permissions (Granular Control)
 /lp group admin permission set eliteessentials.admin.unban true
 /lp group admin permission set eliteessentials.admin.unipban true
 /lp group admin permission set eliteessentials.admin.freeze true
+/lp group admin permission set eliteessentials.admin.warn true
+/lp group admin permission set eliteessentials.admin.clearwarnings true
+/lp group admin permission set eliteessentials.admin.adminui true
+/lp group admin permission set eliteessentials.admin.kick true
+/lp group admin permission set eliteessentials.admin.economy true
+/lp group admin permission set eliteessentials.admin.teleport true
+/lp group admin permission set eliteessentials.admin.playerdata true
 ```
 
 ### Step 4: Add Users to Groups
@@ -240,6 +247,10 @@ VIP players get:
 /lp group moderator permission set eliteessentials.admin.tempban true
 /lp group moderator permission set eliteessentials.admin.unban true
 /lp group moderator permission set eliteessentials.admin.freeze true
+/lp group moderator permission set eliteessentials.admin.warn true
+/lp group moderator permission set eliteessentials.admin.clearwarnings true
+/lp group moderator permission set eliteessentials.admin.adminui true
+/lp group moderator permission set eliteessentials.admin.kick true
 ```
 
 Moderators get:
@@ -254,6 +265,8 @@ Moderators get:
 - Can check other players' wallets, player info, join dates, playtime
 - 20 homes
 - Mute, ban, tempban, unban, freeze players
+- Warn and clear warnings
+- Admin UI panel access with kick action
 
 ### Builder Group
 
@@ -600,6 +613,14 @@ eliteessentials.admin.ipban                # /ipban
 eliteessentials.admin.unban                # /unban
 eliteessentials.admin.unipban              # /unipban
 eliteessentials.admin.freeze               # /freeze
+eliteessentials.admin.warn                 # /warn, /warnings
+eliteessentials.admin.clearwarnings        # /clearwarnings
+eliteessentials.admin.adminui              # /admin (open Admin UI panel)
+eliteessentials.admin.kick                 # Kick player (Admin UI)
+eliteessentials.admin.heal                 # Heal player (Admin UI)
+eliteessentials.admin.economy              # Economy management (Admin UI)
+eliteessentials.admin.teleport             # Teleport/delete warps & spawns (Admin UI)
+eliteessentials.admin.playerdata           # Player data management (Admin UI)
 ```
 
 ## Troubleshooting

@@ -11,6 +11,9 @@
 - [Permissions Overview](Permissions)
 - [LuckPerms Setup](LuckPerms-Setup)
 
+### Features
+- [Admin UI Panel](Admin-UI)
+
 ### Reference
 - [Placeholders](Placeholders)
 - [Data Storage](Data-Storage)
