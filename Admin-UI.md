@@ -1,10 +1,10 @@
 # Admin UI Panel
 
-EliteEssentials includes a full graphical admin dashboard accessible via the `/admin` command. The panel provides a centralized interface for server management without needing to remember individual commands.
+EliteEssentials includes a full graphical admin dashboard accessible via the `/eeadmin` command. The panel provides a centralized interface for server management without needing to remember individual commands.
 
 ## Opening the Panel
 
-**Command:** `/admin`
+**Command:** `/eeadmin`
 
 **Permission:**
 - Simple Mode: Admin only (OP or `eliteessentials.admin.*`)
