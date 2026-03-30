@@ -13,6 +13,7 @@
 
 ### Features
 - [Admin UI Panel](Admin-UI)
+- [Greetings](Greetings)
 
 ### Reference
 - [Placeholders](Placeholders)
