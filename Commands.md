@@ -34,6 +34,16 @@ This page documents all commands available in EliteEssentials.
 | `/warpadmin info <name>` | View warp details | Admin |
 | `/warpsetperm <name> <perm>` | Set warp permission | Admin |
 | `/warpsetdesc <name> <desc>` | Set warp description | Admin |
+| `/pwarp` | Player warps help menu | Everyone |
+| `/pwarp gui` | Open player warps GUI | Everyone |
+| `/pwarp <name>` | Teleport to a player warp | Everyone |
+| `/pwarp create <vis> <name> [desc]` | Create a player warp | Everyone |
+| `/pwarp delete <name>` | Delete your player warp | Everyone |
+| `/pwarp list` | List your player warps | Everyone |
+| `/pwarp info <name>` | View player warp details | Everyone |
+| `/pwarp toggle <name>` | Toggle public/private | Everyone |
+| `/pwarp setdesc <name> <desc>` | Update warp description | Everyone |
+| `/pwarp setloc <name>` | Move warp to current location | Everyone |
 | `/kit` | Open kit GUI | Everyone |
 | `/kit <name>` | Claim specific kit | Everyone |
 | `/kit create <name> <cooldown> <onetime>` | Create a kit | Admin |
@@ -413,6 +423,112 @@ Set a description for a warp.
 - Supports color codes (`&a`, `&c`, etc.)
 - Use to provide context about the warp destination
 - Admin only
+
+## Player Warp Commands
+
+Player warps let players create and share their own warp locations. Disabled by default; enable with `playerWarps.enabled: true` in config.json.
+
+### /pwarp
+
+Show the player warps help menu with all available subcommands.
+
+**Aliases:** `/pwarps`, `/playerwarp`
+
+### /pwarp gui
+
+Open the player warps GUI.
+
+**Behavior:**
+- Shows all accessible warps (your private warps + all public warps)
+- Paginated list with warp name, owner, description, and visibility
+- Click to teleport with warmup/cooldown/cost support
+- Owners see a delete button on their own warps (double-click to confirm)
+
+### /pwarp <name>
+
+Teleport to a player warp by name.
+
+**Behavior:**
+- Respects warmup, cooldown, and cost settings
+- Saves your current location for `/back`
+- Public warps accessible to everyone; private warps only to the owner
+- Admins can teleport to any warp
+
+### /pwarp create <public|private> <name> [description]
+
+Create a player warp at your current location.
+
+**Usage:**
+- `/pwarp create public myshop Welcome to my shop`
+- `/pwarp create private secret`
+
+**Behavior:**
+- Warp names must be alphanumeric (letters, numbers, underscore, dash), max 32 characters
+- Descriptions are optional, max 100 characters
+- Enforces per-player warp limits (configurable globally and per-group)
+- Can have a creation cost (configurable)
+
+### /pwarp delete <name>
+
+Delete one of your player warps.
+
+**Behavior:**
+- Only the warp owner can delete it
+- Admins with `pwarp.admin.delete` permission can delete any player warp
+
+### /pwarp list
+
+List your own player warps with visibility status and count/limit.
+
+### /pwarp info <name>
+
+View details about a player warp: owner, visibility, description, and coordinates.
+
+### /pwarp setdesc <name> <description>
+
+Update the description of one of your warps.
+
+### /pwarp setloc <name>
+
+Move one of your warps to your current position.
+
+### /pwarp toggle <name>
+
+Toggle a warp between public and private visibility.
+
+**Configuration:**
+```json
+"playerWarps": {
+  "enabled": false,
+  "blacklistedWorlds": [],
+  "cooldownSeconds": 0,
+  "warmupSeconds": 3,
+  "maxWarps": 3,
+  "groupLimits": { "Admin": -1, "VIP": 5, "Default": 3 },
+  "cost": 0.0,
+  "createCost": 0.0
+}
+```
+
+**Permissions (Advanced Mode):**
+
+| Permission | Description |
+|------------|-------------|
+| `eliteessentials.command.pwarp.use` | Teleport to player warps |
+| `eliteessentials.command.pwarp.create` | Create player warps |
+| `eliteessentials.command.pwarp.delete` | Delete own player warps |
+| `eliteessentials.command.pwarp.gui` | Open player warps GUI |
+| `eliteessentials.command.pwarp.list` | List own warps |
+| `eliteessentials.command.pwarp.setdesc` | Update warp description |
+| `eliteessentials.command.pwarp.setloc` | Update warp location |
+| `eliteessentials.command.pwarp.toggle` | Toggle public/private |
+| `eliteessentials.command.pwarp.admin.delete` | Delete any player's warp |
+| `eliteessentials.command.pwarp.limit.<n>` | Max warps (e.g., `.limit.5`) |
+| `eliteessentials.command.pwarp.limit.unlimited` | Unlimited warps |
+| `eliteessentials.command.pwarp.bypass.cooldown` | Bypass cooldown |
+| `eliteessentials.command.pwarp.bypass.warmup` | Bypass warmup |
+| `eliteessentials.command.pwarp.cooldown.<seconds>` | Custom cooldown |
+| `eliteessentials.command.pwarp.warmup.<seconds>` | Custom warmup |
 
 ## Kit Commands
 

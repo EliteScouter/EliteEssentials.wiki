@@ -83,6 +83,7 @@ Tables created:
 - `ee_balance_notifications` — pending balance change notifications
 - `ee_activity_log` — admin action audit log (bans, kicks, mutes, economy, etc.)
 - `ee_warps` — server warps
+- `ee_player_warps` — player-created warps (public/private)
 - `ee_spawns` — per-world spawn points
 - `ee_first_join_spawn` — first-join spawn location
 - `ee_schema_version` — schema version tracking
@@ -103,6 +104,7 @@ mods/
     tempbans.json         - Temporary ban data (with expiration)
     ipbans.json           - IP-based ban data
     warps.json            - Server warp locations
+    player_warps.json     - Player-created warp locations (public/private)
     spawn.json            - Per-world spawn locations
     kits.json             - Kit definitions
     motd.json             - Message of the Day content

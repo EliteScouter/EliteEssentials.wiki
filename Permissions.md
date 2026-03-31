@@ -48,6 +48,10 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/warpadmin` | Admin |
 | `/warpsetperm` | Admin |
 | `/warpsetdesc` | Admin |
+| `/pwarp` | Everyone |
+| `/pwarp gui` | Everyone |
+| `/pwarp create` | Everyone |
+| `/pwarp delete` | Everyone |
 | `/kit` | Everyone |
 | `/kit create` | Admin |
 | `/kit delete` | Admin |
@@ -183,6 +187,28 @@ eliteessentials
 │   │   └── bypass
 │   │       ├── cooldown            # Bypass warp cooldown
 │   │       └── warmup              # Bypass warp warmup
+│   │
+│   ├── pwarp                       # Player Warp category
+│   │   ├── use                     # Teleport to player warps
+│   │   ├── create                  # Create player warps
+│   │   ├── delete                  # Delete own player warps
+│   │   ├── gui                     # Open player warps GUI
+│   │   ├── list                    # List own warps
+│   │   ├── setdesc                 # Update warp description
+│   │   ├── setloc                  # Update warp location
+│   │   ├── toggle                  # Toggle public/private
+│   │   ├── admin
+│   │   │   └── delete              # Delete any player's warp (Admin)
+│   │   ├── limit
+│   │   │   ├── <number>            # Max player warps (any number)
+│   │   │   └── unlimited           # Unlimited player warps
+│   │   ├── cooldown
+│   │   │   └── <seconds>           # Custom cooldown (any number)
+│   │   ├── warmup
+│   │   │   └── <seconds>           # Custom warmup (any number)
+│   │   └── bypass
+│   │       ├── cooldown            # Bypass player warp cooldown
+│   │       └── warmup              # Bypass player warp warmup
 │   │
 │   ├── spawn                       # Spawn category
 │   │   ├── use                     # /spawn command
@@ -408,6 +434,26 @@ Warp Permission System:
 - `warp.list` - Can see the warp list/GUI
 - `warp.use` - Can teleport to ALL public warps
 - `warp.<name>` - Can teleport to ONLY that specific warp
+
+### Player Warp Commands
+
+| Permission | Description |
+|------------|-------------|
+| `eliteessentials.command.pwarp.use` | Teleport to player warps |
+| `eliteessentials.command.pwarp.create` | Create player warps |
+| `eliteessentials.command.pwarp.delete` | Delete own player warps |
+| `eliteessentials.command.pwarp.gui` | Open player warps GUI |
+| `eliteessentials.command.pwarp.list` | List own warps |
+| `eliteessentials.command.pwarp.setdesc` | Update warp description |
+| `eliteessentials.command.pwarp.setloc` | Update warp location |
+| `eliteessentials.command.pwarp.toggle` | Toggle public/private visibility |
+| `eliteessentials.command.pwarp.admin.delete` | Delete any player's warp (Admin) |
+| `eliteessentials.command.pwarp.limit.<n>` | Max player warps (e.g., `.limit.5`) |
+| `eliteessentials.command.pwarp.limit.unlimited` | Unlimited player warps |
+| `eliteessentials.command.pwarp.bypass.cooldown` | Bypass player warp cooldown |
+| `eliteessentials.command.pwarp.bypass.warmup` | Bypass player warp warmup |
+| `eliteessentials.command.pwarp.cooldown.<seconds>` | Custom cooldown (any number) |
+| `eliteessentials.command.pwarp.warmup.<seconds>` | Custom warmup (any number) |
 
 ### Spawn Commands
 
