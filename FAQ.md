@@ -533,7 +533,7 @@ Open an issue on the [GitHub repository](https://github.com/EliteScouter/EliteEs
 
 ### How do I open the admin panel?
 
-Use `/admin` in-game. You need admin status (OP or `eliteessentials.admin.*`) in simple mode, or the `eliteessentials.admin.adminui` permission in advanced mode.
+Use `/eeadmin` in-game. You need admin status (OP or `eliteessentials.admin.*`) in simple mode, or the `eliteessentials.admin.adminui` permission in advanced mode.
 
 ### Can I give someone access to the admin panel without giving them full admin?
 

@@ -25,7 +25,7 @@ The admin dashboard has a sidebar with the following tabs:
 | Activity | Audit log of all admin actions | `eliteessentials.admin.adminui` |
 | Economy | Manage player balances and view top balances | `eliteessentials.admin.economy` |
 | Teleports | View, teleport to, and delete warps and spawns | `eliteessentials.admin.teleport` |
-| Player Data | Look up player homes, back history, and kit claims | `eliteessentials.admin.playerdata` |
+| Player Data | Look up player homes, back history, kit claims, and player warps | `eliteessentials.admin.playerdata` |
 
 ## Permission Model
 
@@ -58,7 +58,7 @@ The dashboard shows a quick overview of the server:
 - Server uptime
 - Active bans, mutes, frozen players, warps, and kits count
 
-Quick action buttons let you jump directly to the Players, Bans, or Stats tabs, or reload the plugin configuration.
+Quick action buttons let you jump directly to the Players, Bans, or Stats tabs, or reload the plugin configuration. All moderation actions (ban, tempban, IP ban, mute, warn, clear warnings, warning lookup) work for both online and offline players.
 
 ## Players Tab
 
@@ -82,19 +82,19 @@ Manage all ban types from a single interface:
 - IP Ban - Ban a player's IP address
 - Unban - Remove a ban by player name
 
-The tab also shows a list of all currently active bans (permanent, temporary, and IP bans) with details.
+The tab also shows a list of all currently active bans (permanent, temporary, and IP bans) with details. Each entry has an [X] button for quick removal without needing to type the player name.
 
 ## Mutes Tab
 
 - Mute - Mute a player with an optional reason
 - Unmute - Remove a mute by player name
 
-Shows a list of all currently muted players with who muted them and when.
+Shows a list of all currently muted players with who muted them and when. Each entry has an [X] button for quick unmuting.
 
 ## Warnings Tab
 
 - Warn - Add a warning to a player with an optional reason
-- Lookup - View all warnings for a specific player
+- Lookup - View all warnings for a specific player (each warning has an [X] button for individual removal)
 - Clear Warnings - Remove all warnings for a player
 
 If `warn.autoPunishThreshold` is configured, warnings issued through the UI also trigger automatic punishment when the threshold is reached.
@@ -159,8 +159,9 @@ View and manage all warps and spawn points:
 
 Look up detailed data for any player (online or offline):
 
-- Player name, home count, back history count, kit claims count
+- Player name, home count, back history count, kit claims count, player warp count
 - Full list of homes with coordinates, world, and buttons to teleport to or delete each home
+- Player warps section listing all warps created by the player with name, visibility, coordinates, and TP/DEL buttons
 - Back location history with coordinates and teleport buttons
 - Clear Back History button to wipe a player's back locations
 - Reset Kits button to clear all kit claims and cooldowns for the player

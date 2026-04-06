@@ -24,7 +24,8 @@ After editing the configuration, apply changes with:
 ```json
 {
   "debug": false,
-  "advancedPermissions": false
+  "advancedPermissions": false,
+  "commandExecutionDelayMs": 150
 }
 ```
 
@@ -32,6 +33,7 @@ After editing the configuration, apply changes with:
 |--------|------|---------|-------------|
 | `debug` | boolean | `false` | Enable verbose debug logging |
 | `advancedPermissions` | boolean | `false` | Enable granular permission nodes (see [Permissions](Permissions)) |
+| `commandExecutionDelayMs` | int | `150` | Delay in ms between console command executions (workaround for Hytale parser bug). Set to 0 to disable |
 
 #### debug
 
@@ -155,6 +157,8 @@ In this example:
   "enabled": true,
   "timeoutSeconds": 30,
   "warmupSeconds": 3,
+  "cooldownSeconds": 0,
+  "tpahereCooldownSeconds": 0,
   "cost": 0.0,
   "tpahereCost": 0.0
 }
@@ -165,6 +169,8 @@ In this example:
 | `enabled` | boolean | `true` | Enable/disable TPA commands |
 | `timeoutSeconds` | int | `30` | Seconds before request expires |
 | `warmupSeconds` | int | `3` | Warmup after accepting (requester must stand still) |
+| `cooldownSeconds` | int | `0` | Cooldown for /tpa (0 = no cooldown) |
+| `tpahereCooldownSeconds` | int | `0` | Cooldown for /tpahere (0 = no cooldown) |
 | `cost` | double | `0.0` | Cost to use /tpa (requires economy enabled) |
 | `tpahereCost` | double | `0.0` | Cost to use /tpahere (requires economy enabled) |
 
@@ -210,7 +216,10 @@ The highest limit from the player's permissions is used.
   "perWorld": false,
   "mainWorld": "default",
   "cost": 0.0,
-  "teleportOnEveryLogin": false
+  "teleportOnEveryLogin": false,
+  "maxSpawnsPerWorld": 10,
+  "multiNearbySpawn": false,
+  "multiRandomSpawn": false
 }
 ```
 
@@ -223,6 +232,15 @@ The highest limit from the player's permissions is used.
 | `mainWorld` | string | `"default"` | Which world is the main world (used when perWorld=false) |
 | `cost` | double | `0.0` | Cost to use this command (requires economy enabled) |
 | `teleportOnEveryLogin` | boolean | `false` | When true, players load directly at spawn on every login (no teleport flash) |
+| `maxSpawnsPerWorld` | int | `10` | Maximum named spawn points per world (-1 for unlimited) |
+| `multiNearbySpawn` | boolean | `false` | When true, `/spawn` and death respawn send player to the nearest spawn point |
+| `multiRandomSpawn` | boolean | `false` | When true, `/spawn` and death respawn send player to a random spawn point (overrides nearby) |
+
+**Multi-Spawn Behavior (1.1.18+):**
+When `spawn.perWorld = true` and a world has multiple spawn points (from `/setspawn <name>`), you can choose how `/spawn` and death respawn pick a spawn:
+- Default (both off): Everyone goes to the primary spawn for that world
+- `multiNearbySpawn: true`: Player goes to the nearest spawn to their current (or death) position
+- `multiRandomSpawn: true`: Player goes to a random spawn in that world (if both are enabled, random takes priority)
 
 **Spawn-on-Login Behavior (1.1.13+):**
 - When `teleportOnEveryLogin` is enabled, players' save files are rewritten on disconnect to load them directly at spawn
@@ -230,6 +248,22 @@ The highest limit from the player's permissions is used.
 - Players load directly at spawn with no screen flash, no delay, and no client-side issues
 - Works correctly with both per-world spawns and the mainWorld setting
 - New players land at the correct `/setspawn` location via Hytale's native spawn provider
+
+### First-Join Spawn
+
+```json
+"firstJoinSpawn": {
+  "enabled": true,
+  "delaySeconds": 2
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable first-join spawn teleport |
+| `delaySeconds` | int | `2` | Delay before teleporting new players (lets them fully load) |
+
+Set the first-join spawn location with `/setfirstjoinspawn`. New players will be teleported there on their first join. Remove it with `/delfirstjoinspawn`.
 
 ### Spawn Protection
 
@@ -295,6 +329,37 @@ The highest limit from the player's permissions is used.
 - `eliteessentials.command.warp.limit.<number>` - Set specific limit
 - `eliteessentials.command.warp.limit.unlimited` - Unlimited warps
 
+### Player Warps (Disabled by Default)
+
+```json
+"playerWarps": {
+  "enabled": false,
+  "blacklistedWorlds": [],
+  "cooldownSeconds": 0,
+  "warmupSeconds": 3,
+  "maxWarps": 3,
+  "groupLimits": { "Admin": -1, "VIP": 5, "Default": 3 },
+  "cost": 0.0,
+  "createCost": 0.0
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `false` | Enable/disable the player warp system |
+| `blacklistedWorlds` | list | `[]` | Worlds where player warps cannot be created or used (supports `*` wildcards) |
+| `cooldownSeconds` | int | `0` | Cooldown between teleporting to player warps |
+| `warmupSeconds` | int | `3` | Warmup time before teleport |
+| `maxWarps` | int | `3` | Default maximum warps per player |
+| `groupLimits` | object | see above | Per-group warp limits (-1 for unlimited) |
+| `cost` | double | `0.0` | Cost to teleport to a player warp (requires economy enabled) |
+| `createCost` | double | `0.0` | Cost to create a player warp (requires economy enabled) |
+
+**Per-Group Limits (Advanced Mode):**
+- `eliteessentials.command.pwarp.limit.<number>` - Set specific limit per group
+- `eliteessentials.command.pwarp.limit.unlimited` - Unlimited player warps
+- Config `groupLimits` also works: players get the highest limit from their groups
+
 ### Sleep (Night Skip)
 
 ```json
@@ -322,6 +387,20 @@ The `nightStartHour` and `morningHour` options use 24-hour format with decimal s
 - `6.0` = 6:00 AM
 
 Note: The client-side message "You may sleep starting at X" is controlled by Hytale based on the game's world config and cannot be changed by plugins. The actual sleep functionality will use your configured times.
+
+### World Blacklists
+
+Most gameplay commands support a `blacklistedWorlds` config option to restrict usage in specific worlds (e.g., PvP arenas, minigame worlds). Supports wildcard patterns using `*`.
+
+```json
+"heal": {
+  "blacklistedWorlds": ["pvparena_world", "arena*", "minigame_*"]
+}
+```
+
+Applies to: `/heal`, `/god`, `/fly`, `/repair`, `/tpa`, `/tpahere`, `/rtp`, `/back`, `/top`, `/home`, `/sethome`, `/spawn`, `/warp`, `/kit`, `/pwarp`
+
+Message key: `commandBlacklistedWorld` (default: `"&cThis command cannot be used in this world."`)
 
 ### Death Messages
 
@@ -584,9 +663,19 @@ if (EconomyAPI.isEnabled()) {
   "inactivityTimeoutMinutes": 5,
   "broadcastAfk": true,
   "showInTabList": true,
-  "excludeFromRewards": true
+  "excludeFromRewards": true,
+  "excludeFromSleep": true
 }
 ```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the AFK system |
+| `inactivityTimeoutMinutes` | int | `5` | Minutes of inactivity before auto-AFK |
+| `broadcastAfk` | boolean | `true` | Broadcast when players go AFK or return |
+| `showInTabList` | boolean | `true` | Show [AFK] prefix in tab list |
+| `excludeFromRewards` | boolean | `true` | AFK players do not accumulate playtime reward time |
+| `excludeFromSleep` | boolean | `true` | AFK players do not count toward the sleep percentage threshold |
 
 ### Join Date
 
@@ -611,6 +700,12 @@ if (EconomyAPI.isEnabled()) {
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `enabled` | boolean | `true` | Enable/disable the /playtime command |
+
+### Periodic PlayTime Save
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `periodicPlayTimeSaveMinutes` | int | `0` | Interval in minutes to flush session playtime to disk for all online players (0 = disabled). Protects against playtime loss during server crashes. Recommended: 5-10 minutes |
 
 ### Tab List
 

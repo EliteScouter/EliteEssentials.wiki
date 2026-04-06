@@ -13,6 +13,7 @@
 
 ### Features
 - [Admin UI Panel](Admin-UI)
+- [Player Warps](Commands#player-warp-commands)
 - [Greetings](Greetings)
 
 ### Reference

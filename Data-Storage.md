@@ -103,15 +103,19 @@ mods/
     bans.json             - Permanent ban data
     tempbans.json         - Temporary ban data (with expiration)
     ipbans.json           - IP-based ban data
+    freezes.json          - Frozen player data
     warps.json            - Server warp locations
     player_warps.json     - Player-created warp locations (public/private)
     spawn.json            - Per-world spawn locations
+    firstjoinspawn.json   - First-join spawn location
     kits.json             - Kit definitions
     motd.json             - Message of the Day content
     rules.json            - Server rules content
     discord.json          - Discord info content
     autobroadcast.json    - Auto broadcast configuration
     groupchat.json        - Group chat channel configuration
+    greetings.json        - Greeting rules (conditional join/world/respawn messages)
+    custom_help.json      - Custom help entries for /eehelp
     aliases.json          - Command aliases
     playtime_rewards.json - PlayTime reward definitions
     playtime_claims.json  - PlayTime reward claim tracking
@@ -174,7 +178,10 @@ Each player has their own data file stored by UUID. This contains all player-spe
     "6ba7b810-9dad-11d1-80b4-00c04fd430c8"
   ],
   "nickname": "CoolPlayer",
-  "defaultGroupChat": "trade"
+  "defaultGroupChat": "trade",
+  "ipHistory": [
+    {"ip": "10.10.20.100", "lastUsed": 1773012653552}
+  ]
 }
 ```
 
@@ -193,6 +200,7 @@ Each player has their own data file stored by UUID. This contains all player-spe
 - `ignoredPlayers` - Array of UUIDs of players being ignored
 - `nickname` - Display nickname (null if not set)
 - `defaultGroupChat` - Preferred group chat channel name (null if not set)
+- `ipHistory` - Array of IP address records with `ip` and `lastUsed` timestamp (capped at 50 entries)
 
 ### warps.json
 

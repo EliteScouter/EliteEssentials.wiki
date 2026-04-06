@@ -26,17 +26,19 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 ### Teleportation System
 - **Home System** - Players can set, teleport to, and manage multiple named home locations with clickable GUI
 - **Warps** - Server-wide warp points with clickable GUI, descriptions, and permission-based access control
+- **Player Warps** - Players can create, share, and teleport to each other's warp locations with public/private visibility, per-group limits, and GUI
 - **Random Teleport (RTP)** - Teleport to random safe locations with water/lava avoidance and per-world ranges
 - **Teleport Requests** - Request to teleport to players (`/tpa`) or request them to you (`/tpahere`)
 - **Back Command** - Return to your previous location (including death location)
-- **Spawn** - Teleport to the world spawn point with per-world spawn support
+- **Spawn** - Teleport to the world spawn point with per-world spawn support, multi-spawn (nearest/random), and first-join spawn
 - **Top** - Teleport to the highest block at your position
 
 ### Server Utilities
-- **Kit System** - Configurable item kits with clickable GUI, cooldowns, one-time restrictions, and command execution on claim
+- **Kit System** - Configurable item kits with clickable GUI, cooldowns, one-time restrictions, command execution on claim, per-rank cooldown overrides, and inventory space checking
 - **God Mode** - Toggle invincibility for admins
 - **Heal** - Restore full health
 - **Flight** - Toggle creative flight with adjustable speed (`/fly` and `/flyspeed`), optional cost-per-minute for paid flight
+- **Console Support** - `/repair`, `/heal`, `/god`, `/fly`, `/flyspeed`, and `/clearinv` can target specific players from console or NPCs
 - **Vanish** - Hide from other players with fake join/leave messages
 - **Repair** - Repair items in hand or all items
 - **Inventory Viewer** - View and optionally modify other players' inventories (`/invsee`)
@@ -51,7 +53,7 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 - **Trash** - Open a disposal window to permanently delete unwanted items
 - **Help Command** - `/eehelp` shows commands based on player permissions
 - **Player Info** - `/seen` shows player join date, last seen, and play time; `/joindate` and `/playtime` with separate self/others permissions; `/playerinfo` for detailed player stats
-- **AFK System** - Toggle AFK status with `/afk`, auto-AFK on inactivity, tab list prefix, broadcast notifications
+- **AFK System** - Toggle AFK status with `/afk`, auto-AFK on inactivity, tab list prefix, broadcast notifications, excluded from sleep percentage count
 - **Nickname System** - Set display nicknames with `/nick`, look up real names with `/realname`, optional color/formatting permissions
 
 ### Chat & Communication
@@ -99,6 +101,7 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 - **Freeze** - Freeze players in place for moderation (`/freeze`)
 - **Mute** - Prevent players from chatting (`/mute`)
 - **Warning System** - `/warn`, `/warnings`, `/clearwarnings` with optional auto-punish (ban/tempban) at configurable threshold
+- **IP History** - Player IP addresses are tracked with timestamps for moderation and alt detection
 
 ### Permission System
 - **Simple Mode** - Commands are either available to Everyone or Admin only
@@ -108,7 +111,7 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 - **LuckPerms Integration** - Full support for LuckPerms permission management
 
 ### Admin UI Panel
-- **Graphical Dashboard** - Full admin panel accessible via `/admin` command
+- **Graphical Dashboard** - Full admin panel accessible via `/eeadmin` command
 - **Player Management** - View online players, kick, heal, freeze, teleport from the UI
 - **Ban/Mute/Warn Management** - Ban, tempban, IP ban, mute, and warn players through the panel
 - **Server Stats** - Live TPS, memory, uptime, and player count
@@ -133,7 +136,7 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 - **Graceful shutdown** - Pending writes flushed before connection pool closes
 
 ### Full Localization
-- All 100+ player-facing messages are configurable
+- All 300+ player-facing messages are configurable
 - Color code support throughout
 - Hex color support (&#RRGGBB format)
 

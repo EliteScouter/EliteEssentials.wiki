@@ -106,10 +106,13 @@ This page documents all commands available in EliteEssentials.
 | `/nick <player> <nickname\|off>` | Set/clear another player's nickname | Admin+ |
 | `/realname <name>` | Look up real username behind a nickname | Admin |
 | `/alias` | Manage command aliases | Admin |
-| `/admin` | Open the Admin UI panel | Admin |
+| `/eeadmin` | Open the Admin UI panel | Admin |
 | `/eliteessentials reload` | Reload configuration | Admin |
 | `/afk` | Toggle AFK status | Everyone |
 | `/eemigration <source>` | Migrate data from other plugins | Admin |
+| `/eemigration sql [force]` | Migrate JSON data to SQL database | Admin |
+| `/eemigration cleanup` | Move old JSON files to backup/ | Admin |
+| `/ee groupsync` | Sync groups between LP/HP and EE config | Admin |
 
 ## Home Commands
 

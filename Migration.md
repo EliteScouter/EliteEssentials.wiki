@@ -12,16 +12,19 @@ Migrate data from another essentials plugin to EliteEssentials.
 
 **Usage:**
 - `/eemigration essentialscore` - Migrate from nhulston's EssentialsCore
+- `/eemigration essentialscore force` - Overwrite existing data with source data
 - `/eemigration hyssentials` - Migrate from leclowndu93150's Hyssentials
 - `/eemigration essentialsplus` - Migrate from fof1092's EssentialsPlus
+- `/eemigration essentialsplus force` - Overwrite existing data with source data
 - `/eemigration homesplus` - Migrate from HomesPlus
 - `/eemigration sql [force]` - Migrate JSON data into configured SQL database
 - `/eemigration cleanup` - Move migrated JSON files into backup/ folder
 
 **Behavior:**
 - Checks if the source plugin's data folder exists
-- Imports warps, kits, and homes from the source
-- Skips items that already exist in EliteEssentials (preserves your data)
+- Imports warps, kits, homes, spawns, player data (balance, playtime, IP history, kit cooldowns) from the source
+- Without `force`, skips items that already exist in EliteEssentials (preserves your data)
+- With `force`, overwrites existing data with source data (useful for re-migrating after a failed or partial migration)
 - Reports migration results with counts and any errors
 - Safe to run multiple times
 
