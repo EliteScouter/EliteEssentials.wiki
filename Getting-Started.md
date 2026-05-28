@@ -177,10 +177,10 @@ See the [LuckPerms Setup Guide](LuckPerms-Setup) for ready-to-use commands.
 
 EliteEssentials supports three storage backends. By default, JSON files are used. To switch to SQL:
 
-**H2 (Embedded, zero setup):**
+**SQLite (Embedded, zero setup):**
 ```json
 "storage": {
-  "storageType": "h2"
+  "storageType": "sqlite"
 }
 ```
 
@@ -198,7 +198,7 @@ EliteEssentials supports three storage backends. By default, JSON files are used
 }
 ```
 
-After switching, restart the server and run `/eemigrate` to transfer existing JSON data. See [Data Storage](Data-Storage) for details.
+After switching, restart the server and run `/eemigration sql` to transfer existing JSON data. Then `/eemigration cleanup` to archive the old JSON files. See [Data Storage](Data-Storage) for details.
 
 ### Economy System
 

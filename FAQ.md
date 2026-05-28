@@ -8,7 +8,7 @@ EliteEssentials is a server-side essentials mod for Hytale that provides telepor
 
 ### What Hytale version is required?
 
-EliteEssentials requires Hytale Server version 2026.1.0 or higher.
+EliteEssentials requires Hytale Server version 0.5.1 or higher (the plugin manifest declares the version range as `^0.5.1`, so any 0.5.x release works).
 
 ### Is EliteEssentials client-side or server-side?
 
@@ -551,17 +551,19 @@ The Activity tab in the admin panel shows an audit trail of all admin actions (b
 
 ### How do I switch from JSON to SQL?
 
-1. Set `storage.storageType` to `"h2"` (embedded) or `"mysql"` (external) in `config.json`
+1. Set `storage.storageType` to `"sqlite"` (embedded) or `"mysql"` (external) in `config.json`
 2. If using MySQL, configure the `mysql` connection settings (host, port, database, username, password)
 3. Restart the server
 4. Run `/eemigration sql` to transfer your existing JSON data to the SQL database
 5. Run `/eemigration cleanup` to move old JSON files into a `backup/` folder
 
-### What is the difference between H2 and MySQL?
+### What is the difference between SQLite and MySQL?
 
-**H2** is an embedded database that runs inside the plugin. No external software needed. Good for single-server setups that want SQL performance.
+**SQLite** is an embedded database that runs inside the plugin. No external software needed. Good for single-server setups that want SQL performance and integrity over flat JSON files.
 
 **MySQL/MariaDB** is an external database server. Required for multi-server networks where player data needs to be shared across servers.
+
+> **Note on H2:** Older versions of EliteEssentials used H2 as the embedded SQL backend. H2 was replaced with SQLite in 2.0.6 (which auto-migrates H2 data) and removed entirely in 2.0.7. If you are upgrading from a pre-2.0.6 build that used H2, install 2.0.6 first so your data is migrated, then update to a current release.
 
 ### Do I need to create the database tables manually?
 

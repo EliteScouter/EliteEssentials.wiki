@@ -1218,7 +1218,7 @@ Each entry respects its config enabled flag and permission checks. Entries reloa
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `storageType` | string | `"json"` | Storage backend: `"json"`, `"h2"`, or `"mysql"` |
+| `storageType` | string | `"json"` | Storage backend: `"json"`, `"sqlite"`, or `"mysql"` |
 | `mysql.host` | string | `"localhost"` | MySQL server hostname |
 | `mysql.port` | int | `3306` | MySQL server port |
 | `mysql.database` | string | `"eliteessentials"` | Database name |
@@ -1232,7 +1232,7 @@ Each entry respects its config enabled flag and permission checks. Entries reloa
 **Storage Types:**
 
 - `"json"` (default) — File-based storage. No setup required. Same behavior as previous versions.
-- `"h2"` — Embedded SQL database. Database file stored in the plugin data folder. No external software needed. The `mysql` config section is ignored.
+- `"sqlite"` — Embedded SQL database. Database file stored in the plugin data folder. No external software needed. The `mysql` config section is ignored.
 - `"mysql"` — External MySQL/MariaDB database. Configure the `mysql` section with your connection details. Required for multi-server setups where player data needs to be shared.
 
 **Fallback Behavior:**
@@ -1243,7 +1243,7 @@ Each entry respects its config enabled flag and permission checks. Entries reloa
 When multiple servers connect to the same MySQL database, player data is loaded fresh from the database on each join rather than relying on stale cache. Data is flushed to the database and evicted from cache on disconnect.
 
 **Migration:**
-Use `/eemigrate` to transfer existing JSON data to the configured SQL database. See [Migration](Migration) for details.
+Use `/eemigration sql` to transfer existing JSON data to the configured SQL database, then `/eemigration cleanup` to move old JSON files into a `backup/` folder. See [Migration](Migration) for details.
 
 ## Command Costs
 

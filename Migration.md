@@ -145,11 +145,11 @@ If automatic migration doesn't work, you can manually import data:
 
 ## JSON to SQL Migration
 
-If you are switching from JSON file storage to SQL (H2 or MySQL), use `/eemigration sql [force]` to transfer all existing data. This is part of the same `/eemigration` command used for plugin migrations.
+If you are switching from JSON file storage to SQL (SQLite or MySQL), use `/eemigration sql [force]` to transfer all existing data. This is part of the same `/eemigration` command used for plugin migrations.
 
 ### Prerequisites
 
-1. Set `storage.storageType` to `"h2"` or `"mysql"` in `config.json`
+1. Set `storage.storageType` to `"sqlite"` or `"mysql"` in `config.json`
 2. If using MySQL, configure the `mysql` connection settings
 3. Restart the server so the SQL backend initializes and creates tables
 
@@ -167,7 +167,7 @@ If the SQL tables already contain data, the command will warn you. Use `/eemigra
 ### Migration Output
 
 ```
-Starting JSON to SQL migration (h2)...
+Starting JSON to SQL migration (sqlite)...
   Migrating 150 player file(s)...
   Players: 150 migrated, 0 failed.
   Migrating 12 warp(s)...

@@ -1,6 +1,6 @@
 # Data Storage
 
-EliteEssentials supports three storage backends, configurable via `config.json`. By default, all data is stored in JSON files. You can optionally switch to an embedded H2 database or an external MySQL/MariaDB server.
+EliteEssentials supports three storage backends, configurable via `config.json`. By default, all data is stored in JSON files. You can optionally switch to an embedded SQLite database or an external MySQL/MariaDB server.
 
 ## Storage Backends
 
@@ -8,16 +8,18 @@ EliteEssentials supports three storage backends, configurable via `config.json`.
 
 File-based storage in the mod's data folder. Zero setup, works out of the box. This is the original storage method and remains the default.
 
-### H2 (Embedded SQL)
+### SQLite (Embedded SQL)
 
-An embedded Java SQL database that runs in-process. No external software required. The database file is stored in the plugin data folder. Provides better performance and data integrity than JSON for larger servers.
+An embedded SQL database that runs in-process. No external software required. The database file is stored in the plugin data folder. Provides better performance and data integrity than JSON for larger servers.
 
-To enable, set `storage.storageType` to `"h2"` in `config.json`:
+To enable, set `storage.storageType` to `"sqlite"` in `config.json`:
 ```json
 "storage": {
-  "storageType": "h2"
+  "storageType": "sqlite"
 }
 ```
+
+> **Upgrading from H2:** EliteEssentials originally shipped with H2 as the embedded SQL backend. H2 was replaced with SQLite in 2.0.6 (which auto-migrates H2 data to SQLite on first start) and removed in 2.0.7. If you are upgrading from a pre-2.0.6 build that used H2, install 2.0.6 first so your data is migrated, then update to a current release.
 
 ### MySQL / MariaDB (External SQL)
 
@@ -54,7 +56,7 @@ Use `/eemigration sql [force]` to copy all existing JSON data (players, warps, s
 - Checks if target tables are empty before migrating; use `force` to overwrite
 
 **Steps:**
-1. Set `storage.storageType` to `"h2"` or `"mysql"` in `config.json`
+1. Set `storage.storageType` to `"sqlite"` or `"mysql"` in `config.json`
 2. Restart the server (or `/ee reload`) so the SQL backend initializes
 3. Run `/eemigration sql` as an admin
 4. Verify the migration summary

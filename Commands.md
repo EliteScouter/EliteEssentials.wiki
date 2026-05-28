@@ -54,7 +54,8 @@ This page documents all commands available in EliteEssentials.
 | `/g [chat] <message>` | Alias for /gc | Everyone |
 | `/chats` | List available chat channels | Everyone |
 | `/gcset [chat]` | Set default group chat | Everyone |
-| `/gcspy` | Toggle group chat spy mode | Admin |
+| `/gcspy` | Group chat spy (legacy alias for `/spy gchat`) | Admin |
+| `/spy [gchat\|dm\|command]` | Toggle staff spy modes (group chat, DMs, commands) | Admin |
 | `/motd` | Display Message of the Day | Everyone |
 | `/rules` | Display server rules | Everyone |
 | `/discord` | Display server discord info | Everyone |
@@ -728,41 +729,53 @@ Set your default group chat channel for the `/gc` command.
 **Permissions:**
 - `eliteessentials.command.misc.groupchat` - Use /gcset (same as /gc)
 
-### /gcspy
+### /spy [gchat | dm | command]
 
-Toggle group chat spy mode to see all group chat messages.
+Unified staff monitoring command with three independent modes. Replaces the older `/gcspy` (which still works as an alias for `/spy gchat`).
 
 **Usage:**
-- `/gcspy` - Toggle spy mode on/off
+- `/spy` - Show your current spy status and usage
+- `/spy gchat` - Toggle group chat spy
+- `/spy dm` - Toggle DM spy (sees `/msg` and `/reply` between players)
+- `/spy command` - Toggle command spy (sees commands run by other players)
 
 **Behavior:**
-- When enabled, shows all group chat messages from all channels
-- Messages from channels you're not in appear with a dimmed `[GC-SPY]` prefix
-- Perfect for monitoring multiple channels as an admin
-- Spy state persists until toggled off or server restart
+- Each mode toggles independently. Turn on the ones you need, leave the rest off.
+- Group chat spy shows messages from channels you do not belong to with a dimmed `[GC-SPY]` prefix.
+- DM spy reveals private messages between any two players, prefixed with `[DM-SPY]`.
+- Command spy logs every command run by other players, prefixed with `[CMD-SPY]`.
+- Spy state is cleared automatically on disconnect.
 
-**Spy Format:**
-The spy message format is configurable in `config.json`:
+**Permissions:**
+- `eliteessentials.admin.spy` - Required to use `/spy` in any mode
+- `eliteessentials.command.misc.groupchat.spy` - Used by the legacy `/gcspy` alias for backward compatibility
+
+**Configuration (in `config.json`):**
 ```json
+"spy": {
+  "enabled": true,
+  "gchatSpyEnabled": true,
+  "dmSpyEnabled": true,
+  "commandSpyEnabled": true,
+  "dmSpyFormat": "&8[DM-SPY] &7{sender} -> {receiver}: {message}",
+  "commandSpyFormat": "&8[CMD-SPY] &7{player}: /{command}"
+},
 "groupChat": {
+  "allowSpy": true,
   "spyFormat": "&8[GC-SPY] &7[{channel}] {player}: {message}"
 }
 ```
 
-**Permissions:**
-- `eliteessentials.command.misc.groupchat.spy` - Use /gcspy (Admin only)
-
-**Configuration:**
-- `groupChat.allowSpy` - Enable/disable the spy feature (default: true)
-- `groupChat.spyFormat` - Customize the spy message format
-
-**Example:**
+**Example output:**
 ```
 [GC-SPY] [admin] Steve: Need help with a griefer
-[GC-SPY] [trade] Jane: WTS Diamond Sword 500g
+[DM-SPY] Steve -> Jane: meet me at spawn
+[CMD-SPY] Jane: /home base
 ```
 
-**Note:** You can still use `/gc [chat] <message>` normally while spy mode is enabled. Spy mode only affects what you see, not what you can send.
+### /gcspy (legacy alias)
+
+`/gcspy` still works and is a direct alias for `/spy gchat`. Existing servers that bound `/gcspy` to staff macros do not need to change anything. New setups should prefer `/spy gchat`.
 
 ## Communication Commands
 

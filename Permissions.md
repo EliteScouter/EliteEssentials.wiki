@@ -105,6 +105,7 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/realname <name>` | Admin |
 | `/clearchat` | Admin |
 | `/gcspy` | Admin |
+| `/spy [gchat\|dm\|command]` | Admin |
 | `/gcset [chat]` | Everyone |
 | `/ban <player> [reason]` | Admin |
 | `/tempban <player> <time> [reason]` | Admin |
@@ -493,7 +494,8 @@ Warp Permission System:
 | `eliteessentials.command.misc.msg` | Use /msg for private messaging |
 | `eliteessentials.command.misc.reply` | Use /reply to reply to messages (uses same permission as /msg) |
 | `eliteessentials.command.misc.groupchat` | Use /gc for group chat and /gcset for default chat |
-| `eliteessentials.command.misc.groupchat.spy` | Use /gcspy to spy on all group chats (Admin) |
+| `eliteessentials.command.misc.groupchat.spy` | Use /gcspy to spy on all group chats (legacy alias for /spy gchat) |
+| `eliteessentials.admin.spy` | Use /spy in any mode (gchat, dm, command) |
 | `eliteessentials.command.misc.chats` | Use /chats to list available chat channels |
 | `eliteessentials.command.misc.motd` | Use /motd to view message of the day |
 | `eliteessentials.command.misc.rules` | Use /rules to view server rules |
