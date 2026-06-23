@@ -2,6 +2,10 @@
 
 This guide will help you install and configure EliteEssentials on your Hytale server.
 
+## Server Compatibility
+
+EliteEssentials 2.0.8 and newer are built for **Hytale Update 5 (server `0.5.1`)** and accept any `0.5.x` server via a SemverRange (`^0.5.1`). Older 2.0.x builds will fail on an Update 5 server with `NoSuchMethodError` because of breaking API changes in the network and ECS layers, so update the plugin alongside your server. If you are still on a pre-Update 5 server, stay on the matching older plugin build until you upgrade.
+
 ## Installation
 
 ### Step 1: Download

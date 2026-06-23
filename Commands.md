@@ -12,6 +12,7 @@ This page documents all commands available in EliteEssentials.
 | `/homes` | Open homes GUI | Everyone |
 | `/back` | Return to previous location | Everyone |
 | `/spawn [name]` | Teleport to spawn (nearest or named when perWorld) | Everyone |
+| `/spawn <player>` | Send a player to spawn (console/admin) | Admin/Console |
 | `/setspawn [name]` | Set spawn (named when perWorld=true) | Admin |
 | `/delspawn <name>` | Delete a named spawn point | Admin |
 | `/spawns` | List spawn points in current world | Admin |
@@ -26,8 +27,10 @@ This page documents all commands available in EliteEssentials.
 | `/tpdeny` | Deny teleport request | Everyone |
 | `/tphere <player>` | Teleport player to you (instant) | Admin |
 | `/list` | Show all online players | Everyone |
+| `/near` | List nearby online players (alias `/nearby`) | Everyone |
 | `/warp` | Open warps GUI | Everyone |
 | `/warp <name>` | Teleport to a warp | Everyone |
+| `/warp <name> <player>` | Send a player to a warp (console/admin) | Admin/Console |
 | `/warp list` | List all warps (text) | Everyone |
 | `/warpadmin create <name>` | Create a warp | Admin |
 | `/warpadmin delete <name>` | Delete a warp | Admin |
@@ -46,6 +49,7 @@ This page documents all commands available in EliteEssentials.
 | `/pwarp setloc <name>` | Move warp to current location | Everyone |
 | `/kit` | Open kit GUI | Everyone |
 | `/kit <name>` | Claim specific kit | Everyone |
+| `/kit <player> <kit>` | Give a kit to another player (console/admin) | Admin/Console |
 | `/kit create <name> <cooldown> <onetime>` | Create a kit | Admin |
 | `/kit delete <name>` | Delete a kit | Admin |
 | `/msg <player> <message>` | Send private message | Everyone |
@@ -190,11 +194,18 @@ Teleport to the server spawn point.
 **Usage:**
 - `/spawn` - Teleport to nearest/default spawn
 - `/spawn <name>` - When `spawn.perWorld` is true, teleport to a named spawn (world name)
+- `/spawn <player>` - Send another online player to spawn (console or admin)
 
 **Behavior:**
 - Teleports to the location set by `/setspawn` (or the current world's spawn when perWorld is true)
 - If no spawn is set, displays an error message
 - Supports warmup and cooldown
+
+**Console / Admin Usage (2.0.9+):**
+- `/spawn <player>` sends the named online player to spawn and can be run from the console (e.g., scheduled tasks or other mods)
+- `/spawn` now extends `CommandBase` instead of the engine's `AbstractPlayerCommand`, so the console is accepted (previously it was rejected with "Sender must be a player...")
+- The action auto-selects the spawn point (nearest, random, or primary, per your config), saves the target's previous location for `/back`, and bypasses warmup and cooldown
+- Because `/spawn` moved off `AbstractPlayerCommand`, the engine's built-in `--player` flag is no longer attached. Use the plain `/spawn <player>` form. Tab-completion of spawn-point names is also no longer offered for this command
 
 ### /setspawn [name]
 
@@ -303,6 +314,8 @@ Request to teleport to another player.
 - Cannot send multiple requests to the same player
 - Cannot request to teleport to yourself
 
+**Tab Autocomplete (2.0.8+):** Update 5 added a chat suggestion popup. `/tpa`, `/tpahere`, `/tphere`, and `/pay` now surface online players through the engine's built-in suggestion hook (press `Tab` to cycle, `Shift+Tab` to browse variants). The name is resolved to the target at parse time, and offline names are rejected before the command runs (these commands are online-only anyway).
+
 ### /tpahere <player>
 
 Request a player to teleport to you (opposite of `/tpa`).
@@ -366,6 +379,7 @@ Open the warps GUI or teleport to a warp.
 **Usage:**
 - `/warp` - Open the warps GUI
 - `/warp <name>` - Teleport to a specific warp
+- `/warp <name> <player>` - Send another online player to a warp (console or admin)
 - `/warp list` - Show text list of warps
 
 **Behavior:**
@@ -374,6 +388,12 @@ Open the warps GUI or teleport to a warp.
 - Shows warp name and description (if set)
 - Admins see "[OP Only]" indicator for restricted warps
 - Respects warmup, cooldown, and cost settings
+
+**Console / Admin Usage (2.0.9+):**
+- `/warp <warpname> <player>` sends the named online player to a warp and can be run from the console
+- In-game admins can use the same two-argument form to send another player (gated on the warp admin permission)
+- The console/admin action saves the target's previous location for `/back` and bypasses warmup, cooldown, cost, and per-warp access checks
+- Because `/warp` moved off `AbstractPlayerCommand`, the engine's built-in `--player` flag is no longer attached. Use the plain `/warp <warpname> <player>` form. Tab-completion of warp names is also no longer offered for this command
 
 **Permission System:**
 - `warp.list` - Can open GUI and see warp list
@@ -586,6 +606,25 @@ The `/kit <name>` syntax is designed to work with NPCs. Assign `/kit knight` to 
 - `eliteessentials.command.kit.<name>` - Permission to claim a specific kit
 - `eliteessentials.command.kit.bypass.cooldown` - Bypass kit cooldowns
 - `eliteessentials.command.kit.bypass.onetime` - Bypass one-time kit restrictions (claim repeatedly)
+
+### /kit <player> <kit>
+
+Give a kit to another online player from the console or as an in-game admin (2.0.9+).
+
+**Usage:**
+- `/kit Steve knight` - Give the "knight" kit to Steve
+
+**Behavior:**
+- Designed for server owners automating their servers, for example granting a kit on a scheduled event or from another mod
+- In-game use requires the `eliteessentials.command.kit.give` permission; the console is always allowed
+- This admin give intentionally **bypasses** the target's kit access permission, cooldown, and one-time-claim restrictions
+- It does **not** record a cooldown or mark a one-time kit as claimed against the target
+- Inventory space handling is unchanged: overflow drops on the ground, or the kit's replace-inventory behavior applies
+- Any commands attached to the kit still run for the receiving player
+
+**Note:** Player usage is unchanged. `/kit` opens the GUI and `/kit <name>` claims a kit for yourself with the normal permission, cooldown, and one-time checks. Because `/kit` now extends `CommandBase` to allow the console sender, tab-completion of kit names for `/kit <name>` is no longer offered. The `/kit create` and `/kit delete` admin subcommands are unchanged.
+
+**Permission:** `eliteessentials.command.kit.give` (in-game admins; console always allowed)
 
 ### /kit create <name> <cooldown> <onetime>
 
@@ -1019,7 +1058,40 @@ Online Players (5/100):
 Alice, Bob, Charlie, Dave, EliteScouter
 ```
 
-**Note:** This command is especially useful since Hytale doesn't currently support tab completion for player names in commands.
+**Note:** As of Update 5 (plugin 2.0.8+), `/tpa`, `/tpahere`, `/tphere`, and `/pay` surface online players through Hytale's built-in chat suggestion popup (press `Tab` to cycle, `Shift+Tab` to browse). Other commands that can target offline players still rely on typing the name, so `/list` remains handy for finding exact player names.
+
+### /near
+
+List other online players within a configurable radius of you, sorted closest first (2.0.9+).
+
+**Usage:**
+- `/near` - Show nearby online players
+
+**Aliases:** `/nearby`
+
+**Behavior:**
+- Lists players within `near.distance` blocks of you, sorted by distance (closest first)
+- Each player's distance is shown in blocks (e.g., `Steve (42m)`)
+- Only players in the same world are considered, since cross-world distance is meaningless and reading another player's components off their world thread is unsafe in the ECS
+- Vanished players are hidden unless you are an admin or hold the vanish permission, matching `/list`
+- Nicknames are respected when set
+- Everyone can use
+
+**Example Output:**
+```
+Players within 200 blocks (2):
+Steve (42m), Alice (118m)
+```
+
+**Permission:** `eliteessentials.command.misc.near` (Everyone in simple mode; grant via LuckPerms in advanced mode)
+
+**Configuration:**
+```json
+"near": {
+  "enabled": true,
+  "distance": 200
+}
+```
 
 ### /eehelp
 

@@ -34,11 +34,11 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 - **Top** - Teleport to the highest block at your position
 
 ### Server Utilities
-- **Kit System** - Configurable item kits with clickable GUI, cooldowns, one-time restrictions, command execution on claim, per-rank cooldown overrides, and inventory space checking
+- **Kit System** - Configurable item kits with clickable GUI, cooldowns, one-time restrictions, command execution on claim, per-rank cooldown overrides, inventory space checking, and admin/console give (`/kit <player> <kit>`)
 - **God Mode** - Toggle invincibility for admins
 - **Heal** - Restore full health
 - **Flight** - Toggle creative flight with adjustable speed (`/fly` and `/flyspeed`), optional cost-per-minute for paid flight
-- **Console Support** - `/repair`, `/heal`, `/god`, `/fly`, `/flyspeed`, and `/clearinv` can target specific players from console or NPCs
+- **Console Support** - `/repair`, `/heal`, `/god`, `/fly`, `/flyspeed`, `/clearinv`, `/rtp`, `/spawn`, `/warp`, and `/kit` can target specific players from console or NPCs (e.g. `/spawn <player>`, `/warp <warpname> <player>`, `/kit <player> <kit>`)
 - **Vanish** - Hide from other players with fake join/leave messages
 - **Repair** - Repair items in hand or all items
 - **Inventory Viewer** - View and optionally modify other players' inventories (`/invsee`)
@@ -53,6 +53,7 @@ EliteEssentials provides a comprehensive set of features for Hytale servers:
 - **Trash** - Open a disposal window to permanently delete unwanted items
 - **Help Command** - `/eehelp` shows commands based on player permissions
 - **Player Info** - `/seen` shows player join date, last seen, and play time; `/joindate` and `/playtime` with separate self/others permissions; `/playerinfo` for detailed player stats
+- **Nearby Players** - `/near` (alias `/nearby`) lists online players within a configurable radius, sorted closest first with distances in blocks
 - **AFK System** - Toggle AFK status with `/afk`, auto-AFK on inactivity, tab list prefix, broadcast notifications, excluded from sleep percentage count
 - **Nickname System** - Set display nicknames with `/nick`, look up real names with `/realname`, optional color/formatting permissions
 

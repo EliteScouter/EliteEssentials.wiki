@@ -839,6 +839,22 @@ When a player reaches the warning threshold, the configured action runs automati
 | `enabled` | boolean | `true` | Enable/disable the /list command |
 | `maxPlayers` | int | `100` | Maximum players shown (for display purposes) |
 
+### Near (Nearby Players)
+
+```json
+"near": {
+  "enabled": true,
+  "distance": 200
+}
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | boolean | `true` | Enable/disable the /near command (alias /nearby) |
+| `distance` | int | `200` | Search radius in blocks for nearby players |
+
+The `/near` command lists other online players within `distance` blocks of you, sorted closest first, with each player's distance shown in blocks. Only players in the same world are considered. Vanished players are hidden unless the viewer is an admin or holds the vanish permission. Added in 2.0.9.
+
 ### Player Info
 
 ```json

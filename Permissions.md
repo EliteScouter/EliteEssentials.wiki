@@ -29,6 +29,7 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/homes` | Everyone |
 | `/back` | Everyone |
 | `/spawn` | Everyone |
+| `/spawn <player>` | Admin/Console |
 | `/setspawn` | Admin |
 | `/delspawn <name>` | Admin |
 | `/spawns` | Admin |
@@ -44,6 +45,7 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/tphere <player>` | Admin |
 | `/warp` | Everyone |
 | `/warp <name>` | Everyone |
+| `/warp <name> <player>` | Admin/Console |
 | `/warp list` | Everyone |
 | `/warpadmin` | Admin |
 | `/warpsetperm` | Admin |
@@ -53,6 +55,7 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/pwarp create` | Everyone |
 | `/pwarp delete` | Everyone |
 | `/kit` | Everyone |
+| `/kit <player> <kit>` | Admin/Console |
 | `/kit create` | Admin |
 | `/kit delete` | Admin |
 | `/msg <player> <message>` | Everyone |
@@ -64,6 +67,7 @@ When `advancedPermissions` is set to `true`, full granular permission nodes are 
 | `/rules` | Everyone |
 | `/discord` | Everyone |
 | `/list` | Everyone |
+| `/near` | Everyone |
 | `/eehelp` | Everyone |
 | `/seen <player>` | Everyone |
 | `/playerinfo` | Everyone |
@@ -235,6 +239,7 @@ eliteessentials
 │   │   ├── <kitname>               # Access specific kit
 │   │   ├── create                  # /kit create (Admin)
 │   │   ├── delete                  # /kit delete (Admin)
+│   │   ├── give                    # /kit <player> <kit> (Admin; console always allowed)
 │   │   └── bypass
 │   │       ├── cooldown            # Bypass kit cooldowns
 │   │       └── onetime             # Bypass one-time kit restrictions (claim repeatedly)
@@ -249,6 +254,7 @@ eliteessentials
 │   │   ├── rules                   # /rules command
 │   │   ├── discord                 # /discord command
 │   │   ├── list                    # /list command
+│   │   ├── near                    # /near command (alias /nearby)
 │   │   ├── eehelp                  # /eehelp command
 │   │   ├── seen                    # /seen command
 │   │   ├── playerinfo              # /playerinfo command
@@ -483,6 +489,7 @@ Warp Permission System:
 | `eliteessentials.command.kit.<name>` | Access a specific kit |
 | `eliteessentials.command.kit.create` | Use /kit create (Admin) |
 | `eliteessentials.command.kit.delete` | Use /kit delete (Admin) |
+| `eliteessentials.command.kit.give` | Use /kit <player> <kit> to give a kit to another player (Admin; console always allowed) |
 | `eliteessentials.command.kit.bypass.cooldown` | Bypass kit cooldowns |
 | `eliteessentials.command.kit.bypass.onetime` | Bypass one-time kit restrictions (claim repeatedly) |
 | `eliteessentials.command.kit.cooldown.<kitname>.<seconds>` | Per-rank kit cooldown override (e.g., `.cooldown.daily.3600`) |
@@ -501,6 +508,7 @@ Warp Permission System:
 | `eliteessentials.command.misc.rules` | Use /rules to view server rules |
 | `eliteessentials.command.misc.discord` | Use /discord to view discord info |
 | `eliteessentials.command.misc.list` | Use /list to see online players |
+| `eliteessentials.command.misc.near` | Use /near (alias /nearby) to list nearby online players |
 | `eliteessentials.command.misc.eehelp` | Use /eehelp to see available commands |
 | `eliteessentials.command.misc.seen` | Use /seen to check player info |
 | `eliteessentials.command.misc.playerinfo` | Use /playerinfo to view your own player info |
