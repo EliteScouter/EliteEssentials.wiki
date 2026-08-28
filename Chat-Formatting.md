@@ -91,6 +91,49 @@ The `groupFormats` section defines the chat format for each group. The format st
 | `{player}` | Player's username | `Steve` |
 | `{displayname}` | Player's display name (for future nickname support) | `Steve` |
 | `{message}` | The actual chat message | `Hello everyone!` |
+| `{time}` | Current time, rendered with `timeFormat` | `14:35` |
+| `{date}` | Current date, rendered with `dateFormat` | `2026-08-01` |
+
+### Time and Date
+
+`{time}` and `{date}` are resolved when the message is sent. Three config options control them:
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `timeFormat` | `HH:mm` | Pattern for `{time}` |
+| `dateFormat` | `yyyy-MM-dd` | Pattern for `{date}` |
+| `timeZone` | `""` | Zone for both. Empty uses the server machine's zone |
+
+Patterns use [Java DateTimeFormatter](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/format/DateTimeFormatter.html) syntax:
+
+| Pattern | Result |
+|---------|--------|
+| `HH:mm` | `14:35` (24 hour) |
+| `h:mm a` | `2:35 PM` (12 hour) |
+| `HH:mm:ss` | `14:35:07` |
+| `yyyy-MM-dd` | `2026-08-01` |
+| `MM/dd/yyyy` | `08/01/2026` |
+| `dd MMM` | `01 Aug` |
+
+Set `timeZone` when the host machine's clock is not in your community's zone (most hosts run UTC). Accepts IDs like `America/New_York`, `Europe/London`, or `UTC`.
+
+```json
+"chatFormat": {
+  "timeFormat": "h:mm a",
+  "dateFormat": "MM/dd",
+  "timeZone": "America/New_York",
+  "groupFormats": {
+    "Admin": "&8[&7{time}&8] &c[Admin] {player}&r: {message}"
+  }
+}
+```
+Result: `[2:35 PM] [Admin] Steve: Hello!`
+
+An invalid pattern or an unknown zone falls back to the default and logs a warning once, rather than breaking chat.
+
+Timestamps are also available in group chat (`/gc`) when `groupChat.useChatFormatting` is enabled, and can be used in `groupChat.formattedMessageFormat`.
+
+> **Note:** In `messages.json`, `{time}` means something different (a duration, like `5m 30s`, used by cooldown and playtime messages). The clock-time meaning applies only to chat format strings.
 
 ### Color Codes
 

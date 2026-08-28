@@ -1040,7 +1040,10 @@ Chat channels are configured in `mods/EliteEssentials/groupchat.json`:
     "VIP": 50,
     "Default": 0
   },
-  "defaultFormat": "&7{player}&r: {message}"
+  "defaultFormat": "&7{player}&r: {message}",
+  "timeFormat": "HH:mm",
+  "dateFormat": "yyyy-MM-dd",
+  "timeZone": ""
 }
 ```
 
@@ -1053,6 +1056,9 @@ Chat channels are configured in `mods/EliteEssentials/groupchat.json`:
 | `groupFormats` | object | see above | Chat format per group |
 | `groupPriorities` | object | see above | Priority order (highest wins) |
 | `defaultFormat` | string | see above | Default format if no group matches |
+| `timeFormat` | string | `HH:mm` | DateTimeFormatter pattern for the `{time}` placeholder |
+| `dateFormat` | string | `yyyy-MM-dd` | DateTimeFormatter pattern for the `{date}` placeholder |
+| `timeZone` | string | `""` | Zone for `{time}`/`{date}` (e.g. `America/New_York`). Empty uses the server's zone |
 
 **Chat Permissions (Advanced Mode):**
 - `eliteessentials.chat.color` - Use color codes in chat

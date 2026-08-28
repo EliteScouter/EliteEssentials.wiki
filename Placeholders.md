@@ -91,6 +91,31 @@ Example:
 | `{prefix}` | LuckPerms prefix | `[Admin] ` |
 | `{suffix}` | LuckPerms suffix | ` (Staff)` |
 
+### Time and Date Placeholders (Chat Format Only)
+
+In chat format strings, `{time}` and `{date}` render the current clock time and date:
+
+| Placeholder | Description | Example |
+|-------------|-------------|---------|
+| `{time}` | Current time, using `chatFormat.timeFormat` | `14:35` |
+| `{date}` | Current date, using `chatFormat.dateFormat` | `2026-08-01` |
+
+Configured under `chatFormat` in `config.json`:
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `timeFormat` | `HH:mm` | Java DateTimeFormatter pattern for `{time}` |
+| `dateFormat` | `yyyy-MM-dd` | Java DateTimeFormatter pattern for `{date}` |
+| `timeZone` | `""` | Zone ID for both, e.g. `America/New_York`. Empty uses the server's zone |
+
+```json
+"groupFormats": {
+  "default": "&8[&7{time}&8] &7{player}&r: {message}"
+}
+```
+
+Note that `{time}` in the general table above is a *duration* (`5m 30s`) used by cooldown and playtime messages. The clock-time meaning applies only to chat format strings, which never use the duration form. See [Chat Formatting](Chat-Formatting) for details.
+
 ### LuckPerms Placeholders (Chat Format Only)
 
 These placeholders work in chat format strings and require LuckPerms:
